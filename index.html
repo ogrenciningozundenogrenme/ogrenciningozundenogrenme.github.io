@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrencinin Gözünden Öğrenme – Proje Sistemi</title>
+<meta name="claude:search" content="Gazipaşa Fen Lisesi için üç seviyeli öğrenci proje sistemi: ünite projesi, yerel proje (4006 bilim fuarı) ve yarışma projesi (TÜBİTAK 2204-A, TEKNOFEST). 9. ve 10. sınıf fizik, kimya, biyoloji ve matematik ünitelerine bağlı proje havuzu, tarayıcıda çalışan 3D fizik simülasyonları (vektörler, kaldırma kuvveti, ısıl denge, hareket grafikleri, sarkaç, elektrik devresi, dalga leğeni), takvim, roller, rubrikler ve proje sayfası oluşturucu içerir. Ana sayfada binilebilen 3B lunapark treni mekanik enerjiyi gösterir; bölümler ayrı sayfalardadır; PhET fizik simülasyonları deney görevleriyle listelenir. Petrol yeşili zemin ve mercan vurgu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--deep:#0b3b45;--deep2:#0f4e5a;--mint:#d9f2ec;--coral:#ff6b4a;--l1:#1aa596;--l2:#f2a33a;--l3:#ff6b4a;--bg:light-dark(#ffffff,#0d1618);--soft:light-dark(#eef7f5,#132326);--ink:light-dark(#10282d,#e6f1ef);--mute:light-dark(#4b6469,#9fb7b9);--line:light-dark(#cfe2df,#26393c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+section{padding:64px 16px}.w{max-width:1240px;margin:0 auto}
+p{max-width:72ch}a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--coral);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.lead{font-size:18px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.chips button{background:var(--soft);color:var(--ink);font-weight:600;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff}
+.lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;color:#10282d}
+.lv1{background:var(--l1);color:#fff}.lv2{background:var(--l2)}.lv3{background:var(--l3);color:#fff}
+.r [data-p]{display:none}.r [data-p].on{display:block}.r .hero[data-p].on{display:grid}
+nav.bar a[aria-current=page]{background:#ffffff26;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('r')</script>
+</head>
+<body>
+
+<style>
+#top{background:var(--deep);color:#fff;padding:0 16px}
+nav.bar{display:flex;gap:4px;align-items:center;max-width:1240px;margin:0 auto;padding:14px 0;overflow-x:auto}
+nav.bar b{font-family:"Space Grotesk";margin-right:auto;white-space:nowrap;padding-right:12px;flex:none}
+nav.bar a{flex:none;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:15px;color:#d9f2ec}
+nav.bar a:hover{background:#ffffff1a}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;max-width:1240px;margin:0 auto;padding:24px 0 56px}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero p{color:#cfe7e2;font-size:18px}
+.hero .tag{display:inline-block;background:#ffffff14;border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mint);margin-bottom:14px}
+#heroc{width:100%;aspect-ratio:1.3;display:block;touch-action:pan-y;cursor:grab;border-radius:18px;background:radial-gradient(circle at 50% 40%,#14606d,#0b3b45 70%)}
+.ladder{display:grid;gap:8px;margin-top:22px}
+.ladder a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;background:#ffffff10;border-radius:12px;padding:10px 14px}
+.ladder a:hover{background:#ffffff1c}
+.ladder small{display:block;color:#a9d3cb;font-size:14px}
+.ladder .lv{font-size:13px}
+.cap{font-size:13px;color:#9cc8c0;margin-top:8px}
+.rcw{position:relative}
+.hud{position:absolute;left:12px;bottom:12px;width:min(230px,58%);background:#06232bd9;border-radius:12px;padding:10px 12px;font-size:13px;color:#d9f2ec;pointer-events:none}
+.hud .sp b{font-family:"Space Grotesk",sans-serif;font-size:34px;line-height:1}.hud .sp small{margin-left:5px}
+.hud .hr{display:flex;justify-content:space-between;margin:4px 0 2px}
+.hud .st{font-size:12px;color:#f2a33a;margin-top:6px}
+.hud .eb{grid-template-columns:5.2em minmax(0,1fr);margin-top:4px}
+.hbtn{position:absolute;top:10px;right:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hbtn button{min-height:40px;padding:0 12px;font-size:14px;background:#06232bd9;border:1px solid #ffffff40}
+.hbtn button[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+@media(max-width:860px){#heroc{aspect-ratio:1}}
+@media(max-width:520px){.hud .eb{display:none}.hud{width:auto;right:auto;padding:8px 10px}.hud .sp b{font-size:26px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<header id="top">
+  <nav class="bar" aria-label="Bölümler">
+    <b>Gazipaşa Fen Lisesi</b>
+    <a href="#anasayfa">Ana sayfa</a><a href="#sistem">Sistem</a><a href="#havuz">Proje havuzu</a><a href="#lab">3D Lab</a><a href="#deneyimler">Ders deneyimleri</a><a href="#takvim">Takvim</a><a href="#roller">Roller ve etik</a><a href="#sablon">Şablon ve rubrik</a><a href="#olustur">Sayfamı oluştur</a><a href="#yayin">Yayınlama</a>
+  </nav>
+  <div class="hero" data-p="home">
+    <div>
+      <span class="tag">Okul Özel Projesi · Öğrencinin Gözünden Öğrenme</span>
+      <h1>Ünite projesinden TÜBİTAK ve TEKNOFEST'e uzanan proje sistemi</h1>
+      <p>Her öğrenci 9. ve 10. sınıf ünitelerinden birini 3D simülasyonla yeniden hazırlayarak başlar. Güçlü çalışmalar Gazipaşa'nın gerçek bir sorununa uygulanır, en özgün olanlar da yarışmaya hazırlanır.</p>
+      <div class="ladder">
+        <a href="#sistem"><span class="lv lv1">Seviye 1</span><span><b>Ünite projesi</b><small>Herkes · 3–4 hafta · ünite paketi ve 3D simülasyon</small></span></a>
+        <a href="#sistem"><span class="lv lv2">Seviye 2</span><span><b>Yerel proje</b><small>Seçilenler · 8–10 hafta · Gazipaşa verisiyle, 4006 bilim fuarında sergilenir</small></span></a>
+        <a href="#sistem"><span class="lv lv3">Seviye 3</span><span><b>Yarışma projesi</b><small>Kurul onayıyla · 4–8 ay · TÜBİTAK 2204-A, TEKNOFEST</small></span></a>
+      </div>
+    </div>
+    <div>
+      <div class="rcw">
+        <canvas id="heroc" aria-label="3B lunapark treni: tren tepelerden inerken hızı ve enerjisi değişir"></canvas>
+        <div class="hbtn"><button type="button" id="hz_play" aria-pressed="false">Durdur</button><button type="button" id="hz_ride" aria-pressed="false">Trene bin</button><button type="button" id="hz_fr" aria-pressed="false">Sürtünme: kapalı</button></div>
+        <div class="hud">
+          <div class="sp"><b id="hz_v">0</b><small>km/sa</small></div>
+          <div class="hr"><span>Yükseklik</span><b id="hz_h">0 m</b></div>
+          <div class="eb"><span>Kinetik</span><div><i id="hz_k" style="background:#ff6b4a"></i></div></div>
+          <div class="eb"><span>Potansiyel</span><div><i id="hz_p" style="background:#3d9be0"></i></div></div>
+          <div class="eb"><span>Isıya giden</span><div><i id="hz_q" style="background:#f2a33a"></i></div></div>
+          <div class="st" id="hz_s"></div>
+        </div>
+      </div>
+      <div class="cap">10. sınıf Enerji: lunapark treninde potansiyel enerji kinetik enerjiye dönüşür. Sürükleyerek döndürün, "Trene bin" ile yolculuğa çıkın, sürtünmeyi açıp enerjinin nereye gittiğini izleyin.</div>
+    </div>
+  </div>
+</header>
+
+<style>
+#home{padding-top:48px}
+.hc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hc a{display:block;text-decoration:none;background:var(--soft);border-radius:14px;padding:16px 18px;border-bottom:4px solid transparent}
+.hc a:hover{border-bottom-color:var(--coral)}
+.hc b{font-family:"Space Grotesk",sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.hc span{font-size:14px;color:var(--mute)}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.soon div{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.soon b{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block;color:var(--coral)}
+.soon span{font-size:14px}
+@media(max-width:900px){.hc{grid-template-columns:repeat(2,minmax(0,1fr))}.soon{grid-template-columns:1fr}}
+@media(max-width:480px){.hc{grid-template-columns:1fr}}
+</style>
+<section id="home" data-p="home"><div class="w">
+  <h2>Sitede neler var</h2>
+  <div class="hc">
+    <a href="#sistem"><b>Sistem</b><span>Üç seviye, iki geçiş kapısı ve 8 parçalı ünite paketi</span></a>
+    <a href="#havuz"><b>Proje havuzu</b><span>9. ve 10. sınıf ünitelerine göre üç seviyede proje fikirleri</span></a>
+    <a href="#lab"><b>3D Lab</b><span>Ünitelere bağlı 11 simülasyon ve araştırma görevleri</span></a>
+    <a href="#deneyimler"><b>Ders deneyimleri</b><span>Değişkenleri değiştirilebilen 20 fizik simülasyonu ve deney görevleri</span></a>
+    <a href="#takvim"><b>Takvim</b><span>2204-A, TEKNOFEST ve 4006 tarihleri, yıllık döngü</span></a>
+    <a href="#roller"><b>Roller ve etik</b><span>Kim ne yapar, başlamadan önce izin ve etik kontrolü</span></a>
+    <a href="#sablon"><b>Şablon ve rubrik</b><span>10 bölümlük sayfa iskeleti ve seviyeye göre puanlama</span></a>
+    <a href="#olustur"><b>Sayfamı oluştur</b><span>Formu doldur, proje sayfanın kodunu al</span></a>
+    <a href="#yayin"><b>Yayınlama</b><span>Google Sites, GitHub Pages ve başlangıç kodu</span></a>
+  </div>
+  <div class="soon">
+    <div><b>4 Ocak 2027</b><span>TÜBİTAK 2204-A son başvuru</span></div>
+    <div><b>10 Ocak 2027</b><span>TEKNOFEST 2027 teknoloji yarışmaları son başvuru</span></div>
+    <div><b>1 Mart – 5 Haziran 2027</b><span>4006 bilim fuarı dönemi</span></div>
+  </div>
+</div></section>
+
+<style>
+.levels3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.lvc{border-radius:16px;padding:20px;background:var(--soft);border-top:8px solid var(--l1)}
+.lvc.b{border-top-color:var(--l2)}.lvc.c{border-top-color:var(--l3)}
+.lvc h3{margin:8px 0 10px}
+.lvc dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.lvc dt{color:var(--mute)}.lvc dd{margin:0}
+.gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.gate{border:2px dashed var(--line);border-radius:16px;padding:18px 20px}
+.gate h3{font-size:18px}
+.gate ul{margin:0;padding-left:20px;font-size:15px}
+.gate li{margin-bottom:4px}
+.warn{margin-top:18px;background:light-dark(#fff1ec,#2a1a16);border-left:5px solid var(--coral);padding:14px 16px;border-radius:10px;font-size:15px}
+@media(max-width:900px){.levels3,.gates{grid-template-columns:1fr}}
+</style>
+<section id="sistem" data-p="sistem"><div class="w">
+  <h2>Sistem: üç seviye, iki kapı</h2>
+  <p class="lead">Her proje müfredattaki bir üniteden doğar. Öğrenci bir seviyeyi tamamlamadan bir üst seviyeye geçmez; geçişleri danışman öğretmen ve Proje Koordinasyon Kurulu belirli ölçütlere göre onaylar. Böylece yarışmaya giden her proje, sınıfta denenmiş, yerel veriyle sınanmış olur.</p>
+  <div class="levels3" id="lvcards"></div>
+  <div class="gates" id="gates"></div>
+  <div class="warn"><b>Çakışma kuralı.</b> TÜBİTAK 2204-A çağrısına göre son başvuru tarihinden önce başka bir yarışmaya aynı ya da farklı adla gönderilmiş projeler elenir; önceki yıllarda sunulmuş projelerin tekrar kullanılması da kabul edilmez. Bu yüzden her yarışma projesi için baştan tek bir hedef seçilir. 4006 fuarında sergilenen bir çalışma yarışmaya aynen değil, yeni ve özgün bir araştırma sorusuyla geliştirilerek taşınır; danışman bunu çağrı metniyle birlikte kontrol eder.</div>
+</div></section>
+
+<style>
+#mufredat{background:var(--soft)}
+.filt{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.filt .chips{margin:10px 0}
+.units{display:grid;gap:16px;margin-top:12px}
+.unit{background:var(--bg);border-radius:16px;padding:20px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px}
+.unit h3{margin-bottom:6px}
+.unit .k{font-size:14px;color:var(--mute);margin:0}
+.unit .simb{margin-top:12px;min-height:40px;font-size:15px}
+.paths{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.path p{margin:0}
+.path .tg{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:800px){.unit{grid-template-columns:1fr}.path{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="mufredat" data-p="havuz"><div class="w">
+  <h2>Proje havuzu: 9. ve 10. sınıf üniteleri</h2>
+  <p class="lead">Türkiye Yüzyılı Maarif Modeli fizik, kimya, biyoloji ve matematik programlarındaki her ünite için üç seviyede proje fikri. Öğrenci kendi ünitesini seçer, danışmanla fikri daraltır. Fikirler başlangıç noktasıdır; yarışma projesi mutlaka öğrencinin kendi özgün sorusuna dönüşmelidir.</p>
+  <div class="filt">
+    <div class="chips" id="fsinif"></div>
+    <div class="chips" id="fders"></div>
+  </div>
+  <div class="units" id="units"></div>
+  <p class="src">Ünite ve konu başlıkları MEB TYMM öğretim programı sayfalarına ve programı özetleyen yayımlara dayanır. Fen lisesi çerçeve planınızda ek kazanımlar veya farklı süreler olabilir; zümre her yıl programla karşılaştırıp günceller.</p>
+</div></section>
+
+<style>
+.pkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.pk{border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.pk .n{font-family:"Space Grotesk";font-size:30px;font-weight:700;color:var(--l1);line-height:1}
+.pk h3{font-size:17px;margin:8px 0 6px}
+.pk p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.pkg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pkg{grid-template-columns:1fr}}
+</style>
+<section id="yeniden" data-p="sistem"><div class="w">
+  <span class="lv lv1">Seviye 1</span>
+  <h2 style="margin-top:10px">Üniteyi yeniden hazırla: 8 parçalı ünite paketi</h2>
+  <p class="lead">Seviye 1'in ürünü bir "ünite paketi"dir. Öğrenci, seçtiği ünitenin bir bölümünü kendi akranlarına öğretecek biçimde yeniden hazırlar. Paket ders içinde kullanılır; zümrenin onayladığı paketler gelecek yılın 9. ve 10. sınıflarına materyal olarak kalır. Öğrenci böylece hem öğrenir hem öğretir.</p>
+  <div class="pkg" id="pkg"></div>
+</div></section>
+
+<style>
+#lab{background:var(--deep);color:#fff}
+#lab .lead{color:#cfe7e2}
+#lab .chips button{background:#ffffff14;color:#fff}
+#lab .chips button[aria-pressed=true]{background:var(--coral)}
+#lab .chips.sub button{min-height:36px;font-size:15px;font-weight:400}
+#lab .chips.sub button[aria-pressed=true]{background:#fff;color:#10282d;font-weight:600}
+.labg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+#labc{width:100%;aspect-ratio:1.45;display:block;border-radius:16px;background:radial-gradient(circle at 50% 35%,#16606c,#082d35 75%);touch-action:pan-y;cursor:grab}
+.panel{background:#ffffff10;border-radius:16px;padding:18px}
+.panel .un{font-size:13px;color:var(--l2);font-weight:600;margin:0 0 4px}
+.panel h3{margin-bottom:4px}
+.panel .q{font-size:14px;color:#cfe7e2;margin:0 0 14px}
+.ctl{display:grid;gap:2px;margin-bottom:10px}
+.ctl label{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:600;color:var(--mint)}
+.ctl input[type=range]{width:100%;accent-color:var(--coral);height:28px}
+.ctl select{min-height:44px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#10282d}
+.ctl input[type=text]{min-height:44px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#10282d}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.read div{background:#00000030;border-radius:10px;padding:8px 10px}
+.read small{display:block;font-size:12px;color:#9cc8c0}
+.read b{font-family:"Space Grotesk";font-size:19px}
+.task{margin-top:12px;font-size:14px;background:#ff6b4a22;border-left:4px solid var(--coral);padding:10px 12px;border-radius:8px}
+.alert{margin-top:10px;font-size:14px;background:#f2a33a33;border-radius:8px;padding:8px 10px}
+.alert:empty{display:none}
+.hint{font-size:13px;color:#9cc8c0;margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.gr{width:100%;height:220px;display:block;background:#00000030;border-radius:10px;margin-top:10px}
+.eb{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.eb div{background:#00000040;border-radius:6px;height:14px;overflow:hidden}
+.eb i{display:block;height:100%;width:0}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.labg{grid-template-columns:1fr}}
+</style>
+<section id="lab" data-p="lab"><div class="w">
+  <h2>3D simülasyon laboratuvarı</h2>
+  <p class="lead">Simülasyonlar doğrudan 9. ve 10. sınıf ünitelerine bağlıdır ve tarayıcıda çalışır. Değişkenleri değiştirin, sahneyi sürükleyerek döndürün, fare tekerleğiyle yakınlaştırın. Her simülasyonun altında ünite paketinde kullanılacak bir araştırma görevi vardır.</p>
+  <div class="chips" id="ltabs"></div>
+  <div class="chips sub" id="lsims"></div>
+  <div class="labg">
+    <div><canvas id="labc" aria-label="3B simülasyon sahnesi"></canvas><div class="hint" id="lhint">Yükleniyor…</div></div>
+    <div class="panel" id="lpanel"></div>
+  </div>
+</div></section>
+
+<style>
+#deneyimler{background:var(--soft)}
+.pnote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.pnote div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:6px}
+.pc{background:var(--bg);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pc .un{font-size:13px;font-weight:600;color:var(--l1)}
+.pc h3{margin:0;font-size:20px}
+.pc dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;font-size:14px}
+.pc dt{color:var(--mute)}.pc dd{margin:0}
+.pc .btns{margin-top:auto;padding-top:6px}
+.pc .btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600}
+.pc .btns button{min-height:44px}
+.pc .msg{min-height:1em}
+.attr{font-size:13px;color:var(--mute);margin-top:20px}
+@media(max-width:700px){.pnote{grid-template-columns:1fr}}
+</style>
+<section id="deneyimler" data-p="deneyimler"><div class="w">
+  <h2>Ders deneyimleri: değişkenleri sen değiştir</h2>
+  <p class="lead">Colorado Üniversitesi'nin PhET simülasyonlarından 9. ve 10. sınıf fizik ünitelerine uyanlar. Her kartta neyin değiştirilebileceği ve ünite paketine konacak kısa bir deney görevi var: bağımsız değişkeni seç, ölç, tabloya yaz, grafiğini çiz.</p>
+  <div class="pnote">
+    <div><b>Sınıfta:</b> "Türkçe aç" simülasyonu yeni sekmede, Türkçe arayüzle açar. İnternet bağlantısı yeterli, kurulum gerekmez.</div>
+    <div><b>Proje sayfasında:</b> "Projeme ekle" simülasyonu "Sayfamı oluştur" formuna bağlar. Üretilen sayfada simülasyon sayfanın içinde çalışır. "Yerleştirme kodu" Google Sites için kopyalanır.</div>
+  </div>
+  <div class="chips" id="pf"></div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="attr">Simülasyonlar: PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0 lisansıyla (https://phet.colorado.edu). Paylaşırken bu kaynak satırı ve simülasyondaki PhET logosu korunmalıdır; ticari kullanım için ayrı lisans gerekir.</p>
+</div></section>
+
+<style>
+.tl{display:grid;gap:10px;margin-top:26px}
+.ti{display:grid;grid-template-columns:170px 26px minmax(0,1fr);gap:14px;align-items:start}
+.ti .d{font-family:"Space Grotesk";font-weight:700;text-align:right;padding-top:2px}
+.ti .dot{width:18px;height:18px;border-radius:50%;margin-top:4px;background:var(--deep2)}
+.ti .dot.l1{background:var(--l1)}.ti .dot.l2{background:var(--l2)}.ti .dot.l3{background:var(--l3)}
+.ti .c{border-bottom:1px solid var(--line);padding-bottom:10px}
+.ti .c b{display:block}.ti .c span{font-size:15px;color:var(--mute)}
+.ti.now .c{background:light-dark(#fff1ec,#2a1a16);border-radius:10px;padding:10px 12px;border:0}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.cy{background:var(--soft);border-radius:14px;padding:16px}
+.cy b{font-family:"Space Grotesk";font-size:18px;display:block;margin-bottom:6px}
+.cy ul{margin:0;padding-left:18px;font-size:14px}
+@media(max-width:900px){.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ti{grid-template-columns:1fr;gap:2px}.ti .d{text-align:left}.ti .dot{display:none}.cycle{grid-template-columns:1fr}}
+</style>
+<section id="takvim" data-p="takvim"><div class="w">
+  <h2>2026–2027 takvimi ve her yıl dönen döngü</h2>
+  <p class="lead">Kalın tarihler resmî duyurulardan alınmıştır; kurumlar tarihleri değiştirebildiği için Proje Koordinasyon Kurulu her ay TÜBİTAK ve TEKNOFEST duyurularını kontrol eder.</p>
+  <div class="tl" id="tl"></div>
+  <h3 style="margin-top:40px">Her yıl tekrarlanan döngü</h3>
+  <div class="cycle" id="cycle"></div>
+</div></section>
+
+<style>
+#roller{background:var(--soft)}
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.rc{background:var(--bg);border-radius:14px;padding:18px}
+.rc h3{font-size:18px}
+.rc ul{margin:0;padding-left:18px;font-size:15px}
+.eth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:20px}
+.eth label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer}
+.eth input{width:20px;height:20px;margin-top:2px;accent-color:var(--l1);flex:none}
+.eth small{display:block;color:var(--mute);font-size:13px}
+.ethsum{margin-top:12px;font-weight:600}
+@media(max-width:900px){.rg{grid-template-columns:1fr}.eth{grid-template-columns:1fr}}
+</style>
+<section id="roller" data-p="roller"><div class="w">
+  <h2>Roller, izinler ve etik</h2>
+  <p class="lead">Sistemin işlemesi için herkesin işi bellidir. Etik kontrol listesi her Seviye 2 ve 3 projesinde başlamadan doldurulur ve proje defterine eklenir.</p>
+  <div class="rg" id="roles"></div>
+  <h3 style="margin-top:36px">Başlamadan önce etik ve izin kontrolü</h3>
+  <div class="eth" id="eth"></div>
+  <div class="ethsum" id="ethsum" role="status"></div>
+</div></section>
+
+<style>
+#sablon .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:24px}
+.sec{background:var(--soft);border-radius:14px;padding:16px 18px}
+.sec .n{font-family:"Space Grotesk";font-size:30px;font-weight:700;color:var(--coral);line-height:1}
+.sec h3{margin:6px 0 4px;font-size:18px}
+.sec p{margin:0;color:var(--mute);font-size:14px}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.ex{border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.ex ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+@media(max-width:900px){.extra{grid-template-columns:1fr}}
+</style>
+<section id="sablon" data-p="sablon"><div class="w">
+  <h2>Proje sayfası şablonu: 10 ortak bölüm</h2>
+  <p class="lead">Her seviyede yayınlanan proje sayfası aynı iskeleti kullanır. Seviye yükseldikçe her bölümde istenen derinlik artar ve aşağıdaki ek şartlar eklenir.</p>
+  <div class="grid" id="secs"></div>
+  <div class="extra" id="extra"></div>
+</div></section>
+
+<style>
+.rubtabs{margin-top:20px}
+.rub{display:grid;gap:12px;margin-top:10px}
+.rr{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 56px;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.rr b{display:block}.rr small{color:var(--mute);font-size:14px}
+.rr .track{background:var(--soft);border-radius:8px;height:14px}
+.rr .fill{height:100%;border-radius:8px}
+.rr .pt{font-family:"Space Grotesk";font-size:22px;font-weight:700;text-align:right}
+.rnote{font-size:15px;color:var(--mute);margin-top:16px}
+@media(max-width:700px){.rr{grid-template-columns:minmax(0,1fr) 48px}.rr .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="rubrik" data-p="sablon"><div class="w">
+  <h2>Değerlendirme: seviyeye göre üç rubrik</h2>
+  <p class="lead">Seviye 1 rubriği ders notuna yansır. Seviye 2 ve 3 rubrikleri okul içi seçim içindir; yarışmada TÜBİTAK ve TEKNOFEST'in kendi ölçütleri geçerlidir.</p>
+  <div class="chips rubtabs" id="rtabs"></div>
+  <div class="rub" id="rub"></div>
+  <p class="rnote" id="rnote"></p>
+</div></section>
+
+<style>
+#olustur{background:var(--soft)}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+form.f{display:grid;gap:12px}
+.f .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.f label span{font-weight:400;color:var(--mute);font-size:13px}
+.f input,.f select,.f textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f fieldset{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.f legend{font-size:14px;font-weight:600;padding:0 4px}
+.f fieldset label{display:flex;flex-direction:row;align-items:center;gap:6px;font-weight:400;min-height:36px}
+.f fieldset input{min-height:0;width:auto}
+.wc{font-size:13px;color:var(--mute)}.wc.bad{color:var(--coral);font-weight:600}
+.out{display:grid;gap:10px;align-content:start}
+.out iframe{width:100%;height:560px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.out textarea{width:100%;height:150px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{font-size:14px;color:var(--coral);font-weight:600}
+.sample{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:900px){.bg{grid-template-columns:1fr}.f .row{grid-template-columns:1fr}}
+</style>
+<section id="olustur" data-p="olustur"><div class="w">
+  <h2>Proje sayfamı oluştur</h2>
+  <p class="lead">Öğrenci formu doldurur; araç seviyeye ve üniteye uygun, yayınlanmaya hazır bir proje sayfası üretir. "Kodu kopyala" ile alınan HTML, Google Sites'a "Yerleştir" ile ya da GitHub Pages'e dosya olarak eklenir. Taslak bu tarayıcıda otomatik saklanır.</p>
+  <div class="bg">
+    <form class="f" id="form" autocomplete="off">
+      <p class="sample">Form, nasıl doldurulacağını göstermek için örnek bir Seviye 1 projesiyle açılır; sayılar simülasyondan alınmış örnek verilerdir.</p>
+      <div class="row">
+        <label>Seviye<select id="f_seviye"><option value="1">Seviye 1 · Ünite projesi</option><option value="2">Seviye 2 · Yerel proje</option><option value="3">Seviye 3 · Yarışma projesi</option></select></label>
+        <label>Hedef etkinlik<select id="f_hedefet"></select></label>
+      </div>
+      <div class="row">
+        <label>Ad soyad (ekip için virgülle)<input id="f_ad"></label>
+        <label>Sınıf / şube<input id="f_sinif"></label>
+      </div>
+      <div class="row">
+        <label>Sınıf düzeyi<select id="f_duzey"><option>9</option><option>10</option></select></label>
+        <label>Ders<select id="f_ders"></select></label>
+      </div>
+      <div class="row">
+        <label>Ünite / tema<select id="f_unite"></select></label>
+        <label>Danışman öğretmen<input id="f_ogr"></label>
+      </div>
+      <label>Okul projesindeki stratejik hedef<select id="f_hedef"></select></label>
+      <label>Proje adı<span>En fazla 15 kelime (TÜBİTAK 2204-A sınırı)</span><input id="f_baslik"><span class="wc" id="wc_b"></span></label>
+      <label>Özet<span>150–250 kelime: problem, yöntem, temel bulgu, sonuç</span><textarea id="f_ozet"></textarea><span class="wc" id="wc_o"></span></label>
+      <label>1. Problem / araştırma sorusu<textarea id="f_problem"></textarea></label>
+      <label>2. Amaç ve hipotez<textarea id="f_amac"></textarea></label>
+      <label>3. Araştırma özeti<span>Kendi cümlelerinizle</span><textarea id="f_arastirma"></textarea></label>
+      <fieldset id="f_araclar"><legend>4. Kullanılan araçlar</legend></fieldset>
+      <label>4. Yöntem<span>Adım adım, başkası tekrarlayabilecek kadar açık</span><textarea id="f_yontem"></textarea></label>
+      <label>5. 3B model / simülasyon bağlantısı<span>https:// ile başlayan paylaşım linki</span><input id="f_link" type="url" placeholder="https://www.geogebra.org/3d/..."></label>
+      <label>5. Model açıklaması<textarea id="f_model"></textarea></label>
+      <label>6. Veriler ve bulgular<textarea id="f_veri"></textarea></label>
+      <label>7. Sonuç ve tartışma<textarea id="f_sonuc"></textarea></label>
+      <label>8. Öğrencinin gözünden<span>Ne öğrendim, nerede zorlandım, bir daha neyi farklı yapardım?</span><textarea id="f_yansima"></textarea></label>
+      <label>9. Kaynakça<span>Her satıra bir kaynak</span><textarea id="f_kaynak"></textarea></label>
+      <label class="chk" style="display:flex;flex-direction:row;font-weight:400"><input type="checkbox" id="f_etik" style="width:auto;min-height:0"> 10. Kaynakları belirttim, kişisel bilgi paylaşmadım, gerekli izin ve onamları aldım, yapay zekâ kullandıysam nerede kullandığımı yazdım.</label>
+    </form>
+    <div class="out">
+      <h3>Önizleme</h3>
+      <iframe id="prev" title="Proje sayfası önizlemesi"></iframe>
+      <div class="btns"><button type="button" id="copyHtml">Kodu kopyala</button><button type="button" class="ghost" id="clearF">Formu temizle</button><span class="msg" id="cmsg" role="status"></span></div>
+      <textarea id="code" readonly aria-label="Üretilen HTML kodu"></textarea>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#yayin .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+#yayin .c{border:1.5px solid var(--line);border-radius:14px;padding:18px}
+#yayin ol{padding-left:20px;margin:0;font-size:15px}
+#yayin textarea{width:100%;height:300px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);color:var(--ink)}
+</style>
+<section id="yayin" data-p="yayin"><div class="w">
+  <h2>Projeleri internette yayınlamak</h2>
+  <p class="lead">Önerilen yapı: tek bir okul proje sitesi; altında Seviye 1 ünite paketleri ders ve ünite sırasıyla, Seviye 2 ve 3 projeler ise ayrı vitrin sayfalarında. Yarışma projelerinin tam raporu sonuçlar açıklanana kadar yayınlanmaz; yalnızca kısa tanıtım konur.</p>
+  <div class="cols">
+    <div class="c"><h3>Google Sites (önerilen)</h3><ol><li>Bilişim öğretmeni okul hesabıyla siteyi açar; menüde Fizik, Kimya, Biyoloji, Matematik ve altında 9 ile 10. sınıf üniteleri olur.</li><li>Öğrenci "Kodu kopyala" ile aldığı HTML'i Ekle → Yerleştir → Kodu yerleştir alanına yapıştırır.</li><li>Danışman onayından sonra sayfa yayınlanır.</li></ol></div>
+    <div class="c"><h3>GitHub Pages</h3><ol><li>Kodlama ve robotik kulübü bir depo açar.</li><li>Her proje <code>fizik/10/dalgalar/ogrenci-adi/index.html</code> gibi bir klasörde durur.</li><li>Kendi 3D kodunu yazan öğrenciler için en uygun yol budur.</li></ol></div>
+    <div class="c"><h3>Okul web sitesi</h3><ol><li>Seviye 2 ve 3 projeler haber olarak duyurulur.</li><li>Öğrenci fotoğrafı ve tam ad için veli izni alınır.</li><li>Fuar ve yarışma dereceleri bu sayfada arşivlenir.</li></ol></div>
+  </div>
+  <h3 style="margin-top:36px">Kendi 3D simülasyonunu kodlamak isteyenler için başlangıç kodu</h3>
+  <p>9. sınıf Enerji ve 10. sınıf Enerji üniteleri için: three.js ile zıplayan top. Öğrenci <code>g</code>, <code>e</code> ve başlangıç yüksekliğini değiştirerek başlar; her sekmede kaybolan mekanik enerjiyi hesaplayan bir satır ekleyerek ünite paketine dönüştürür.</p>
+  <div class="btns" style="margin-bottom:8px"><button type="button" id="copyStarter">Başlangıç kodunu kopyala</button><span class="msg" id="smsg" role="status"></span></div>
+<textarea id="starter" readonly aria-label="three.js başlangıç kodu"><!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>3D Simülasyonum</title>
+<style>body{margin:0}canvas{display:block}</style></head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// 1) Sahne, kamera ve çizici
+const sahne = new THREE.Scene();
+const kamera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 1000);
+kamera.position.set(0, 6, 14);
+const cizici = new THREE.WebGLRenderer({ antialias: true });
+cizici.setSize(innerWidth, innerHeight);
+document.body.appendChild(cizici.domElement);
+sahne.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1));
+sahne.add(new THREE.GridHelper(20, 20));
+
+// 2) Nesne: zıplayan top
+const kure = new THREE.Mesh(
+  new THREE.SphereGeometry(0.5, 32, 16),
+  new THREE.MeshStandardMaterial({ color: 0xff6b4a })
+);
+sahne.add(kure);
+
+// 3) Fizik değişkenleri (BUNLARI DEĞİŞTİRİN)
+const g = 9.81;   // yerçekimi ivmesi (m/s²) – Ay için 1.62 deneyin
+const e = 0.8;    // sekme katsayısı (0 ile 1 arası)
+let y = 8;        // başlangıç yüksekliği (m)
+let v = 0;        // başlangıç hızı (m/s)
+
+// 4) Animasyon döngüsü
+let once = performance.now();
+function dongu(simdi) {
+  const dt = Math.min((simdi - once) / 1000, 0.05);
+  once = simdi;
+  v -= g * dt;
+  y += v * dt;
+  if (y < 0.5) { y = 0.5; v = -v * e; }
+  kure.position.y = y;
+  kamera.lookAt(0, 3, 0);
+  cizici.render(sahne, kamera);
+  requestAnimationFrame(dongu);
+}
+requestAnimationFrame(dongu);
+</script>
+</body></html></textarea>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#cfe7e2;padding:32px 16px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+</style>
+<footer><div class="w">
+  <div><b style="color:#fff">Gazipaşa Fen Lisesi</b> · Antalya / Gazipaşa · Kurum kodu 763638</div>
+  <div>"Öğrencinin Gözünden Öğrenme" Okul Özel Projesi · 2026-GNL-OOP-763638</div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx = (x, d = 2) => Number(x).toLocaleString('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const route = () => {
+  let h = location.hash.slice(1);
+  if (!/^[a-z]+$/.test(h) || !document.querySelector(`[data-p="${h}"]`)) h = 'home';
+  document.querySelectorAll('[data-p]').forEach(e => e.classList.toggle('on', e.dataset.p === h));
+  document.querySelectorAll('nav.bar a').forEach(a => { const t = a.getAttribute('href').slice(1); a.setAttribute('aria-current', (t === h || (h === 'home' && t === 'anasayfa')) ? 'page' : 'false'); });
+  scrollTo(0, 0);
+};
+addEventListener('hashchange', route); route();
+const chips = (el, items, cur, key) => { el.innerHTML = items.map(x => `<button type="button" aria-pressed="${x === cur}" data-${key}="${esc(x)}">${esc(x)}</button>`).join(''); };
+
+/* ================= SİSTEM ================= */
+const LV = [
+  ['a', 'lv1', 'Seviye 1', 'Ünite projesi', [['Kim', 'Her öğrenci, her dönem bir kez'], ['Süre', '3–4 hafta, ders içi ve ev'], ['Ekip', 'Bireysel ya da 2 kişi'], ['Ürün', '8 parçalı ünite paketi ve proje sayfası'], ['Sergi', 'Sınıfta akran öğretimi, okul sitesi'], ['Not', 'Ders performans notu']]],
+  ['b', 'lv2', 'Seviye 2', 'Yerel proje', [['Kim', 'Kapı 1\'i geçen ekipler'], ['Süre', '8–10 hafta'], ['Ekip', '2–3 öğrenci ve danışman'], ['Ürün', 'Gazipaşa\'dan toplanan veriyle araştırma, tasarım ya da inceleme'], ['Sergi', '4006 bilim fuarı, okul bilim şenliği, belediye ve muhtarlıkla paylaşım'], ['Not', 'Proje ödevi notu ve sertifika']]],
+  ['c', 'lv3', 'Seviye 3', 'Yarışma projesi', [['Kim', 'Kapı 2\'yi geçen ekipler'], ['Süre', '4–8 ay'], ['Ekip', '2204-A\'da en fazla 3 öğrenci, 1 danışman'], ['Ürün', 'Özgün araştırma raporu ya da çalışan prototip'], ['Hedef', 'TÜBİTAK 2204-A, TEKNOFEST lise yarışmaları'], ['Not', 'Okul vitrini, yarışma dosyası']]]
+];
+$('#lvcards').innerHTML = LV.map(l => `<div class="lvc ${l[0]}"><span class="lv ${l[1]}">${l[2]}</span><h3>${l[3]}</h3><dl>${l[4].map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`).join('');
+const GATES = [
+  ['Kapı 1 · Ünite projesinden yerel projeye', ['Ünite paketi rubriği en az 80 puan', 'Soru, Gazipaşa\'da ölçülebilir bir veriye bağlanabiliyor (sıcaklık, basınç, su, enerji, bitki, trafik…)', 'Öğrenci gönüllü, en az bir ekip arkadaşı bulunmuş', 'Danışman öğretmen önerisi ve 2 sayfalık proje planı (soru, değişkenler, veri toplama, malzeme, takvim)', 'Etik ve izin kontrol listesi dolduruldu']],
+  ['Kapı 2 · Yerel projeden yarışma projesine', ['Özgünlük taraması yapıldı: TÜBİTAK geçmiş proje listeleri, DergiPark, Google Akademik', 'Test edilebilir hipotez, kontrol ya da karşılaştırma grubu, en az 3 tekrar', 'Veriler istatistikle yorumlanabilecek kadar (ortalama, standart sapma, grafik)', 'Hedef yarışma tek ve net; proje başka bir yarışmaya gönderilmedi', 'MEB araştırma izni, veli onamı, kurum izni gibi gerekli izinler belirlendi', 'Proje Koordinasyon Kurulu sunumu ve onayı']]
+];
+$('#gates').innerHTML = GATES.map(g => `<div class="gate"><h3>${g[0]}</h3><ul>${g[1].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ================= MÜFREDAT ================= */
+// [ünite, konular, ünite projesi, yerel proje, yarışma projesi, hedef etiketi, sim id]
+const CUR = {
+  9: {
+    Fizik: [
+      ['Fizik Bilimi ve Kariyer Keşfi', 'Fiziğin doğası, alt dalları, diğer disiplinlerle ilişkisi, bilim insanları, kariyer alanları', 'Fiziğin her alt dalını Gazipaşa\'dan bir meslekle eşleştiren etkileşimli kariyer haritası.', 'Havalimanı, sera, enerji ve sağlık çalışanlarıyla röportaj: "Fizik Gazipaşa\'da nerede çalışıyor?" dijital sergisi.', 'Yarışmaya uygun değil; kariyer farkındalığı ürünü olarak okul sitesinde kalır.', '4006 · İnceleme', ''],
+      ['Kuvvet ve Hareket', 'Temel ve türetilmiş büyüklükler, SI, skaler ve vektörel büyüklükler, vektör toplama ve bileşenler, temel kuvvetler, konum, yer değiştirme, sürat, hız, ivme, hareket türleri', 'Vektör toplamayı 3D simülasyonla anlatan paket; okul koridorunda "alınan yol mu, yer değiştirme mi?" ölçüm etkinliği.', 'Bisikletle ve servisle okula geliş güzergâhlarında telefon GPS\'iyle ortalama sürat ve ortalama hız karşılaştırması.', 'Telefon ivmeölçeriyle hareket analizi yapan bir uygulama ve doğruluğunun video analiziyle sınanması.', '2204-A Fizik / Yazılım', 'vektor'],
+      ['Akışkanlar', 'Basınç, durgun sıvı basıncı, açık hava basıncı, kaldırma kuvveti, akış sürati ile basınç ilişkisi (Bernoulli)', 'Farklı sıvılarda yüzme ve batmayı 3D tankta gösteren kaldırma kuvveti paketi.', 'Sera damla sulama hatlarında hat boyunca basınç kaybının ölçülmesi; deniz suyu ile musluk suyunda yüzme farkı.', 'Elektrik kullanmadan çalışan, yükseklik farkıyla beslenen sera sulama sistemi tasarımı ve verim ölçümü.', '2204-A Teknoloji Tasarım', 'kaldirma'],
+      ['Enerji', 'İç enerji, ısı ve sıcaklık, öz ısı, ısı sığası, hal değişimi, ısıl denge, iletim, konveksiyon, ışıma, yalıtım', 'Isıl dengeyi metal blok ve su ile gösteren paket; model sınırları (hal değişimi) tartışması.', 'Yaz aylarında sınıf sıcaklıklarının ölçülmesi; perde, folyo, yalıtım levhası gibi malzemelerin karşılaştırılması.', 'Muz sapı gibi tarımsal atıklardan yalıtım malzemesi üretimi ve ısı iletim katsayısının ölçülmesi.', '2204-A Teknoloji Tasarım · TEKNOFEST İklim', 'isil']
+    ],
+    Kimya: [
+      ['Etkileşim', 'Kimya hayattır: günlük hayatta kimya, güvenli kullanım, alt disiplinler, kariyer. Atomdan periyodik tabloya: atom modelleri, orbitaller, elektron dizilimi, periyodik özellikler', 'Atom yarıçapı ve iyonlaşma enerjisini 3D sütunlu periyodik tablo olarak yeniden hazırlama.', 'Evlerdeki temizlik ürünlerinin etiket ve güvenlik işaretlerinin taranması; yanlış karıştırma riskleri broşürü.', 'Okul laboratuvarı için kimyasal envanter ve güvenlik uyarı uygulaması.', '2204-A Yazılım', ''],
+      ['Çeşitlilik', 'Metalik, iyonik ve kovalent bağ, Lewis yapıları, polarlık, adlandırma, London, dipol-dipol ve hidrojen bağı, katılar, sıvıların yüzey gerilimi, viskozite, buhar basıncı', 'Lewis yapısı ve polarlığı 3D molekül modelleriyle anlatan paket.', 'Yerel bal, zeytinyağı ve sabun örneklerinde viskozite ve yüzey gerilimi karşılaştırması.', 'Bitkisel kaynaklı doğal yüzey aktif maddelerle yüzey geriliminin düşürülmesi.', '2204-A Kimya', 'vsepr'],
+      ['Sürdürülebilirlik', 'Nanoparçacıklar, metal nanoparçacıklar, metal ve alaşımların çevresel etkileri, yeşil kimya, atık azaltma', 'Yeşil kimya ilkelerini okul laboratuvar deneylerine uygulayan rehber.', 'Okul ve mahallede pil ve metal atık toplama noktalarının haritası ve geri kazanım miktarı.', 'Bitki özütüyle yeşil sentezlenen metal nanoparçacıkların özelliklerinin incelenmesi (danışman ve güvenlik denetiminde).', '2204-A Kimya · TEKNOFEST İklim', '']
+    ],
+    Biyoloji: [
+      ['Yaşam', 'Bilim olarak biyoloji, bilimsel süreç, araştırma etiği, canlıların ortak özellikleri, sınıflandırma, üç üst âlem, biyoçeşitlilik, endemik türler', 'Sınıflandırma basamaklarını dijital tayin anahtarına dönüştüren paket.', 'Okul bahçesi ve kıyı şeridinin bitki ve böcek envanteri; fotoğrafla dijital tayin anahtarı (toplama yapılmadan).', 'Bölgedeki endemik bir bitki türünün yayılış haritası ve tehdit analizi.', '2204-A Biyoloji', ''],
+      ['Organizasyon', 'Su ve mineraller, karbonhidrat, lipit, protein, enzimler, nükleik asitler, vitaminler, hücre ve organeller, zardan madde geçişi, hücreden organizmaya', 'DNA ve hücre organellerini 3D modelle anlatan paket; enzim etkinliği.', 'Yerel meyvelerde (muz, narenciye) C vitamini karşılaştırması; sıcaklığın katalaz aktivitesine etkisi.', 'Muz depolama koşullarının olgunlaşma enzimlerine etkisi ve hasat sonrası kaybın azaltılması.', '2204-A Biyoloji', 'dna']
+    ],
+    Matematik: [
+      ['Sayılar', 'Üslü ve köklü ifadeler, gerçek sayı aralıkları, sayı kümeleri, özdeşlikler, matematiksel doğrulama', 'Köklü ifadeleri kare ve küp modelleriyle 3D anlatan paket.', 'Gazipaşa nüfus ve sera alanı verilerinde büyük sayıların bilimsel gösterimle karşılaştırılması.', 'Sayı örüntüleri üzerine özgün bir ispat çalışması.', '2204-A Matematik', ''],
+      ['Nicelikler ve Değişimler', 'Fonksiyon, bağımlı ve bağımsız değişken, doğrusal fonksiyonlar ve grafikleri, mutlak değer fonksiyonu, doğrusal denklem ve eşitsizlikler, modelleme', 'Elektrik ve su faturalarını doğrusal fonksiyonla modelleyen paket.', 'Okulun aylık su ve elektrik tüketiminin doğrusal modelle tahmini ve tasarruf hedefi.', 'Sera sulamasında tüketim modeli ve en uygun sulama planı.', '2204-A Matematik', ''],
+      ['Geometrik Şekiller', 'Üçgende iç ve dış açılar, açı-kenar bağıntıları, üçgen eşitsizliği, geometrik ispat', 'Üçgen eşitsizliğini çubuklarla ve dijital geometriyle keşfettiren paket.', 'Okul bahçesinde üçgenleme ile uzaklık ölçümü.', '—', '', ''],
+      ['Eşlik ve Benzerlik', 'Öteleme, yansıma, dönme, üçgenlerde eşlik ve benzerlik, Tales, Öklid ve Pisagor teoremleri', 'Gölge yöntemiyle yükseklik ölçümünü benzerlikle anlatan paket.', 'Okul binası ve bayrak direğinin yüksekliğini gölge ve benzerlikle ölçüp 10. sınıf trigonometri yöntemiyle karşılaştırma.', 'Selinus antik kentindeki bir yapının fotoğraflardan benzerlikle ölçeklenmesi ve 3B modeli.', '2204-A Matematik / Tarih', 'trig'],
+      ['Algoritma ve Bilişim', 'Algoritma, problem çözme adımları, sayı problemleri, mantık bağlaçları, niceleyiciler, algoritmanın doğruluğu', 'Bir sayı problemi için akış şeması ve Python kodu içeren paket.', 'Okul kantininde sıra bekleme süresini azaltan algoritma önerisi.', 'Okul ders programı çakışmalarını çözen algoritma.', '2204-A Yazılım', ''],
+      ['İstatistiksel Araştırma Süreci', 'İstatistiksel soru, veri toplama, nokta grafiği, histogram, kutu grafiği, ortalama, ortanca, standart sapma, çıkarım', 'Sınıf verisiyle kutu grafiği hazırlatan paket.', 'Gazipaşa\'nın son 10 yıllık sıcaklık verisinde yaz aylarının değişimi.', 'Yerel iklim verisiyle sıcak hava dalgası sıklığının analizi.', 'TEKNOFEST İklim · 2204-A Coğrafya', ''],
+      ['Veriden Olasılığa', 'Deney, örnek uzay, olay, göreli sıklık, deneysel ve teorik olasılık, ağaç diyagramı', 'Zar ve para deneylerini simülasyonla çok sayıda tekrarlatan paket.', 'Okul servislerinin gecikme olasılığının gözlem verisiyle tahmini.', '—', '', '']
+    ]
+  },
+  10: {
+    Fizik: [
+      ['Kuvvet ve Hareket', 'Sabit hızlı hareket, konum, yer değiştirme, hız, ivme, bir boyutta sabit ivmeli hareket, konum-zaman, hız-zaman, ivme-zaman grafikleri ve dönüşümleri', 'Araç hareketini 3D ve canlı grafiklerle eşzamanlı gösteren "grafikler arası dönüşüm" paketi.', 'Okul önündeki yolda araç hızlarının video analizi (Tracker) ve okul bölgesi hız sınırı önerisi.', 'Video tabanlı, düşük maliyetli araç hızı ölçüm sistemi ve okul bölgelerinde güvenlik uygulaması.', '2204-A Fizik / Yazılım', 'hareket'],
+      ['Enerji', 'İş, güç, kinetik ve potansiyel enerji, mekanik enerjinin korunumu, yenilenebilir ve yenilenemez kaynaklar, enerji tasarrufu', 'Sarkaçta enerji dönüşümünü canlı enerji çubuklarıyla gösteren paket.', 'Okulun elektrik tüketimi ve çatıya kurulacak güneş panellerinin karşılama oranı hesabı.', 'Seralar için güneşi takip eden panel düzeneği ve verim karşılaştırması.', '2204-A Teknoloji Tasarım · TEKNOFEST İnsanlık Yararına Teknolojiler', 'sarkac'],
+      ['Elektrik', 'Basit devreler, akım, potansiyel fark, direnç, Ohm yasası, seri, paralel ve karışık bağlama, eşdeğer direnç, üreteçlerin bağlanması, elektrik güvenliği, topraklama', 'Seri ve paralel bağlamayı akan yüklerle gösteren devre paketi.', 'Evlerde uzatma kablosu ve priz kullanım güvenliği taraması ve farkındalık çalışması.', 'Aşırı akımda uyaran, tüketimi kaydeden akıllı uzatma kablosu prototipi.', '2204-A Teknoloji Tasarım', 'devre'],
+      ['Dalgalar', 'Periyodik hareket, dalga boyu, genlik, periyot, frekans, dalga hızı, enine ve boyuna, mekanik ve elektromanyetik dalgalar, su dalgalarında yansıma ve kırılma, rezonans, deprem dalgaları', 'Dalga leğeni simülasyonuyla λ = v / f ilişkisini ve girişimi keşfettiren paket.', 'Sallanma masasında okul binası maketiyle rezonans deneyi; deprem bilinci sergisi.', 'Telefon ivmeölçerlerinden oluşan düşük maliyetli titreşim izleme ağı ya da rezonans sönümleyici tasarımı.', '2204-A Fizik / Teknoloji Tasarım', 'dalga']
+    ],
+    Kimya: [
+      ['Etkileşim', 'Kimyasal değişimin göstergeleri, çökelme, indirgenme-yükseltgenme ve asit-baz tepkimeleri, mol, denkleştirme, stokiyometri, gazların özellikleri, ideal gaz denklemi, gazların yayılması', 'Mol kavramını "bir mol tepsisi" ölçek modeli ve hesap aracıyla anlatan paket.', 'Seralarda kullanılan gübre etiketlerinden stokiyometriyle azot miktarının hesaplanması ve doğru doz rehberi.', 'CO₂ sensörüyle seralarda gaz düzeyinin izlenmesi ve fotosentezle ilişkisi (biyolojiyle ortak).', '2204-A Kimya', ''],
+      ['Çeşitlilik', 'Çözünme, polar ve apolar maddeler, çözünürlük ve etkileyen faktörler, derişim, molarite, ppm, koligatif özellikler', 'Derişim ve ppm\'i günlük örneklerle anlatan paket.', 'Gazipaşa çeşme ve kuyu sularında sertlik ve çözünmüş katı (TDS, ppm) ölçümü ve haritası.', 'Muz kabuğundan hazırlanan adsorbanla sudan boya giderimi.', '2204-A Kimya', ''],
+      ['Sürdürülebilirlik', 'Yeşil kimya, atom ekonomisi, su ayak izi, atmosferdeki tepkimeler, hava kirliliği, ozon incelmesi, asit yağmuru, sera etkisi, karbon ve emisyon ayak izi', 'Karbon ve su ayak izi hesaplayıcısı içeren paket.', 'Okulun karbon ve su ayak izi raporu ve azaltma planı.', 'Yerel tarımda su ayak izinin azaltılması üzerine araştırma.', 'TEKNOFEST İklim · 2204-A Kimya', '']
+    ],
+    Biyoloji: [
+      ['Enerji', 'Canlılarda enerji ve metabolizma, fotosentez ve hızını etkileyen faktörler, kemosentez, hücresel solunum, fermantasyon, sindirim ve emilim', 'Işık şiddeti ile fotosentez hızı ilişkisini veri setiyle anlatan paket.', 'Sera örtü malzemesi ve ışık renginin fide büyümesine etkisi.', 'Sensörlü mini serada ışık, CO₂ ve sıcaklığın fotosentez hızına etkisi.', '2204-A Biyoloji / Teknoloji Tasarım', ''],
+      ['Ekoloji', 'Ekosistem bileşenleri, popülasyon, tür içi ve türler arası etkileşimler, süksesyon, madde ve enerji akışı, besin ağı, ekolojik piramitler, biyolojik birikim, madde döngüleri, ekolojik sürdürülebilirlik', 'Av-avcı popülasyonunu Scratch veya Python ile simüle eden besin ağı paketi.', 'Kıyıda plastik atık sayımı ve mikroplastik gözlemi.', 'Kıyı ekosisteminde plastik kirliliğinin mevsimsel değişimi.', 'TEKNOFEST İklim · 2204-A Biyoloji', '']
+    ],
+    Matematik: [
+      ['Geometrik Şekiller', 'Dik üçgende trigonometrik oranlar, trigonometrik özdeşlikler, üçgenin yardımcı elemanları, alan, sinüs ve kosinüs teoremleri', 'Klinometre ve 3D simülasyonla yükseklik ölçümünü anlatan trigonometri paketi.', 'Okul çevresindeki yapıların telefon klinometresiyle yükseklik haritası.', 'Drone görüntüsü olmadan, açı ölçümleriyle arazi eğimi haritası.', '2204-A Matematik', 'trig'],
+      ['İstatistiksel Araştırma Süreci', 'İki kategorik değişkenli veri, iki yönlü tablolar, göreli ve koşullu göreli sıklık, sütun grafikleri, çıkarımların değerlendirilmesi', 'Okul anketinden iki yönlü tablo hazırlatan paket.', 'Öğrencilerin ulaşım türü ile okula varış saatinin ilişkisi (MEB izinli anket).', 'Ekran süresi ile uyku düzeni ilişkisi (izinler alınarak).', '2204-A Psikoloji / Matematik', ''],
+      ['Sayılar', 'Asal sayılar, bölenler, bölünebilme, EBOB, EKOK, sayı problemleri', 'Döngüsel olayları (servis, ışık) EKOK ile çözdüren paket.', 'Trafik ışıkları ve servis saatlerinin EKOK ile uyumlanması.', '—', '', ''],
+      ['Nicelikler ve Değişimler', 'Fonksiyon, ikinci dereceden, karekök ve rasyonel fonksiyonlar, grafikler, dönüşümler, ters fonksiyon, denklem ve eşitsizlikler, modelleme', 'Fonksiyon dönüşümlerini dinamik grafiklerle anlatan paket; 3D yüzey ileri uzantı olarak.', 'Fıskiye ve su hortumu parabolünün fotoğraftan modellenmesi.', 'Fonksiyon modelleriyle sera içi sıcaklık tahmini.', '2204-A Matematik', 'yuzey'],
+      ['Sayma, Algoritma ve Bilişim', 'Sayma yöntemleri, sıralama ve seçme durumları, algoritmik düşünme, akış şeması, işlemlerin algoritmik gösterimi', 'Sayma problemlerini kodla doğrulatan paket.', 'Okul kulüp seçimlerinde adil dağıtım algoritması.', 'Optimizasyon algoritmasıyla okul servis güzergâhı planlama.', '2204-A Yazılım', ''],
+      ['Analitik İnceleme', 'Dik koordinat sistemi, iki nokta arası uzaklık, doğru parçasını bölen nokta, doğrunun eğimi ve denklemi, kesişme, paralellik', 'Gazipaşa haritası üzerinde koordinatlarla uzaklık ve eğim hesaplatan paket.', 'Okul çevresindeki rampaların eğiminin ölçülmesi ve erişilebilirlik standartlarıyla karşılaştırılması.', 'Erişilebilirlik için eğim ölçen mobil uygulama.', '2204-A Yazılım / Matematik', ''],
+      ['Veriden Olasılığa', 'Olasılık deneyleri ve verilerden olasılık tahmini (ayrıntılar için programa bakınız)', 'Olasılığı simülasyon ve gerçek deneyle karşılaştıran paket.', 'Hava durumu tahminlerinin Gazipaşa\'da ne kadar tuttuğunun incelenmesi.', '—', '', '']
+    ]
+  }
+};
+// [slug, başlık, sınıf, ünite, değiştirilebilenler, deney görevi]
+const PHET = [
+  ['vector-addition', 'Vektör Toplama', '9', 'Kuvvet ve Hareket', 'Vektörlerin büyüklüğü ve yönü, bileşenlerin gösterimi', 'B vektörünün yönünü 30\'ar derece değiştir, bileşkenin büyüklüğünü tabloya yaz; en büyük ve en küçük bileşkenin hangi açılarda oluştuğunu bul.'],
+  ['forces-and-motion-basics', 'Kuvvet ve Hareket: Temel Bilgiler', '9', 'Kuvvet ve Hareket', 'Uygulanan kuvvet, kütle, sürtünme, net kuvvet', 'Kütleyi sabit tut, net kuvveti 5 farklı değere ayarla; cismin süratinin değişimini gözle ve net kuvvet sıfırken ne olduğunu açıkla.'],
+  ['gravity-force-lab', 'Kütle Çekim Kuvveti Laboratuvarı', '9', 'Kuvvet ve Hareket', 'İki kütle ve aralarındaki uzaklık', 'Uzaklığı 2, 3 ve 4 katına çıkar; kuvvetin kaçta birine düştüğünü bul. Temel kuvvetler içinde kütle çekiminin yerini tartış.'],
+  ['under-pressure', 'Basınç', '9', 'Akışkanlar', 'Derinlik, sıvının yoğunluğu, kütle çekim ivmesi, kabın şekli, açık hava basıncı', 'Basınç ölçeri 5 farklı derinliğe koy, P–h grafiğini çiz. Sonra kabın şeklini değiştir: aynı derinlikte basınç değişiyor mu?'],
+  ['buoyancy', 'Kaldırma Kuvveti', '9', 'Akışkanlar', 'Cismin kütlesi ve hacmi, sıvının türü', 'Aynı cismi farklı sıvılara koy; batan hacmi ve kaldırma kuvvetini ölç. Sonuçları 3D Lab\'daki tankla karşılaştır.'],
+  ['density', 'Yoğunluk', '9', 'Akışkanlar', 'Kütle, hacim, madde türü', 'Gizemli cisimlerin kütle ve hacmini ölç, yoğunluk tablosundan hangi madde olduklarını bul.'],
+  ['energy-forms-and-changes', 'Enerji Biçimleri ve Değişimleri', '9', 'Enerji', 'Isıtma ve soğutma, demir, tuğla, su, zeytinyağı, enerji akışı', 'Aynı ısıtıcıyla demir bloğu ve suyu ısıt; hangisinin sıcaklığının daha hızlı arttığını ölç ve öz ısıyla açıkla.'],
+  ['states-of-matter-basics', 'Maddenin Halleri: Temel Bilgiler', '9', 'Enerji', 'Sıcaklık, madde türü (su, neon, argon, oksijen)', 'Suyu ısıtırken tanecik hareketini gözle; hal değişimi sırasında sıcaklığın neden sabit kaldığını iç enerjiyle açıkla.'],
+  ['energy-skate-park-basics', 'Enerji Kaykay Parkı: Temel Bilgiler', '10', 'Enerji', 'Pist şekli, kaykaycının kütlesi, sürtünme, başlangıç yüksekliği', 'Kaykaycıyı 5 farklı yükseklikten bırak, en alttaki hızı ölç; v² ile h arasındaki ilişkiyi grafikle göster. Sürtünmeyi açınca enerji grafiği nasıl değişiyor?'],
+  ['pendulum-lab', 'Sarkaç Laboratuvarı', '10', 'Enerji', 'İp uzunluğu, kütle, başlangıç açısı, kütle çekim ivmesi, sürtünme', 'Periyodu uzunluğa, kütleye ve açıya göre ayrı ayrı ölç; yalnızca biri değişirken diğerlerini sabit tut. Ay\'da periyot ne olur?'],
+  ['masses-and-springs', 'Kütleler ve Yaylar', '10', 'Enerji', 'Asılan kütle, yay sabiti, sönüm, kütle çekim ivmesi', 'Yaya 5 farklı kütle as, uzama miktarını ölç; kuvvet–uzama grafiğinden yay sabitini bul, enerji çubuklarını incele.'],
+  ['circuit-construction-kit-dc', 'Devre Kurma Kiti: DC', '10', 'Elektrik', 'Pil, ampul, direnç, anahtar, ampermetre, voltmetre, seri ve paralel bağlama', 'İki ampulü önce seri sonra paralel bağla; her durumda akımı ve gerilimi ölçüp parlaklıkları karşılaştır. Eşdeğer direnci ölçümlerden hesapla.'],
+  ['ohms-law', 'Ohm Yasası', '10', 'Elektrik', 'Gerilim ve direnç', 'Direnci sabit tutup gerilimi 5 değere ayarla, I–V grafiğini çiz; eğimin neyi verdiğini açıkla.'],
+  ['resistance-in-a-wire', 'Bir Telin Direnci', '10', 'Elektrik', 'Özdirenç, telin uzunluğu, kesit alanı', 'Uzunluğu iki katına çıkar, sonra alanı iki katına çıkar; direncin nasıl değiştiğini tabloya yaz. Evlerde kalın kablo kullanılmasının nedenini açıkla.'],
+  ['waves-intro', 'Dalgalar: Giriş', '10', 'Dalgalar', 'Frekans, genlik; su, ses ve ışık dalgaları', 'Su dalgasında frekansı 5 değere ayarla, cetvelle dalga boyunu ölç; f·λ çarpımının sabit kaldığını göster.'],
+  ['wave-on-a-string', 'İpte Dalga', '10', 'Dalgalar', 'Frekans, genlik, ip gerginliği, sönüm, sabit ve serbest uç', 'Gerginliği değiştirip atmanın hızını ölç. Sabit uçta ve serbest uçta yansıyan atmanın şeklini karşılaştır.'],
+  ['wave-interference', 'Dalga Girişimi', '10', 'Dalgalar', 'Kaynak sayısı, kaynaklar arası uzaklık, frekans, genlik', 'İki kaynakla düğüm çizgilerini say; kaynak aralığını artırınca ve frekansı değiştirince sayı nasıl değişiyor? 3D Lab dalga leğeniyle karşılaştır.'],
+  ['projectile-motion', 'Eğik Atış', 'ileri', 'İleri uzantı (11. sınıf)', 'Atış açısı, ilk hız, kütle, hava direnci, yükseklik', 'Hava direnci kapalı ve açıkken menzili 5 açı için ölç; hava direncinin en uygun açıyı nasıl değiştirdiğini tartış.'],
+  ['gravity-and-orbits', 'Kütle Çekimi ve Yörüngeler', 'ileri', 'İleri uzantı · uzay ve astronomi', 'Güneş ve gezegen kütlesi, uzaklık, hız', 'Güneşin kütlesini yarıya indir; Dünya\'nın yörüngesi ve periyodu nasıl değişiyor? Okul projesinin uzay ve astronomi hedefine bağla.'],
+  ['my-solar-system', 'Güneş Sistemim', 'ileri', 'İleri uzantı · uzay ve astronomi', 'Cisimlerin kütlesi, konumu ve hızı', 'İki cisimli kararlı bir yörünge kur, sonra üçüncü bir cisim ekleyip sistemin kararlılığını gözle.']
+];
+const phetURL = s => `https://phet.colorado.edu/sims/html/${s}/latest/${s}_all.html?locale=tr`;
+let fS = '10', fD = 'Fizik';
+const DERS4 = ['Fizik', 'Kimya', 'Biyoloji', 'Matematik'];
+function renderUnits() {
+  chips($('#fsinif'), ['9. sınıf', '10. sınıf'], fS + '. sınıf', 's');
+  chips($('#fders'), DERS4, fD, 'd');
+  $('#units').innerHTML = CUR[fS][fD].map(u => `<div class="unit"><div><h3>${u[0]}</h3><p class="k">${u[1]}</p>${u[6] ? `<button type="button" class="simb" data-sim="${u[6]}">3D simülasyonu aç</button>` : ''}${fD === 'Fizik' && PHET.some(p => p[2] === fS && p[3] === u[0]) ? ` <a class="simb" href="#deneyimler" data-pf="${fS}" style="display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;margin-top:12px">Ders deneyimleri</a>` : ''}</div><div class="paths">
+    <div class="path"><span class="lv lv1">Ünite projesi</span><p>${u[2]}</p></div>
+    <div class="path"><span class="lv lv2">Yerel proje</span><p>${u[3]}<span class="tg">4006 bilim fuarı · okul bilim şenliği</span></p></div>
+    <div class="path"><span class="lv lv3">Yarışma</span><p>${u[4]}${u[5] ? `<span class="tg">${u[5]}</span>` : ''}</p></div></div></div>`).join('');
+}
+$('#fsinif').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fS = b.dataset.s.split('.')[0]; renderUnits(); } });
+$('#fders').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fD = b.dataset.d; renderUnits(); } });
+let openSim = () => {};
+$('#units').addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) { location.hash = 'lab'; openSim(b.dataset.sim); } });
+renderUnits();
+
+/* ================= ÜNİTE PAKETİ ================= */
+const PKG = [
+  ['Ünite haritası', 'Ünitenin konuları ve öğrenme çıktıları, programdan alınıp kendi cümlelerinizle; tek sayfalık kavram haritası.'],
+  ['Kavram yanılgıları', 'Bu ünitede öğrencilerin en sık yaptığı 3 hata ve her birinin doğrusu. Sınıf arkadaşlarınızla kısa bir anketle bulun.'],
+  ['3D simülasyon / model', 'Laboratuvardaki bir simülasyonu uyarlayın ya da GeoGebra, PhET, Tinkercad veya kodla yenisini yapın. En az 2 değişken ayarlanabilir olsun.'],
+  ['Keşif etkinliği', 'Simülasyonla 15 dakikada yapılacak çalışma kâğıdı: tahmin et → dene → ölç → açıkla.'],
+  ['Gazipaşa bağlantısı', 'Konunun Gazipaşa\'da nerede görüldüğü: sera, deniz, havalimanı, tarım, iklim, tarihî yapılar.'],
+  ['Ölçme soruları', 'Cevap anahtarlı 5 soru; en az 2\'si ortak yazılı sınavlardaki gibi senaryo temelli ve açık uçlu.'],
+  ['Akran öğretimi', '3–5 dakikalık anlatım videosu ya da sınıfta 10 dakikalık ders. Arkadaşlarınızdan kısa geri bildirim alın.'],
+  ['Öğrencinin gözünden', 'Bu üniteyi öğrenirken zorlandığınız yer ve onu nasıl çözdüğünüz. Paketin en kişisel ve en değerli bölümü.']
+];
+$('#pkg').innerHTML = PKG.map((p, i) => `<div class="pk"><div class="n">${i + 1}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+/* ================= TAKVİM ================= */
+const TL = [
+  ['Eylül–Ekim 2026', '', 'l1', 'Seviye 1 başlar', 'Her öğrenci 1. dönem ünitesini seçer, ünite paketini hazırlar.'],
+  ['23 Eyl 2026 – 4 Oca 2027', 'now', 'l3', 'TÜBİTAK 2204-A 2027 başvuruları', 'Başvurular TÜBİTAK Yönetim Bilgi Sistemi üzerinden. Bu yıl yalnızca zaten olgunlaşmış bir çalışma varsa başvurulmalı; yeni projeler 2028 çağrısına hazırlanır.'],
+  ['30 Kas 2026', '', 'l2', '4006 bilim fuarı 13. dönem okul başvurusu (kapandı)', 'Başvuru kurum adına yapılır. Okul başvurmadıysa bu yıl okul içi bilim şenliği düzenlenir, Eylül 2027\'de 14. döneme başvurulur.'],
+  ['10 Oca 2027', 'now', 'l3', 'TEKNOFEST 2027 teknoloji yarışmaları son başvuru', 'Takım başvuruları teknofest.org üzerinden. Lise kategorilerinin şartları her yarışmanın şartnamesinde.'],
+  ['Şubat 2027', '', 'l2', 'Kapı 1 kararları', 'Seviye 1 paketleri değerlendirilir; seçilen ekipler Seviye 2 planlarını sunar.'],
+  ['1 Mar – 5 Haz 2027', '', 'l2', '4006 bilim fuarı dönemi', 'Desteklenen okullar fuarlarını bu aralıkta yapar. Okul bilim şenliği için de uygun dönem.'],
+  ['Mart 2027', '', 'l3', 'TEKNOFEST lise iklim ve kutup araştırma yarışmaları', '2026\'da son başvuru 23 Mart\'tı. 2027 tarihleri TEKNOFEST duyurusundan izlenir.'],
+  ['Mayıs–Haziran 2027', '', 'l3', 'Kapı 2 kararları', 'Proje Koordinasyon Kurulu, 2028 2204-A ve TEKNOFEST için ekipleri seçer; yaz planı yapılır.'],
+  ['1–4 Tem 2027', '', 'l3', 'TEKNOFEST Mavi Vatan, İzmir', 'Finale kalan takımlar için.'],
+  ['Eylül 2027', '', 'l3', 'Yeni 2204-A çağrısı (beklenen)', 'Önceki yıllarda çağrı eylülde açıldı. Seviye 3 ekipleri raporlarını hazır hâle getirir.']
+];
+$('#tl').innerHTML = TL.map(t => `<div class="ti ${t[1]}"><div class="d">${t[0]}</div><div class="dot ${t[2]}"></div><div class="c"><b>${t[3]}</b><span>${t[4]}</span></div></div>`).join('');
+const CY = [
+  ['Eylül – Kasım', ['Seviye 1: 1. dönem ünite paketleri', 'Okul 4006 başvurusu (kasım)', 'Seviye 3 ekipleri 2204-A raporunu bitirir']],
+  ['Aralık – Şubat', ['2204-A başvurusu (ocak başı)', 'TEKNOFEST takım başvuruları', 'Kapı 1: Seviye 2 ekipleri belirlenir']],
+  ['Mart – Haziran', ['Seviye 1: 2. dönem ünite paketleri', 'Seviye 2: veri toplama ve 4006 fuarı', 'Kapı 2: yarışma ekipleri seçilir']],
+  ['Temmuz – Ağustos', ['TEKNOFEST finalleri', 'Seviye 3 ekipleri yaz planıyla veri toplar', 'Zümre ünite paketlerini günceller']]
+];
+$('#cycle').innerHTML = CY.map(c => `<div class="cy"><b>${c[0]}</b><ul>${c[1].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ================= ROLLER VE ETİK ================= */
+const ROLES = [
+  ['Öğrenci', ['Proje defterini haftalık tutar (tarih, yapılan iş, sorun, sonraki adım)', 'Danışmanıyla haftada 15 dakika görüşür', 'Verisini ham hâliyle saklar, değiştirmez']],
+  ['Danışman öğretmen', ['Ünite seçiminde yönlendirir, fikri daraltır', 'Haftalık defter kontrolü, Kapı önerisi', '2204-A\'da bir danışman birden çok projeye bakabilir; alan sınırı yoktur']],
+  ['Zümre', ['Ünite paketlerini programa uygunluk açısından kontrol eder', 'Onaylanan paketleri bir sonraki yılın derslerinde kullanır', 'Her yıl ünite listesini programla karşılaştırıp günceller']],
+  ['Proje Koordinasyon Kurulu', ['Müdür yardımcısı, her alandan bir öğretmen, bilişim öğretmeni', 'Kapı 1 ve Kapı 2 kararları, takvim takibi', 'İzinlerin ve yayın onaylarının kontrolü']],
+  ['Kodlama ve robotik kulübü', ['Okul proje sitesinin bakımı', '3D simülasyon ve Arduino için teknik destek', 'Kendi kodunu yazan öğrencilere mentorluk']],
+  ['Veli', ['18 yaş altı öğrenciler için onam', 'Fotoğraf ve ad kullanım izni', 'Saha çalışmalarında güvenlik bilgisi']]
+];
+$('#roles').innerHTML = ROLES.map(r => `<div class="rc"><h3>${r[0]}</h3><ul>${r[1].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+const ETH = [
+  ['Öğrenci, veli, öğretmen ya da personelden veri toplanacaksa MEB araştırma uygulama izni planlandı', '2204-A çağrısına göre bu durumda izin belgesi gerekir.'],
+  ['Katılımcılardan gönüllü onam, 18 yaş altı için veli onamı alınacak', ''],
+  ['MEB dışı bir kurumda (belediye, sera, işletme) çalışılacaksa o kurumun izin yazısı alınacak', ''],
+  ['Omurgalı hayvanlara zarar, girişimsel işlem ya da sağlık riski yok', 'Bu tür projeler 2204-A\'da elenir.'],
+  ['Laboratuvar güvenliği: kimyasallar danışman denetiminde, güvenlik bilgi formları okundu', ''],
+  ['Fikir öğrencinin kendisine ait; özgünlük taraması yapıldı', 'Başvurular geçmiş projeler ve yayınlarla benzerlik açısından taranır.'],
+  ['Proje başka bir yarışmaya gönderilmedi, önceki yılların projesi değil', ''],
+  ['Yapay zekâ araçları kullanıldıysa nerede ve nasıl kullanıldığı rapora yazılacak', 'Okul kuralı: metin ve veri öğrencinin kendisine ait olmalı.']
+];
+$('#eth').innerHTML = ETH.map((e, i) => `<label><input type="checkbox" data-i="${i}"><span>${e[0]}${e[1] ? `<small>${e[1]}</small>` : ''}</span></label>`).join('');
+const ethUpd = () => { const n = document.querySelectorAll('#eth input:checked').length; $('#ethsum').textContent = n === ETH.length ? 'Tüm maddeler tamam: proje başlayabilir.' : `${n} / ${ETH.length} madde işaretlendi.`; };
+$('#eth').addEventListener('change', ethUpd); ethUpd();
+
+/* ================= ŞABLON ================= */
+const SECS = [
+  ['Kapak', 'Proje adı (en fazla 15 kelime), ekip, sınıf, ünite, seviye, danışman, okul projesindeki hedef.'],
+  ['Problem', 'Günlük hayattan ya da üniteden çıkan, cevabı araştırılabilir tek bir soru.'],
+  ['Amaç ve hipotez', 'Bağımsız ve bağımlı değişkenler, beklenen sonuç.'],
+  ['Araştırma', 'Bilimsel arka plan, kendi cümlelerinizle, kaynak göstererek.'],
+  ['Yöntem ve araçlar', 'Adım adım; malzeme, araç, güvenlik önlemleri.'],
+  ['3B model / simülasyon', 'Ayarlanabilir değişkenleri olan model ve bağlantısı. Sayısal derslerde zorunlu.'],
+  ['Veriler ve bulgular', 'Tablolar, grafikler, birimler; ham veri saklanır.'],
+  ['Sonuç ve tartışma', 'Hipotezle karşılaştırma, modelin sınırlılıkları, öneriler.'],
+  ['Öğrencinin gözünden', 'Öz değerlendirme: ne öğrendim, nerede zorlandım.'],
+  ['Kaynakça ve etik', 'Kaynaklar, izinler, onamlar, yapay zekâ kullanım beyanı.']
+];
+$('#secs').innerHTML = SECS.map((s, i) => `<div class="sec"><div class="n">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const EXTRA = [
+  ['lv1', 'Seviye 1 ek şartları', ['8 parçalı ünite paketi eksiksiz', 'En az 1 simülasyon ya da 3B model', '5 soruluk ölçme bölümü ve cevap anahtarı', 'Sayfa uzunluğu serbest; akıcı ve görsel']],
+  ['lv2', 'Seviye 2 ek şartları', ['4006 türü seçilir: araştırma, tasarım ya da inceleme', 'Gazipaşa\'dan toplanmış gerçek veri; en az 10 ölçüm', 'Proje defteri ve fotoğraflı süreç kaydı', 'Fuar için poster ve 3 dakikalık sunum']],
+  ['lv3', 'Seviye 3 ek şartları (2204-A)', ['TÜBİTAK proje yazım şablonu, tek PDF', 'Özet 150–250 kelime, rapor 2–20 sayfa, başlık en fazla 15 kelime', 'Ekler: izin ve formlar PDF, dosya başına en fazla 10 MB, kişisel bilgi olmadan', 'İsteğe bağlı video: MP4, en fazla 3 dakika ve 10 MB']]
+];
+$('#extra').innerHTML = EXTRA.map(e => `<div class="ex"><span class="lv ${e[0]}">${e[1]}</span><ul>${e[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ================= RUBRİK ================= */
+const RUBS = {
+  'Seviye 1 · Ünite projesi': { c: 'var(--l1)', n: 'Ders performans notuna dönüştürülür. 80 ve üzeri Kapı 1 için ön şarttır.', r: [['Kavram doğruluğu', 'Ünite kavramları doğru ve programla uyumlu', 25], ['3D simülasyon / model', 'Çalışıyor, en az 2 ayarlanabilir değişken', 20], ['Keşif etkinliği ve sorular', 'Etkinlik uygulanabilir, en az 2 senaryo sorusu', 20], ['Akran öğretimi', 'Anlatım anlaşılır, geri bildirim alınmış', 15], ['Sayfa ve sunum', 'Şablona uygun, kaynaklı, görsel', 10], ['Öğrencinin gözünden', 'Somut ve samimi öz değerlendirme', 10]] },
+  'Seviye 2 · Yerel proje': { c: 'var(--l2)', n: 'Okul içi değerlendirme. Fuar sunumunda ziyaretçi ve jüri gözlemleri de not edilir.', r: [['Yöntem ve veri', 'Tekrarlanabilir yöntem, en az 10 gerçek ölçüm', 25], ['Yerel problemin tanımı', 'Gazipaşa\'daki ihtiyaç açık ve kanıtlı', 15], ['Ürün / model', 'Problemle doğrudan ilişkili, çalışıyor', 20], ['Toplumla paylaşım', 'Fuar sunumu, poster, ilgili kurumla paylaşım', 20], ['Proje defteri ve iş birliği', 'Haftalık kayıt, görev paylaşımı', 10], ['Etik ve izinler', 'Kontrol listesi tam', 10]] },
+  'Seviye 3 · Yarışma projesi': { c: 'var(--l3)', n: 'Okul içi ön seçim içindir. Yarışmada TÜBİTAK ve TEKNOFEST\'in yayımladığı değerlendirme ölçütleri esas alınır.', r: [['Özgünlük', 'Benzer çalışmalardan farkı açıkça gösterilmiş', 25], ['Bilimsel yöntem', 'Hipotez, kontrol grubu, en az 3 tekrar', 25], ['Veri analizi', 'İstatistik, hata payı, doğru grafik', 20], ['Uygulanabilirlik ve etki', 'Gerçek bir soruna katkı, maliyet', 15], ['Rapor ve sunum', 'Şablona ve sayfa sınırlarına uygun', 15]] }
+};
+let curR = Object.keys(RUBS)[0];
+function renderRub() {
+  chips($('#rtabs'), Object.keys(RUBS), curR, 'r');
+  const R = RUBS[curR];
+  $('#rub').innerHTML = R.r.map(r => `<div class="rr"><div><b>${r[0]}</b><small>${r[1]}</small></div><div class="track"><div class="fill" style="width:${r[2] * 4}%;background:${R.c}"></div></div><div class="pt">${r[2]}</div></div>`).join('');
+  $('#rnote').textContent = R.n;
+}
+$('#rtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { curR = b.dataset.r; renderRub(); } });
+renderRub();
+
+/* ================= 3D MOTORU ================= */
+if (!window.THREE) { $('#lhint').textContent = '3D kütüphanesi yüklenemedi; sayfayı yenileyin.'; }
+else {
+const Y = new THREE.Vector3(0, 1, 0);
+function view(canvas, rad, auto) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(45, 1.4, 0.1, 1000);
+  const o = { th: 0.9, ph: 1.05, rad, tg: new THREE.Vector3(), auto: reduce ? 0 : auto };
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.85));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(6, 12, 8); scene.add(dl);
+  const v = { r, scene, cam, o, tick: null, vis: true };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(size); ro.observe(canvas);
+  const io = new IntersectionObserver(es => { v.vis = es[0].isIntersecting; }); io.observe(canvas);
+  let d = null;
+  canvas.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY }; o.auto = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+  canvas.addEventListener('pointermove', e => { if (!d) return; o.th += (e.clientX - d.x) * 0.01; o.ph = Math.min(2.9, Math.max(0.2, o.ph - (e.clientY - d.y) * 0.01)); d = { x: e.clientX, y: e.clientY }; });
+  const up = () => { d = null; };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); o.rad = Math.min(200, Math.max(3, o.rad * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+  let last = performance.now();
+  const loop = t => {
+    const dt = Math.min((t - last) / 1000, 0.05); last = t;
+    if (v.vis) {
+      o.th += o.auto * dt;
+      if (v.tick) v.tick(dt);
+      if (v.cam2) v.cam2(cam);
+      else { cam.position.set(o.tg.x + o.rad * Math.sin(o.ph) * Math.cos(o.th), o.tg.y + o.rad * Math.cos(o.ph), o.tg.z + o.rad * Math.sin(o.ph) * Math.sin(o.th)); cam.lookAt(o.tg); }
+      r.render(scene, cam);
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  return v;
+}
+const clear = g => { while (g.children.length) { const c = g.children.pop(); c.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) n.material.dispose(); }); } };
+const mat = (c, x = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.45, metalness: 0.05 }, x));
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function rod(g, a, b, r, color) { const d = b.clone().sub(a), L = d.length(); if (L < 1e-4) return null; const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 12), typeof color === 'string' ? mat(color) : color); m.position.copy(a.clone().lerp(b, 0.5)); m.quaternion.setFromUnitVectors(Y, d.normalize()); g.add(m); return m; }
+function arrow(g, from, vec, color, r = 0.07) {
+  const L = vec.length(); if (L < 1e-3) return;
+  const dir = vec.clone().normalize(), hl = Math.min(0.6, L * 0.35);
+  rod(g, from, from.clone().add(dir.clone().multiplyScalar(L - hl)), r, color);
+  const hd = new THREE.Mesh(new THREE.ConeGeometry(r * 2.6, hl, 16), mat(color)); hd.position.copy(from.clone().add(dir.clone().multiplyScalar(L - hl / 2))); hd.quaternion.setFromUnitVectors(Y, dir); g.add(hd);
+}
+const grid = (g, s = 10, n = 10, y = 0) => { const gr = new THREE.GridHelper(s, n, 0x9cc8c0, 0x2f6f78); gr.position.y = y; g.add(gr); return gr; };
+
+/* --- dalga yüzeyi (hero ve lab) --- */
+function wave(g, opts) {
+  const geo = new THREE.PlaneGeometry(12, 12, 96, 96); geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x3aa6c4, roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide, wireframe: !!opts.wire }));
+  g.add(m);
+  const src = opts.n === 2 ? [[-opts.d / 2, 0], [opts.d / 2, 0]] : [[0, 0]];
+  const dots = src.map(s => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), mat('#ff6b4a')); b.position.set(s[0], 0, s[1]); g.add(b); return b; });
+  const p = geo.attributes.position, k = 2 * Math.PI / opts.lam, w = 2 * Math.PI * opts.f;
+  let t = 0;
+  const upd = dt => {
+    if (!opts.freeze) t += dt;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i); let y = 0;
+      for (const s of src) { const r = Math.hypot(x - s[0], z - s[1]); y += opts.A * Math.sin(k * r - w * t) / Math.sqrt(1 + 0.6 * r); }
+      p.setY(i, y);
+    }
+    p.needsUpdate = true; geo.computeVertexNormals();
+    dots.forEach(b => b.position.y = opts.A * Math.sin(-w * t) + 0.05);
+  };
+  upd(0); return upd;
+}
+{
+  const hv = view($('#heroc'), 27, 0.05), sc = hv.scene, S = 3, gg = 9.81, LIFT = 1.5;
+  hv.o.ph = 1.08; hv.o.th = 1.2; hv.o.tg.set(0, 2.2, 0);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(15, 64), mat('#13606b', { roughness: 0.95 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; sc.add(ground);
+  const sea = new THREE.Mesh(new THREE.RingGeometry(15, 40, 64), mat('#17708c', { roughness: 0.35 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.05; sc.add(sea);
+  [[-11, 2], [-10, -6], [10, 7], [11, -3], [0, 11], [-4, 10.5], [5, -10], [-2, -11]].forEach(([x, z], i) => {
+    const h = 1.6 + (i % 3) * 0.5; rod(sc, V3(x, 0, z), V3(x + 0.25, h, z), 0.1, '#7a5a3a');
+    for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5, lf = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.4, 6), mat('#2f9e6e')); lf.position.set(x + 0.25 + Math.cos(a) * 0.5, h - 0.1, z + Math.sin(a) * 0.5); lf.rotation.set(Math.sin(a) * 1.3, 0, -Math.cos(a) * 1.3); sc.add(lf); }
+  });
+  const P = [[-8, 0.6, 4], [-8, 2.6, 1], [-8, 5, -2], [-7.6, 6.9, -4.6], [-6, 7.2, -6.2], [-4, 4, -6.8], [-2, 0.8, -6.2], [0, 3.4, -5.2], [2, 5, -4.6], [4, 2, -5.2], [6, 0.8, -4.2], [7.6, 2.4, -1.6], [7.6, 3.2, 1], [6, 2.2, 3.4], [4, 1, 5], [2, 2.6, 6.6], [0, 1.2, 7.2], [-2, 2.1, 6.8], [-4, 0.9, 6.6], [-6.6, 0.6, 6.2]].map(p => V3(...p));
+  const curve = new THREE.CatmullRomCurve3(P, true, 'catmullrom', 0.5), L = curve.getLength(), N = 520;
+  let uTop = 0, yTop = 0; for (let i = 0; i <= N * 0.4; i++) { const y = curve.getPointAt(i / N).y; if (y > yTop) { yTop = y; uTop = i / N; } }
+  const rail = mat('#d9f2ec', { metalness: 0.5, roughness: 0.3 }), tie = mat('#7a5a3a'), sup = mat('#9cc8c0', { metalness: 0.3 }), lft = [], rgt = [];
+  for (let i = 0; i < N; i++) {
+    const u = i / N, p = curve.getPointAt(u), t = curve.getTangentAt(u), sd = t.clone().cross(Y).normalize().multiplyScalar(0.32);
+    lft.push(p.clone().add(sd)); rgt.push(p.clone().sub(sd));
+    if (i % 5 === 0) rod(sc, p.clone().add(sd).add(V3(0, -0.06, 0)), p.clone().sub(sd).add(V3(0, -0.06, 0)), 0.045, tie);
+    if (i % 13 === 0 && p.y > 0.9) rod(sc, V3(p.x, 0, p.z), V3(p.x, p.y - 0.1, p.z), 0.06, sup);
+  }
+  [lft, rgt].forEach(a => sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(a, true), N, 0.065, 8, true), rail)));
+  const cars = [0, 1, 2].map(k => {
+    const c = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.32, 0.95), mat(k ? '#ff8a6e' : '#ff6b4a')); b.position.y = 0.2; c.add(b);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.12), mat('#10282d')); seat.position.set(0, 0.45, -0.3); c.add(seat);
+    for (let j = 0; j < 2; j++) { const hd = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), mat('#f2c9a0')); hd.position.set(j ? 0.14 : -0.14, 0.62, -0.12); c.add(hd); }
+    sc.add(c); return c;
+  });
+  const Etop = gg * yTop * S + (LIFT * S) ** 2 / 2;
+  let u = 0.01, vR = LIFT * S, e = gg * 0.6 * S + vR * vR / 2, loss = 0, run = !reduce, ride = false, fric = false;
+  const bp = $('#hz_play'), br = $('#hz_ride'), bf = $('#hz_fr');
+  const lab = () => { bp.textContent = run ? 'Durdur' : 'Başlat'; bp.setAttribute('aria-pressed', String(!run)); br.textContent = ride ? 'Trenden in' : 'Trene bin'; br.setAttribute('aria-pressed', String(ride)); bf.textContent = 'Sürtünme: ' + (fric ? 'açık' : 'kapalı'); bf.setAttribute('aria-pressed', String(fric)); };
+  bp.addEventListener('click', () => { run = !run; lab(); });
+  br.addEventListener('click', () => { ride = !ride; hv.cam.fov = ride ? 72 : 45; hv.cam.updateProjectionMatrix(); hv.cam2 = ride ? cam => { const p = curve.getPointAt(u); cam.position.set(p.x, p.y + 0.95, p.z); const q = curve.getPointAt((u + 0.02) % 1); cam.lookAt(q.x, q.y + 0.7, q.z); } : null; if (ride) run = true; lab(); });
+  bf.addEventListener('click', () => { fric = !fric; lab(); });
+  lab();
+  hv.tick = dt => {
+    const p0 = curve.getPointAt(u), hR = p0.y * S;
+    if (run) {
+      if (u < uTop) { vR = LIFT * S; e = gg * hR + vR * vR / 2; loss = 0; }
+      else { vR = Math.sqrt(Math.max(2 * (e - gg * hR), 2.25)); if (fric) { const dE = 0.35 * vR * dt; e -= dE; loss += dE; } }
+      u = (u + vR * dt / (L * S)) % 1;
+    }
+    cars.forEach((c, k) => { const uk = (u - k * 1.05 / L + 1) % 1, p = curve.getPointAt(uk), t = curve.getTangentAt(uk); c.position.copy(p).add(V3(0, 0.08, 0)); c.lookAt(c.position.clone().add(t)); c.visible = !(ride && k === 0); });
+    const Ek = vR * vR / 2, Ep = gg * hR, pc = x => Math.min(100, Math.max(0, x / Etop * 100)) + '%';
+    $('#hz_v').textContent = fx(vR * 3.6, 0); $('#hz_h').textContent = fx(hR, 1) + ' m';
+    $('#hz_k').style.width = pc(Ek); $('#hz_p').style.width = pc(Ep); $('#hz_q').style.width = pc(loss);
+    $('#hz_s').textContent = !run ? 'Durduruldu' : u < uTop ? 'Zincir treni yukarı çekiyor: motor iş yapıyor' : fric ? 'Sürtünme mekanik enerjiyi ısıya dönüştürüyor' : 'Serbest hareket: Ep ve Ek birbirine dönüşüyor';
+  };
+}
+
+/* --- yüzey (matematik ileri) --- */
+const FN = {
+  dalga: { l: 'z = a·sin(b·x)·cos(b·y)', f: (x, y, a, b) => a * Math.sin(b * x) * Math.cos(b * y) },
+  eyer: { l: 'z = a·b·(x² − y²) / 10', f: (x, y, a, b) => a * b * (x * x - y * y) / 10 },
+  gauss: { l: 'z = a·e^(−b·(x² + y²) / 4)', f: (x, y, a, b) => a * 2 * Math.exp(-b * (x * x + y * y) / 4) },
+  paraboloid: { l: 'z = a·b·(x² + y²) / 10', f: (x, y, a, b) => a * b * (x * x + y * y) / 10 }
+};
+function surface(f, a, b, wire) {
+  const g = new THREE.PlaneGeometry(10, 10, 90, 90); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position, n = p.count, col = new Float32Array(n * 3);
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < n; i++) { const z = f(p.getX(i), -p.getZ(i), a, b); p.setY(i, z); mn = Math.min(mn, z); mx = Math.max(mx, z); }
+  const c1 = new THREE.Color('#1aa596'), c2 = new THREE.Color('#ff6b4a'), c = new THREE.Color();
+  for (let i = 0; i < n; i++) { const t = mx > mn ? (p.getY(i) - mn) / (mx - mn) : 0.5; c.copy(c1).lerp(c2, t); col.set([c.r, c.g, c.b], i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+  return { m: new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.55, wireframe: wire })), mn, mx };
+}
+
+/* --- panel yardımcıları --- */
+const ctl = (id, l, min, max, st, val, unit = '') => `<div class="ctl"><label for="${id}">${l}<output id="${id}_o">${fx(val)}${unit}</output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${val}" data-u="${unit}"></div>`;
+const sel = (id, l, opts) => `<div class="ctl"><label for="${id}">${l}</label><select id="${id}">${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+const rd = items => `<div class="read">${items.map(i => `<div><small>${i[0]}</small><b id="${i[1]}">–</b></div>`).join('')}</div>`;
+const head = (u, t, q) => `<p class="un">${u}</p><h3>${t}</h3><p class="q">${q}</p>`;
+const task = t => `<div class="task"><b>Ünite paketi görevi:</b> ${t}</div>`;
+const num = id => +$('#' + id).value;
+const set = (id, t) => { const e = $('#' + id); if (e) e.textContent = t; };
+const tcol = T => { const c = new THREE.Color(); c.setHSL(0.62 * (1 - Math.min(1, Math.max(0, T / 120))), 0.85, 0.5); return c; };
+
+/* VSEPR verisi */
+const tri = deg => { const ca = Math.sqrt((Math.cos(deg * Math.PI / 180) + 0.5) / 1.5), sa = Math.sqrt(1 - ca * ca); return [0, 1, 2].map(i => [sa * Math.cos(i * 2 * Math.PI / 3), -ca, sa * Math.sin(i * 2 * Math.PI / 3)]); };
+const hh = 104.5 / 2 * Math.PI / 180;
+const MOL = {
+  'CH₄ – metan': { c: 'C', b: [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(d => ['H', d]), lp: [], geo: 'Düzgün dörtyüzlü', ang: '109,5°', pol: 'Apolar' },
+  'NH₃ – amonyak': { c: 'N', b: tri(107).map(d => ['H', d]), lp: [[0, 1, 0]], geo: 'Üçgen piramit', ang: '107°', pol: 'Polar' },
+  'H₂O – su': { c: 'O', b: [['H', [Math.sin(hh), -Math.cos(hh), 0]], ['H', [-Math.sin(hh), -Math.cos(hh), 0]]], lp: [[0, 0.58, 0.82], [0, 0.58, -0.82]], geo: 'Kırık doğru (V)', ang: '104,5°', pol: 'Polar' },
+  'CO₂ – karbondioksit': { c: 'C', b: [['O', [1, 0, 0]], ['O', [-1, 0, 0]]], lp: [], geo: 'Doğrusal', ang: '180°', pol: 'Apolar' },
+  'BF₃ – bor triflorür': { c: 'B', b: [0, 1, 2].map(i => ['F', [Math.cos(i * 2 * Math.PI / 3), 0, Math.sin(i * 2 * Math.PI / 3)]]), lp: [], geo: 'Düzlem üçgen', ang: '120°', pol: 'Apolar' }
+};
+
+/* ================= SİMÜLASYONLAR ================= */
+const SIMS = {
+  vektor: { d: 'Fizik 9', t: 'Vektörler', rad: 16, hint: 'Mavi A, yeşil B, mercan bileşke R = A + B · Sürükle: döndür',
+    html: () => head('9. sınıf · Kuvvet ve Hareket', 'Vektör toplama ve bileşke', 'İki vektörün yönü değişince bileşke nasıl değişir?') +
+      ctl('v_a', '|A| büyüklüğü', 1, 8, 0.5, 5) + ctl('v_ta', 'A yönü (yatayda)', 0, 360, 5, 0, '°') +
+      ctl('v_b', '|B| büyüklüğü', 1, 8, 0.5, 4) + ctl('v_tb', 'B yönü (yatayda)', 0, 360, 5, 60, '°') + ctl('v_pb', 'B yükselme açısı', -60, 60, 5, 0, '°') +
+      `<label class="chk"><input type="checkbox" id="v_ht" checked> Uç uca ekleme yöntemini göster</label>` +
+      rd([['|R| bileşke', 'v_r'], ['A ile B arası açı', 'v_ab'], ['Rx', 'v_rx'], ['Ry (düşey)', 'v_ry']]) +
+      task('B\'nin yönünü 0°\'den 180°\'ye 30\'ar derece artırıp |R| değerlerini tabloya yazın. |A − B| ≤ |R| ≤ |A + B| eşitsizliğini verilerinizle gösterin.'),
+    build(v, g) {
+      const dir = (t, p) => { t *= Math.PI / 180; p *= Math.PI / 180; return V3(Math.cos(p) * Math.cos(t), Math.sin(p), -Math.cos(p) * Math.sin(t)); };
+      const A = dir(num('v_ta'), 0).multiplyScalar(num('v_a')), B = dir(num('v_tb'), num('v_pb')).multiplyScalar(num('v_b')), R = A.clone().add(B), O = V3(0, 0, 0);
+      grid(g, 20, 20); g.add(new THREE.AxesHelper(9));
+      arrow(g, O, A, '#3d7fd9'); arrow(g, O, B, '#2f9e6e'); arrow(g, O, R, '#ff6b4a', 0.09);
+      if ($('#v_ht').checked) { arrow(g, A, B, '#9ad8b8', 0.04); }
+      set('v_r', fx(R.length())); set('v_ab', fx(A.angleTo(B) * 180 / Math.PI, 1) + '°'); set('v_rx', fx(R.x)); set('v_ry', fx(R.y));
+      v.o.tg.set(0, 1, 0); return null;
+    } },
+  kaldirma: { d: 'Fizik 9', t: 'Sıvı basıncı ve kaldırma', rad: 11, hint: '20 cm\'lik küp · Yeşil ok kaldırma kuvveti, kırmızı ok ağırlık',
+    html: () => head('9. sınıf · Akışkanlar', 'Sıvı basıncı ve kaldırma kuvveti', 'Bir cisim neden yüzer, neden batar? Basınç derinlikle nasıl değişir?') +
+      sel('k_l', 'Sıvı', [[1000, 'Su · 1000 kg/m³'], [1030, 'Deniz suyu · 1030 kg/m³'], [920, 'Zeytinyağı · 920 kg/m³'], [1260, 'Gliserin · 1260 kg/m³'], [13600, 'Cıva · 13600 kg/m³']]) +
+      ctl('k_c', 'Küpün yoğunluğu', 100, 9000, 10, 600, ' kg/m³') + ctl('k_d', 'Basınç sondası derinliği', 0, 60, 1, 30, ' cm') +
+      `<button type="button" id="k_go" style="margin:4px 0 6px">Küpü yeniden bırak</button>` +
+      rd([['Durum', 'k_st'], ['Batan hacim', 'k_f'], ['Ağırlık G', 'k_g'], ['Kaldırma kuvveti', 'k_fk'], ['Sıvı basıncı (sonda)', 'k_p'], ['Toplam basınç', 'k_pt']]) +
+      `<div class="hint" id="k_mat"></div>` +
+      task('Küp yoğunluğunu sabit tutup sıvıyı değiştirin; batan hacim oranının ρ<sub>cisim</sub> / ρ<sub>sıvı</sub> olduğunu 5 ölçümle gösterin. Deniz suyunda yüzmenin neden daha kolay olduğunu açıklayın.'),
+    build(v, g) {
+      const rl = num('k_l'), rc = num('k_c'), dcm = num('k_d'), gg = 9.81, V = 0.008, LC = { 1000: '#3d9be0', 1030: '#2a7fbf', 920: '#c9b23a', 1260: '#9fd0e6', 13600: '#b8bcc4' };
+      const tank = new THREE.Mesh(new THREE.BoxGeometry(4, 3.8, 3), mat('#ffffff', { transparent: true, opacity: 0.08 })); tank.position.y = 1.9; g.add(tank);
+      const ed = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4, 3.8, 3)), new THREE.LineBasicMaterial({ color: 0xd9f2ec })); ed.position.y = 1.9; g.add(ed);
+      const liq = new THREE.Mesh(new THREE.BoxGeometry(3.96, 3, 2.96), mat(LC[rl], { transparent: true, opacity: 0.35, depthWrite: false })); liq.position.y = 1.5; g.add(liq);
+      const f = rc / rl, tgt = f < 0.999 ? 3 - f + 0.5 : f > 1.001 ? 0.5 : 1.5;
+      const cg = new THREE.Group(); cg.position.set(-0.6, 4.6, 0); g.add(cg);
+      cg.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat('#c98a4a')));
+      const G = rc * V * gg, Fk = rl * gg * V * Math.min(f, 1), sc = 1 / 70;
+      arrow(cg, V3(0.25, -0.5, 0), V3(0, -Math.max(G * sc, 0.25), 0), '#e8402f', 0.05);
+      const fkA = new THREE.Group(); cg.add(fkA);
+      const probe = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), mat('#ffd166')); probe.position.set(1.3, 3 - dcm / 20, 0.8); g.add(probe);
+      rod(g, V3(1.3, 3.9, 0.8), probe.position.clone(), 0.025, '#ffd166');
+      const P = rl * gg * dcm / 100;
+      set('k_st', f < 0.999 ? 'Yüzer' : f > 1.001 ? 'Batar' : 'Askıda'); set('k_f', '%' + fx(Math.min(f, 1) * 100, 0)); set('k_g', fx(G, 1) + ' N');
+      set('k_p', fx(P / 1000, 2) + ' kPa'); set('k_pt', fx((P + 101325) / 1000, 1) + ' kPa');
+      const M = [[160, 'mantar'], [600, 'çam tahtası'], [917, 'buz'], [1050, 'plastik (PS)'], [2700, 'alüminyum'], [7870, 'demir'], [8960, 'bakır']];
+      const nm = M.reduce((a, b) => Math.abs(b[0] - rc) < Math.abs(a[0] - rc) ? b : a);
+      $('#k_mat').textContent = `Bu yoğunluk yaklaşık ${nm[1]} (${fx(nm[0], 0)} kg/m³) ile aynı.`;
+      $('#k_go').onclick = () => { cg.position.y = 4.6; };
+      v.o.tg.set(0, 1.8, 0);
+      return dt => {
+        cg.position.y += (tgt - cg.position.y) * Math.min(1, dt * 2.2);
+        const sub = Math.max(0, Math.min(1, 3 - (cg.position.y - 0.5)));
+        const fk = rl * gg * V * sub;
+        clear(fkA); arrow(fkA, V3(-0.25, 0.5, 0), V3(0, Math.max(fk * sc, 0.001), 0), '#2f9e6e', 0.05);
+        set('k_fk', fx(fk, 1) + ' N');
+      };
+    } },
+  isil: { d: 'Fizik 9', t: 'Isıl denge', rad: 10, hint: 'Renk sıcaklığı gösterir: mavi soğuk, kırmızı sıcak',
+    html: () => head('9. sınıf · Enerji', 'Isıl denge ve öz ısı', 'Sıcak bir metal blok suya bırakılınca ortak sıcaklık ne olur?') +
+      sel('i_m', 'Blok maddesi', [[900, 'Alüminyum · c = 900 J/kg·°C'], [450, 'Demir · c = 450 J/kg·°C'], [385, 'Bakır · c = 385 J/kg·°C'], [128, 'Kurşun · c = 128 J/kg·°C']]) +
+      ctl('i_mb', 'Blok kütlesi', 0.1, 2, 0.1, 0.5, ' kg') + ctl('i_tb', 'Blok ilk sıcaklığı', 20, 300, 5, 150, ' °C') +
+      ctl('i_mw', 'Su kütlesi', 0.1, 2, 0.1, 1, ' kg') + ctl('i_tw', 'Su ilk sıcaklığı', 0, 60, 1, 20, ' °C') +
+      `<button type="button" id="i_go" style="margin:4px 0 6px">Bloğu suya bırak</button>` +
+      rd([['Denge sıcaklığı', 'i_eq'], ['Aktarılan ısı', 'i_q'], ['Su (anlık)', 'i_w'], ['Blok (anlık)', 'i_b']]) + `<div class="alert" id="i_al"></div>` +
+      task('Aynı kütle ve sıcaklıkta dört farklı metal için denge sıcaklığını ölçün. Öz ısı ile sıcaklık değişimi arasındaki ilişkiyi grafikle gösterin; denge sıcaklığı 100 °C\'yi aşınca modelin neden geçersiz olduğunu açıklayın.'),
+    build(v, g) {
+      const cb = num('i_m'), mb = num('i_mb'), Tb0 = num('i_tb'), mw = num('i_mw'), Tw0 = num('i_tw'), cw = 4186;
+      const Teq = (mb * cb * Tb0 + mw * cw * Tw0) / (mb * cb + mw * cw), Q = mw * cw * (Teq - Tw0);
+      const hw = 0.6 + mw * 1.2;
+      const glass = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 3.4, 48, 1, true), mat('#ffffff', { transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); glass.position.y = 1.7; g.add(glass);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.06, 48), mat('#d9f2ec', { transparent: true, opacity: 0.4 })); g.add(base);
+      const wm = mat('#3d9be0', { transparent: true, opacity: 0.55, depthWrite: false }); const water = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, hw, 48), wm); water.position.y = hw / 2; g.add(water);
+      const s = 0.35 + 0.35 * Math.cbrt(mb); const bm = mat('#999999', { metalness: 0.6, roughness: 0.3 }); const blk = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), bm); blk.position.y = 4.4; g.add(blk);
+      grid(g, 6, 6, -0.01);
+      let Tw = Tw0, Tb = Tb0, drop = false;
+      set('i_eq', fx(Teq, 1) + ' °C'); set('i_q', fx(Q / 1000, 2) + ' kJ');
+      $('#i_al').textContent = Teq >= 100 ? 'Denge sıcaklığı 100 °C\'ye ulaşıyor: su kaynar ve hal değiştirir. Bu model hal değişimini hesaba katmadığı için sonuç geçersizdir.' : '';
+      $('#i_go').onclick = () => { drop = true; Tw = Tw0; Tb = Tb0; blk.position.y = 4.4; };
+      v.o.tg.set(0, 1.6, 0);
+      return dt => {
+        if (drop) {
+          const ty = s / 2 + 0.05; blk.position.y += (ty - blk.position.y) * Math.min(1, dt * 3);
+          if (blk.position.y < hw) { const k = 1 - Math.exp(-dt * 0.7); Tw += (Teq - Tw) * k; Tb += (Teq - Tb) * k; }
+        }
+        wm.color.copy(tcol(Tw)); bm.color.copy(tcol(Tb)).lerp(new THREE.Color('#999999'), 0.35);
+        set('i_w', fx(Tw, 1) + ' °C'); set('i_b', fx(Tb, 1) + ' °C');
+      };
+    } },
+  hareket: { d: 'Fizik 10', t: 'Hareket grafikleri', rad: 22, hint: 'Direkler her 1 saniyede aracın bulunduğu konumu işaretler',
+    html: () => head('10. sınıf · Kuvvet ve Hareket', 'Sabit ivmeli hareket ve grafikler', 'Konum, hız ve ivme grafikleri birbirine nasıl dönüşür?') +
+      ctl('h_v', 'İlk hız v₀', -10, 20, 1, 2, ' m/s') + ctl('h_a', 'İvme a', -4, 4, 0.5, 1.5, ' m/s²') +
+      `<div class="row2"><button type="button" id="h_go">Başlat (10 s)</button></div>` +
+      `<canvas class="gr" id="h_gr" aria-label="Konum-zaman, hız-zaman ve ivme-zaman grafikleri"></canvas>` +
+      rd([['Zaman', 'h_t'], ['Konum x', 'h_x'], ['Hız v', 'h_vv'], ['Alınan yol', 'h_s']]) +
+      task('v₀ = 10 m/s ve a = −2 m/s² için aracın durduğu ve geri döndüğü anı grafikte bulun. Yer değiştirme ile alınan yolun neden farklı olduğunu hız-zaman grafiğinin altında kalan alanla açıklayın.'),
+    build(v, g) {
+      const v0 = num('h_v'), a = num('h_a'), T = 10, X = t => v0 * t + a * t * t / 2;
+      let mn = 0, mx = 0; for (let i = 0; i <= 100; i++) { const x = X(T * i / 100); mn = Math.min(mn, x); mx = Math.max(mx, x); }
+      const span = Math.max(mx - mn, 10), s = 18 / span, mid = (mn + mx) / 2, P = x => (x - mid) * s;
+      const road = new THREE.Mesh(new THREE.BoxGeometry(22, 0.1, 3), mat('#3b4a4f', { roughness: 0.9 })); road.position.y = -0.05; g.add(road);
+      for (let i = -10; i <= 10; i += 2) { const l = new THREE.Mesh(new THREE.BoxGeometry(1, 0.02, 0.12), mat('#ffffff')); l.position.set(i, 0.01, 0); g.add(l); }
+      const zero = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.03, 3), mat('#ffd166')); zero.position.set(P(0), 0.02, 0); g.add(zero);
+      const car = new THREE.Group(); g.add(car);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.9), mat('#ff6b4a')); body.position.y = 0.45; car.add(body);
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.4, 0.8), mat('#d9f2ec')); cab.position.set(-0.1, 0.85, 0); car.add(cab);
+      [[-0.5, 0.45], [0.5, 0.45], [-0.5, -0.45], [0.5, -0.45]].forEach(w => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.15, 16), mat('#111111')); wh.rotation.x = Math.PI / 2; wh.position.set(w[0], 0.22, w[1]); car.add(wh); });
+      const posts = new THREE.Group(); g.add(posts);
+      const cv = $('#h_gr'), ctx = cv.getContext('2d');
+      const tstar = a !== 0 ? -v0 / a : -1;
+      const dist = t => (tstar > 0 && tstar < t) ? Math.abs(X(tstar)) + Math.abs(X(t) - X(tstar)) : Math.abs(X(t));
+      let t = 0, run = false, nextPost = 1;
+      const draw = () => {
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio, 2); if (!w) return;
+        if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.font = '12px Inter, sans-serif';
+        const rows = [['x (m)', X, mn, mx], ['v (m/s)', tt => v0 + a * tt, Math.min(0, v0, v0 + a * T), Math.max(0, v0, v0 + a * T)], ['a (m/s²)', () => a, Math.min(0, a) - 1, Math.max(0, a) + 1]];
+        const ph = h / 3, L = 58, R = w - 10;
+        rows.forEach((r, i) => {
+          const y0 = i * ph + 8, y1 = (i + 1) * ph - 8, lo = r[2], hi = r[3] === r[2] ? r[2] + 1 : r[3];
+          const Yp = val => y1 - (val - lo) / (hi - lo) * (y1 - y0), Xp = tt => L + tt / T * (R - L);
+          ctx.strokeStyle = '#ffffff40'; ctx.beginPath(); ctx.moveTo(L, Yp(0)); ctx.lineTo(R, Yp(0)); ctx.moveTo(L, y0); ctx.lineTo(L, y1); ctx.stroke();
+          ctx.fillStyle = '#cfe7e2'; ctx.fillText(r[0], 4, (y0 + y1) / 2 + 4);
+          ctx.strokeStyle = '#ffffff55'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const tt = T * k / 60; k ? ctx.lineTo(Xp(tt), Yp(r[1](tt))) : ctx.moveTo(Xp(tt), Yp(r[1](tt))); } ctx.stroke();
+          ctx.strokeStyle = '#ff6b4a'; ctx.lineWidth = 2.5; ctx.beginPath(); for (let k = 0; k <= 60; k++) { const tt = Math.min(t, T * k / 60); k ? ctx.lineTo(Xp(tt), Yp(r[1](tt))) : ctx.moveTo(Xp(tt), Yp(r[1](tt))); } ctx.stroke();
+          ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(Xp(t), Yp(r[1](t)), 4, 0, 7); ctx.fill();
+        });
+        ctx.fillStyle = '#9cc8c0'; ctx.fillText('t (s) → 10', R - 60, h - 2); ctx.lineWidth = 1;
+      };
+      const place = () => { car.position.x = P(X(t)); set('h_t', fx(t, 1) + ' s'); set('h_x', fx(X(t), 1) + ' m'); set('h_vv', fx(v0 + a * t, 1) + ' m/s'); set('h_s', fx(dist(t), 1) + ' m'); draw(); };
+      $('#h_go').onclick = () => { t = 0; nextPost = 1; run = true; clear(posts); };
+      place(); v.o.tg.set(0, 0.5, 0); v.o.th = 1.45; v.o.ph = 1.05;
+      return dt => {
+        if (run) { t = Math.min(T, t + dt * (reduce ? 50 : 2)); while (t >= nextPost && nextPost <= T) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.2, 8), mat('#ffd166')); p.position.set(P(X(nextPost)), 0.6, -1.7); posts.add(p); nextPost++; } if (t >= T) run = false; }
+        place();
+      };
+    } },
+  sarkac: { d: 'Fizik 10', t: 'Sarkaçta enerji', rad: 14, hint: 'Kesikli yay sarkacın salınım yolunu gösterir',
+    html: () => head('10. sınıf · Enerji', 'Mekanik enerjinin korunumu', 'Sarkaç salınırken kinetik ve potansiyel enerji nasıl dönüşür? Sürtünme ne değiştirir?') +
+      ctl('s_l', 'İp uzunluğu L', 0.5, 3, 0.1, 2, ' m') + ctl('s_t', 'Başlangıç açısı', 5, 80, 1, 40, '°') + ctl('s_m', 'Kütle m', 0.1, 2, 0.1, 0.5, ' kg') + ctl('s_b', 'Sürtünme (sönüm)', 0, 0.3, 0.01, 0) +
+      `<div class="row2"><button type="button" id="s_go">Bırak</button></div>` +
+      `<div class="eb"><span>Kinetik</span><div><i id="e_k" style="background:#ff6b4a"></i></div></div><div class="eb"><span>Potansiyel</span><div><i id="e_p" style="background:#3d9be0"></i></div></div><div class="eb"><span>Isıya giden</span><div><i id="e_q" style="background:#f2a33a"></i></div></div>` +
+      rd([['Toplam enerji (ilk)', 's_e'], ['Anlık hız', 's_v'], ['Periyot (küçük açı)', 's_T'], ['En büyük hız', 's_vm']]) +
+      task('Sürtünmesiz durumda L\'yi 0,5 m\'den 3 m\'ye değiştirip periyodu ölçün; T ile √L arasındaki ilişkiyi grafikle gösterin. Kütlenin periyodu etkileyip etkilemediğini verilerinizle tartışın.'),
+    build(v, g) {
+      const L = num('s_l'), th0 = num('s_t') * Math.PI / 180, m = num('s_m'), b = num('s_b'), gg = 9.81, sc = 1.6, pv = V3(0, 5.4, 0);
+      rod(g, V3(-1.5, 5.4, 0), V3(1.5, 5.4, 0), 0.08, '#d9f2ec');
+      rod(g, V3(-1.5, 5.4, 0), V3(-1.5, 0, 0), 0.06, '#9cc8c0'); rod(g, V3(1.5, 5.4, 0), V3(1.5, 0, 0), 0.06, '#9cc8c0');
+      grid(g, 10, 10, 0);
+      const arc = []; for (let i = 0; i <= 40; i++) { const a = -th0 + 2 * th0 * i / 40; arc.push(V3(L * sc * Math.sin(a), 5.4 - L * sc * Math.cos(a), 0)); }
+      const al = new THREE.Line(new THREE.BufferGeometry().setFromPoints(arc), new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.12, gapSize: 0.08 })); al.computeLineDistances(); g.add(al);
+      const sg = new THREE.BufferGeometry().setFromPoints([pv, pv]); const str = new THREE.Line(sg, new THREE.LineBasicMaterial({ color: 0xffffff })); g.add(str);
+      const bob = new THREE.Mesh(new THREE.SphereGeometry(0.18 + 0.16 * Math.cbrt(m), 24, 16), mat('#ff6b4a', { metalness: 0.3 })); g.add(bob);
+      const E0 = m * gg * L * (1 - Math.cos(th0));
+      set('s_e', fx(E0, 2) + ' J'); set('s_T', fx(2 * Math.PI * Math.sqrt(L / gg), 2) + ' s'); set('s_vm', fx(Math.sqrt(2 * gg * L * (1 - Math.cos(th0))), 2) + ' m/s');
+      let th = th0, w = 0, run = false;
+      const place = () => {
+        const p = V3(L * sc * Math.sin(th), 5.4 - L * sc * Math.cos(th), 0); bob.position.copy(p);
+        sg.setFromPoints([pv, p]);
+        const Ek = 0.5 * m * (L * w) ** 2, Ep = m * gg * L * (1 - Math.cos(th)), Q = Math.max(0, E0 - Ek - Ep);
+        const pc = x => (E0 > 0 ? Math.min(100, x / E0 * 100) : 0) + '%';
+        $('#e_k').style.width = pc(Ek); $('#e_p').style.width = pc(Ep); $('#e_q').style.width = pc(Q);
+        set('s_v', fx(Math.abs(L * w), 2) + ' m/s');
+      };
+      $('#s_go').onclick = () => { th = th0; w = 0; run = true; };
+      place(); v.o.tg.set(0, 3.2, 0); v.o.th = 1.45; v.o.ph = 1.35;
+      return dt => {
+        if (run) { const n = 20, h = dt / n; for (let i = 0; i < n; i++) { w += (-(gg / L) * Math.sin(th) - b * w) * h; th += w * h; } }
+        place();
+      };
+    } },
+  devre: { d: 'Fizik 10', t: 'Seri ve paralel devre', rad: 14, hint: 'Sarı noktalar akımı gösterir: hız akım şiddetiyle orantılıdır · Lamba parlaklığı güçle artar',
+    html: () => head('10. sınıf · Elektrik', 'Seri ve paralel bağlı dirençler', 'Bağlama şekli akımı, gerilimi ve lambaların parlaklığını nasıl değiştirir?') +
+      sel('d_k', 'Bağlama', [['seri', 'Seri bağlı'], ['paralel', 'Paralel bağlı']]) +
+      ctl('d_v', 'Üreteç gerilimi V', 1.5, 24, 0.5, 12, ' V') + ctl('d_r1', 'R₁', 1, 100, 1, 10, ' Ω') + ctl('d_r2', 'R₂', 1, 100, 1, 20, ' Ω') +
+      rd([['Eşdeğer direnç', 'd_re'], ['Ana kol akımı', 'd_i'], ['I₁ · V₁', 'd_1'], ['I₂ · V₂', 'd_2'], ['P₁ (lamba 1)', 'd_p1'], ['P₂ (lamba 2)', 'd_p2']]) + `<div class="alert" id="d_al"></div>` +
+      task('R₁ = R₂ iken seri ve paralel bağlamada lambaların toplam gücünü karşılaştırın. Evlerde prizlerin neden paralel bağlandığını ve bir uzatma kablosuna çok cihaz takmanın neden tehlikeli olduğunu verilerinizle açıklayın.'),
+    build(v, g) {
+      const k = $('#d_k').value, V = num('d_v'), R1 = num('d_r1'), R2 = num('d_r2');
+      let Re, I, I1, I2, V1, V2;
+      if (k === 'seri') { Re = R1 + R2; I = V / Re; I1 = I2 = I; V1 = I * R1; V2 = I * R2; }
+      else { Re = R1 * R2 / (R1 + R2); I1 = V / R1; I2 = V / R2; I = I1 + I2; V1 = V2 = V; }
+      const P1 = I1 * V1, P2 = I2 * V2;
+      set('d_re', fx(Re, 2) + ' Ω'); set('d_i', fx(I, 2) + ' A'); set('d_1', fx(I1, 2) + ' A · ' + fx(V1, 1) + ' V'); set('d_2', fx(I2, 2) + ' A · ' + fx(V2, 1) + ' V'); set('d_p1', fx(P1, 1) + ' W'); set('d_p2', fx(P2, 1) + ' W');
+      $('#d_al').textContent = I > 5 ? 'Ana koldan 5 A\'den fazla akım geçiyor. Gerçek devrede ince teller ısınır; sigorta ve topraklama bu yüzden gereklidir.' : '';
+      const board = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.15, 7), mat('#1d4f57', { roughness: 0.9 })); board.position.y = -0.1; g.add(board);
+      const y = 0.2, P = (x, z) => V3(x, y, z), wm = mat('#d9f2ec', { metalness: 0.4 });
+      const segs = k === 'seri' ? [[-4, -2.5, 4, -2.5], [4, -2.5, 4, 2.5], [4, 2.5, -4, 2.5]] : [[-4, -2.5, 4, -2.5], [0, -2.5, 0, 2.5], [4, -2.5, 4, 2.5], [4, 2.5, -4, 2.5]];
+      segs.forEach(s => rod(g, P(s[0], s[1]), P(s[2], s[3]), 0.05, wm));
+      rod(g, P(-4, -2.5), P(-4, -1), 0.05, wm); rod(g, P(-4, 1), P(-4, 2.5), 0.05, wm);
+      const bat = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 2, 24), mat('#2b2b2b')); bat.rotation.x = Math.PI / 2; bat.position.set(-4, 0.4, 0); g.add(bat);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.5, 24), mat('#e8402f')); cap.rotation.x = Math.PI / 2; cap.position.set(-4, 0.4, -0.8); g.add(cap);
+      const lamp = (x, z, alongX, Pw) => {
+        const r = new THREE.Mesh(new THREE.BoxGeometry(alongX ? 1.3 : 0.45, 0.45, alongX ? 0.45 : 1.3), mat('#c98a4a')); r.position.set(x, 0.3, z); g.add(r);
+        const it = Math.min(2.5, Pw / 6);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 16), mat('#fff6d8', { emissive: new THREE.Color('#ffcf4a'), emissiveIntensity: it, transparent: true, opacity: 0.9 })); bulb.position.set(x, 1.05, z); g.add(bulb);
+      };
+      if (k === 'seri') { lamp(0, -2.5, true, P1); lamp(4, 0, false, P2); } else { lamp(0, 0, false, P1); lamp(4, 0, false, P2); }
+      const loops = k === 'seri' ? [[[-4, -2.5], [4, -2.5], [4, 2.5], [-4, 2.5]]] : [[[-4, -2.5], [0, -2.5], [0, 2.5], [-4, 2.5]], [[-4, -2.5], [4, -2.5], [4, 2.5], [-4, 2.5]]];
+      const cur = k === 'seri' ? [I] : [I1, I2];
+      const parts = loops.map((lp, li) => {
+        const pts = lp.map(p => P(p[0], p[1])), cum = [0]; for (let i = 0; i < pts.length; i++) cum.push(cum[i] + pts[i].distanceTo(pts[(i + 1) % pts.length]));
+        const Lt = cum[cum.length - 1], N = 22, arr = [];
+        for (let i = 0; i < N; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), mat('#ffd166', { emissive: new THREE.Color('#ffd166'), emissiveIntensity: 0.6 })); g.add(s); arr.push({ s, u: (i + li * 0.5) / N }); }
+        return { pts, cum, Lt, arr, sp: Math.min(8, cur[li] * 1.6) };
+      });
+      const at = (pp, d) => { d = ((d % pp.Lt) + pp.Lt) % pp.Lt; for (let i = 0; i < pp.pts.length; i++) if (d <= pp.cum[i + 1]) return pp.pts[i].clone().lerp(pp.pts[(i + 1) % pp.pts.length], (d - pp.cum[i]) / (pp.cum[i + 1] - pp.cum[i])); return pp.pts[0].clone(); };
+      v.o.tg.set(0, 0, 0); v.o.ph = 0.75;
+      return dt => { parts.forEach(pp => pp.arr.forEach(o => { o.u += (reduce ? 0 : pp.sp * dt) / pp.Lt; o.s.position.copy(at(pp, o.u * pp.Lt)); o.s.position.y = 0.32; })); };
+    } },
+  dalga: { d: 'Fizik 10', t: 'Dalga leğeni', rad: 15, hint: 'Mercan küreler dalga kaynaklarıdır · "Dondur" ile dalga boyunu ölçün; ızgaranın bir karesi 1 cm',
+    html: () => head('10. sınıf · Dalgalar', 'Su dalgaları ve girişim', 'Frekans ve dalga hızı dalga boyunu nasıl belirler? İki kaynak birlikte ne oluşturur?') +
+      sel('w_n', 'Kaynak sayısı', [[1, 'Tek noktasal kaynak'], [2, 'İki eş kaynak (girişim)']]) +
+      ctl('w_f', 'Frekans f', 0.3, 2, 0.1, 0.8, ' Hz') + ctl('w_v', 'Dalga hızı v (derin su hızlı)', 0.5, 3, 0.1, 1.2, ' cm/s') + ctl('w_d', 'Kaynaklar arası uzaklık', 1, 6, 0.5, 3, ' cm') +
+      `<label class="chk"><input type="checkbox" id="w_fr"> Dondur</label><label class="chk"><input type="checkbox" id="w_wf"> Tel kafes</label>` +
+      rd([['Dalga boyu λ = v / f', 'w_l'], ['Periyot T', 'w_T']]) +
+      task('Frekansı sabit tutup dalga hızını (su derinliğini) azaltın: λ nasıl değişir? Sonra iki kaynakla düğüm çizgilerini sayın ve kaynak aralığı arttıkça sayının nasıl değiştiğini tablolayın.'),
+    build(v, g) {
+      const n = num('w_n'), f = num('w_f'), vv = num('w_v'), d = num('w_d'), lam = vv / f;
+      set('w_l', fx(lam, 2) + ' cm'); set('w_T', fx(1 / f, 2) + ' s');
+      const gr = new THREE.GridHelper(12, 12, 0xd9f2ec, 0x6fb3bd); gr.position.y = 0.6; gr.material.transparent = true; gr.material.opacity = 0.35; g.add(gr);
+      const opts = { n, d, lam, f, A: 0.25, wire: $('#w_wf').checked, freeze: $('#w_fr').checked };
+      const up = wave(g, opts); v.o.tg.set(0, 0, 0); v.o.ph = 0.9;
+      return dt => up(dt);
+    } },
+  atis: { d: 'Fizik 10', t: 'İleri: eğik atış', rad: 30, hint: 'İleri uzantı: 11. sınıfta iki boyutta hareket',
+    html: () => head('İleri uzantı · 11. sınıf iki boyutta hareket', 'Eğik atış', 'Açı ve kütle çekimi menzili nasıl etkiler? (10. sınıf hareket ünitesinin devamı)') +
+      ctl('p_v', 'İlk hız v₀', 5, 40, 1, 20, ' m/s') + ctl('p_a', 'Atış açısı', 5, 85, 1, 45, '°') +
+      sel('p_g', 'Gezegen', [[9.81, 'Dünya · 9,81 m/s²'], [1.62, 'Ay · 1,62 m/s²'], [3.71, 'Mars · 3,71 m/s²'], [24.79, 'Jüpiter · 24,79 m/s²']]) +
+      `<button type="button" id="p_go">Fırlat</button>` + rd([['Menzil', 'p_R'], ['En büyük yükseklik', 'p_H'], ['Uçuş süresi', 'p_T'], ['Anlık zaman', 'p_t']]) +
+      task('Açıyı 15°, 30°, 45°, 60°, 75° yapıp menzili tabloya yazın. Hangi açı çiftleri aynı menzili veriyor?'),
+    build(v, g) {
+      const v0 = num('p_v'), th = num('p_a') * Math.PI / 180, gg = num('p_g'), vx = v0 * Math.cos(th), vy = v0 * Math.sin(th), T = 2 * vy / gg, R = vx * T, H = vy * vy / (2 * gg), s = 16 / Math.max(R, 2 * H, 1);
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), mat('#1d6b52', { roughness: 0.9 })); ground.rotation.x = -Math.PI / 2; ground.position.set(8, -0.01, 0); g.add(ground);
+      const pts = []; for (let i = 0; i <= 80; i++) { const t = T * i / 80; pts.push(V3(vx * t * s, (vy * t - gg * t * t / 2) * s, 0)); }
+      const path = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.3, gapSize: 0.2 })); path.computeLineDistances(); g.add(path);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 16), mat('#ff6b4a')); ball.position.y = 0.35; g.add(ball);
+      set('p_R', fx(R, 1) + ' m'); set('p_H', fx(H, 1) + ' m'); set('p_T', fx(T, 2) + ' s'); set('p_t', '0 s');
+      v.o.tg.set(8, 3, 0); let t = 0, run = false; $('#p_go').onclick = () => { t = 0; run = true; };
+      return dt => { if (!run) return; t = Math.min(T, t + dt * T / (reduce ? 0.01 : 3)); ball.position.set(vx * t * s, Math.max(0, (vy * t - gg * t * t / 2) * s) + 0.35, 0); set('p_t', fx(t, 2) + ' s'); if (t >= T) run = false; };
+    } },
+  vsepr: { d: 'Kimya', t: 'Molekül geometrisi', rad: 10, hint: 'Yarı saydam loblar ortaklanmamış elektron çiftleridir',
+    html: () => head('9. sınıf · Çeşitlilik', 'Lewis yapısından 3B molekül şekline', 'Ortaklanmamış elektron çiftleri bağ açısını ve polarlığı nasıl etkiler?') +
+      sel('c_m', 'Molekül', Object.keys(MOL).map(k => [k, k])) + `<label class="chk"><input type="checkbox" id="c_lp" checked> Ortaklanmamış çiftleri göster</label>` +
+      rd([['Geometri', 'c_geo'], ['Bağ açısı', 'c_ang'], ['Ortaklanmamış çift', 'c_lpn'], ['Polarlık', 'c_pol']]) + `<div class="key" id="c_key"></div>` +
+      task('CH₄, NH₃ ve H₂O\'nun Lewis yapılarını çizip 3B modelle karşılaştırın. Su molekülünün polar olmasının yüzey gerilimi ile ilişkisini açıklayın.'),
+    build(v, g) {
+      const M = MOL[$('#c_m').value], lp = $('#c_lp').checked, C = { C: '#3b3b3b', H: '#f4f4f4', O: '#e8402f', N: '#3d6fe0', B: '#f0a0a0', F: '#5cc45c' }, Rr = { H: 0.35, C: 0.6, O: 0.58, N: 0.58, B: 0.55, F: 0.5 }, L = 2.2;
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(Rr[M.c], 32, 20), mat(C[M.c])));
+      M.b.forEach(([el, d]) => { const p = V3(...d).normalize().multiplyScalar(L); const a = new THREE.Mesh(new THREE.SphereGeometry(Rr[el], 32, 20), mat(C[el])); a.position.copy(p); g.add(a); rod(g, V3(0, 0, 0), p, 0.11, '#cfd8dc'); });
+      if (lp) M.lp.forEach(d => { const dir = V3(...d).normalize(); const lobe = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 16), mat('#ffd166', { transparent: true, opacity: 0.45 })); lobe.scale.set(0.8, 1.5, 0.8); lobe.position.copy(dir.clone().multiplyScalar(1.15)); lobe.quaternion.setFromUnitVectors(Y, dir); g.add(lobe); });
+      set('c_geo', M.geo); set('c_ang', M.ang); set('c_lpn', M.lp.length); set('c_pol', M.pol);
+      const NM = { C: 'Karbon', H: 'Hidrojen', O: 'Oksijen', N: 'Azot', B: 'Bor', F: 'Flor' };
+      $('#c_key').innerHTML = [...new Set([M.c, ...M.b.map(b => b[0])])].map(e => `<span><i style="background:${C[e]}"></i>${NM[e]}</span>`).join('');
+      v.o.tg.set(0, 0, 0); return dt => { if (!reduce) g.rotation.y += dt * 0.3; };
+    } },
+  dna: { d: 'Biyoloji', t: 'DNA çift sarmalı', rad: 18, hint: 'Diziyi değiştirin, sarmal yeniden kurulsun',
+    html: () => head('9. sınıf · Organizasyon', 'Nükleik asitler: DNA çift sarmalı', 'Tamamlayıcı iplik nasıl oluşur, GC oranı ne anlatır?') +
+      `<div class="ctl"><label for="b_s">Kalıp iplik dizisi (A, T, G, C · en fazla 40)</label><input type="text" id="b_s" value="ATGCGTACCTAGGCTAAGCTTGCA" spellcheck="false" autocapitalize="characters"></div>` +
+      `<div class="ctl"><label>Tamamlayıcı iplik</label><div id="b_c" style="font:600 14px ui-monospace,monospace;word-break:break-all;color:var(--mint)"></div></div>` +
+      rd([['Baz çifti', 'b_n'], ['Tur sayısı', 'b_t'], ['Uzunluk', 'b_l'], ['GC oranı', 'b_gc']]) +
+      `<div class="key"><span><i style="background:#e8504a"></i>Adenin</span><span><i style="background:#f2b134"></i>Timin</span><span><i style="background:#2f9e6e"></i>Guanin</span><span><i style="background:#3d7fd9"></i>Sitozin</span></div>` +
+      task('GC oranı %20 ve %80 olan iki dizi yazın. G-C arasında 3, A-T arasında 2 hidrojen bağı olduğunu kullanarak hangisinin daha yüksek sıcaklıkta ayrışacağını tahmin edin.'),
+    build(v, g) {
+      const s = ($('#b_s').value.toUpperCase().replace(/[^ATGC]/g, '') || 'ATGC').slice(0, 40), comp = { A: 'T', T: 'A', G: 'C', C: 'G' }, BC = { A: '#e8504a', T: '#f2b134', G: '#2f9e6e', C: '#3d7fd9' };
+      $('#b_c').textContent = [...s].map(x => comp[x]).join('');
+      const n = s.length, rise = 0.55, rad = 2, off = Math.PI * 0.78, y0 = -n * rise / 2, s1 = [], s2 = [];
+      [...s].forEach((b, i) => {
+        const a = i * 2 * Math.PI / 10.5, y = y0 + i * rise, p1 = V3(rad * Math.cos(a), y, rad * Math.sin(a)), p2 = V3(rad * Math.cos(a + off), y, rad * Math.sin(a + off)), mid = p1.clone().lerp(p2, 0.5);
+        s1.push(p1); s2.push(p2); rod(g, p1, mid, 0.13, BC[b]); rod(g, p2, mid, 0.13, BC[comp[b]]);
+        [p1, p2].forEach(p => { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), mat('#d9f2ec')); sp.position.copy(p); g.add(sp); });
+      });
+      if (n > 1) [s1, s2].forEach(pts => g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 6, 0.12, 8, false), mat('#9cc8c0'))));
+      const gc = [...s].filter(x => x === 'G' || x === 'C').length;
+      set('b_n', n); set('b_t', fx(n / 10.5, 2)); set('b_l', fx(n * 0.34, 2) + ' nm'); set('b_gc', '%' + Math.round(gc / n * 100));
+      v.o.tg.set(0, 0, 0); v.o.rad = Math.max(14, n * 0.7); return dt => { if (!reduce) g.rotation.y += dt * 0.35; };
+    } },
+  trig: { d: 'Matematik', t: 'Trigonometri ile yükseklik', rad: 26, hint: 'Mercan çizgi bakış doğrultusu, kesikli çizgi yatay',
+    html: () => head('10. sınıf · Geometrik Şekiller (9. sınıf Eşlik ve Benzerlik ile bağlantılı)', 'Yükselme açısıyla yükseklik ölçmek', 'Bayrak direğinin boyunu tırmanmadan nasıl ölçeriz?') +
+      ctl('t_d', 'Direğe uzaklık d', 5, 40, 0.5, 15, ' m') + ctl('t_a', 'Yükselme açısı α', 5, 75, 1, 35, '°') + ctl('t_h', 'Göz yüksekliği', 1.2, 1.9, 0.05, 1.6, ' m') +
+      rd([['tan α', 't_tan'], ['Direğin boyu H', 't_H'], ['Bakış uzunluğu', 't_s'], ['sin α · cos α', 't_sc']]) +
+      task('Telefonunuzdaki eğim ölçerle okulun bayrak direğine üç farklı uzaklıktan yükselme açısını ölçün; H = d · tan α + göz yüksekliği ile hesaplayın. Aynı direği gölge ve benzerlik yöntemiyle de ölçüp iki sonucu karşılaştırın.'),
+    build(v, g) {
+      const d = num('t_d'), a = num('t_a') * Math.PI / 180, h0 = num('t_h'), H = d * Math.tan(a) + h0, s = 14 / Math.max(d, H);
+      const gr = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), mat('#2f7a52', { roughness: 0.95 })); gr.rotation.x = -Math.PI / 2; gr.position.set(d * s / 2, 0, 0); g.add(gr);
+      const per = new THREE.Group(); g.add(per); rod(per, V3(0, 0, 0), V3(0, h0 * s * 0.82, 0), 0.18 * Math.max(0.6, s / 2), '#3d7fd9');
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.25 * Math.max(0.6, s / 2), 16, 12), mat('#f2c9a0')); hd.position.y = h0 * s; per.add(hd);
+      rod(g, V3(d * s, 0, 0), V3(d * s, H * s, 0), 0.08, '#d9f2ec');
+      const fl = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 0.04), mat('#e8402f')); fl.position.set(d * s + 0.75, H * s - 0.5, 0); g.add(fl);
+      rod(g, V3(0, h0 * s, 0), V3(d * s, H * s, 0), 0.05, '#ff6b4a');
+      const hl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(0, h0 * s, 0), V3(d * s, h0 * s, 0)]), new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.3, gapSize: 0.2 })); hl.computeLineDistances(); g.add(hl);
+      set('t_tan', fx(Math.tan(a), 3)); set('t_H', fx(H, 2) + ' m'); set('t_s', fx(d / Math.cos(a), 2) + ' m'); set('t_sc', fx(Math.sin(a), 3) + ' · ' + fx(Math.cos(a), 3));
+      v.o.tg.set(d * s / 2, H * s / 3, 0); v.o.th = 1.5; v.o.ph = 1.35; return null;
+    } },
+  yuzey: { d: 'Matematik', t: 'İleri: 3B fonksiyon yüzeyi', rad: 18, hint: 'İleri uzantı · Sürükle: döndür',
+    html: () => head('İleri uzantı · 10. sınıf Nicelikler ve Değişimler', 'İki değişkenli fonksiyon yüzeyleri', 'Parametreler yüzeyin şeklini nasıl değiştirir? (Fonksiyon dönüşümlerinin 3B genellemesi)') +
+      sel('m_f', 'Fonksiyon', Object.entries(FN).map(([k, x]) => [k, x.l])) + ctl('m_a', 'a (genlik)', -3, 3, 0.1, 1.5) + ctl('m_b', 'b (sıklık / ölçek)', 0.2, 2.5, 0.1, 1) +
+      `<label class="chk"><input type="checkbox" id="m_w"> Tel kafes</label>` + rd([['En büyük z', 'm_mx'], ['En küçük z', 'm_mn']]) +
+      task('Paraboloidde y = 0 kesitinin 10. sınıfta öğrendiğiniz ikinci dereceden fonksiyon olduğunu gösterin; a\'nın işaretinin kolların yönüne etkisini açıklayın.'),
+    build(v, g) {
+      const s = surface(FN[$('#m_f').value].f, num('m_a'), num('m_b'), $('#m_w').checked); g.add(s.m); g.add(new THREE.AxesHelper(6.5)); grid(g);
+      set('m_mx', fx(s.mx)); set('m_mn', fx(s.mn)); v.o.tg.set(0, 0, 0); return null;
+    } }
+};
+
+const SUBJ = ['Fizik 9', 'Fizik 10', 'Kimya', 'Biyoloji', 'Matematik'];
+const lv = view($('#labc'), 16, 0);
+const grp = new THREE.Group(); lv.scene.add(grp);
+let curSim = 'kaldirma';
+const rebuild = () => { clear(grp); grp.rotation.set(0, 0, 0); lv.tick = SIMS[curSim].build(lv, grp); };
+openSim = id => {
+  curSim = id; const S = SIMS[id];
+  chips($('#ltabs'), SUBJ, S.d, 'subj');
+  $('#lsims').innerHTML = Object.entries(SIMS).filter(([, x]) => x.d === S.d).map(([k, x]) => `<button type="button" aria-pressed="${k === id}" data-id="${k}">${esc(x.t)}</button>`).join('');
+  $('#lpanel').innerHTML = S.html(); $('#lhint').textContent = S.hint;
+  lv.o.rad = S.rad; lv.o.th = 0.9; lv.o.ph = 1.05; rebuild();
+};
+$('#ltabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const first = Object.keys(SIMS).find(k => SIMS[k].d === b.dataset.subj); if (first) openSim(first); } });
+$('#lsims').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openSim(b.dataset.id); });
+$('#lpanel').addEventListener('input', e => {
+  const t = e.target; if (t.type === 'range') { const o = $('#' + t.id + '_o'); if (o) o.textContent = fx(t.value, 2) + (t.dataset.u || ''); }
+  rebuild();
+});
+openSim('kaldirma');
+}
+
+/* ================= OLUŞTURUCU ================= */
+const HEDEF = {
+  'Matematik': ['Dijital araçlarla etkileşimli matematik grafikleri ve simülasyonlar oluşturmak', 'Matematik problemlerini dijital modeller kullanarak çözmek', 'Matematiksel kavramları gerçek yaşam uygulamalarıyla ilişkilendirmek'],
+  'Fizik': ['Dijital araç simülasyonları ile fizik kavramlarını deneyimlemek', 'Basit laboratuvar deneylerini gerçek ve sanal ortamda tasarlayıp uygulamak', 'Enerji verimliliği ve fiziksel olaylar konusunda farkındalık kazandırmak', 'Uzay ve astronomi konularında bilgi ve farkındalık kazanmak'],
+  'Kimya': ['Sanal laboratuvarlar ve simülasyonlar ile kimyasal reaksiyonları gözlemlemek', 'Moleküler yapıları 3B modelleme araçlarıyla oluşturabilmek', 'Kimyanın günlük hayat ve pratik uygulamalarını deneyimlemek'],
+  'Biyoloji': ['Hücre yapısı, genetik ve ekosistem simülasyonları ile öğrenmeyi deneyimlemek', 'Veri toplayıp analiz ederek biyolojik sonuçları yorumlamak', 'Laboratuvar deneylerini fiziksel ve dijital ortamda uygulamak', 'Disiplinler arası projelerde biyolojiyi fen, matematik ve teknolojiyle ilişkilendirmek', 'Biyolojik çeşitliliğin farkındalığını geliştirmek']
+};
+const HEDEFET = { 1: ['Sınıf içi akran öğretimi ve okul sitesi'], 2: ['4006 TÜBİTAK bilim fuarı', 'Okul bilim şenliği', 'Belediye / yerel kurumla paylaşım'], 3: ['TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri', 'TEKNOFEST lise yarışması', 'TEKNOFEST Lise Öğrencileri İklim Değişikliği Araştırma Projeleri'] };
+const TOOLS = ['3D Lab', 'PhET', 'GeoGebra', 'Desmos', 'Algodoo', 'Tinkercad', 'MolView', 'Tracker', 'Python', 'Arduino', 'three.js', 'Sensör / veri toplayıcı', 'E-Tablolar', 'Canva'];
+$('#f_araclar').insertAdjacentHTML('beforeend', TOOLS.map(t => `<label><input type="checkbox" value="${t}">${t}</label>`).join(''));
+$('#f_ders').innerHTML = DERS4.map(d => `<option>${d}</option>`).join('');
+const fillDeps = (keep = {}) => {
+  const L = $('#f_seviye').value, D = $('#f_ders').value, S = $('#f_duzey').value;
+  $('#f_hedefet').innerHTML = HEDEFET[L].map(h => `<option>${esc(h)}</option>`).join(''); if (keep.hedefet) $('#f_hedefet').value = keep.hedefet;
+  $('#f_unite').innerHTML = CUR[S][D].map(u => `<option>${esc(u[0])}</option>`).join(''); if (keep.unite) $('#f_unite').value = keep.unite;
+  $('#f_hedef').innerHTML = HEDEF[D].map(h => `<option>${esc(h)}</option>`).join(''); if (keep.hedef) $('#f_hedef').value = keep.hedef;
+};
+const F = ['seviye', 'hedefet', 'ad', 'sinif', 'duzey', 'ders', 'unite', 'ogr', 'hedef', 'baslik', 'ozet', 'problem', 'amac', 'arastirma', 'yontem', 'link', 'model', 'veri', 'sonuc', 'yansima', 'kaynak'];
+const SAMPLE = {
+  seviye: '1', hedefet: 'Sınıf içi akran öğretimi ve okul sitesi', ad: 'Elif Yılmaz, Can Demir', sinif: '9-A', duzey: '9', ders: 'Fizik', unite: 'Akışkanlar', ogr: 'Fizik öğretmeni',
+  hedef: 'Dijital araç simülasyonları ile fizik kavramlarını deneyimlemek', baslik: 'Neden Yüzer, Neden Batar? Akışkanlar Ünitesini Yeniden Hazırlıyoruz',
+  ozet: 'Bu ünite paketinde 9. sınıf Akışkanlar ünitesindeki kaldırma kuvveti konusu, 3D tank simülasyonu kullanılarak yeniden hazırlanmıştır. Küpün yoğunluğu ve sıvı türü değiştirilerek batan hacim oranı ölçülmüş, oranın cisim yoğunluğunun sıvı yoğunluğuna oranına eşit olduğu gösterilmiştir.',
+  problem: 'Bir cismin sıvıda ne kadarının batacağını hangi değişkenler belirler?',
+  amac: 'Kaldırma kuvvetini akranlarımıza simülasyonla öğretmek. Hipotez: Yüzen bir cismin batan hacim oranı, cismin yoğunluğunun sıvının yoğunluğuna oranına eşittir.',
+  arastirma: 'Bir sıvıya batırılan cisme, yer değiştirdiği sıvının ağırlığı kadar yukarı yönlü kaldırma kuvveti etki eder. Cisim yüzüyorsa kaldırma kuvveti ağırlığa eşittir; bu yüzden batan hacim oranı yoğunluklar oranına eşit olur.',
+  yontem: '1) 3D Lab kaldırma kuvveti simülasyonunda sıvı olarak su seçildi.\n2) Küp yoğunluğu 200, 400, 600, 800 ve 950 kg/m³ yapıldı, batan hacim oranı kaydedildi.\n3) Aynı ölçümler deney suyu ve zeytinyağı için tekrarlandı.\n4) Sınıfta 10 dakikalık akran öğretimi yapıldı, 5 soruluk test uygulandı.',
+  link: '', model: 'Simülasyonda sıvı türü, küpün yoğunluğu ve basınç sondasının derinliği değiştirilebiliyor. Yeşil ok kaldırma kuvvetini, kırmızı ok ağırlığı gösteriyor.',
+  veri: 'Suda: 200 kg/m³ → %20, 400 → %40, 600 → %60, 800 → %80, 950 → %95. Deniz suyunda 600 kg/m³ küp için %58. Akran testinde doğru cevap ortalaması 3,1\'den 4,2\'ye çıktı.',
+  sonuc: 'Hipotez doğrulandı. Deniz suyu daha yoğun olduğu için cisim daha az batıyor; denizde yüzmenin kolay olmasının nedeni bu. Model, sıvının küp batarken yükselmesini hesaba katmıyor.',
+  yansima: 'Formülü ezberlemek yerine değişkenleri tek tek değiştirince ilişkiyi kendim gördüm. Arkadaşlarıma anlatırken "basınç" ile "kuvvet"i karıştırdıklarını fark ettim ve bunu kavram yanılgıları bölümüne ekledim.',
+  kaynak: 'MEB Fizik 9. Sınıf Ders Kitabı, Akışkanlar ünitesi\nPhET Interactive Simulations – Buoyancy, University of Colorado Boulder',
+  tools: ['3D Lab', 'PhET', 'E-Tablolar'], etik: true
+};
+const getData = () => { const d = {}; F.forEach(k => d[k] = $('#f_' + k).value.trim()); d.tools = [...document.querySelectorAll('#f_araclar input:checked')].map(i => i.value); d.etik = $('#f_etik').checked; return d; };
+const setData = d => {
+  $('#f_seviye').value = d.seviye || '1'; $('#f_duzey').value = d.duzey || '9'; $('#f_ders').value = DERS4.includes(d.ders) ? d.ders : 'Fizik';
+  fillDeps(d);
+  F.forEach(k => { if (!['seviye', 'duzey', 'ders', 'unite', 'hedef', 'hedefet'].includes(k)) $('#f_' + k).value = d[k] || ''; });
+  document.querySelectorAll('#f_araclar input').forEach(i => i.checked = (d.tools || []).includes(i.value)); $('#f_etik').checked = !!d.etik;
+};
+const words = s => (s.trim().match(/\S+/g) || []).length;
+const para = t => esc(t).split(/\n+/).filter(Boolean).map(x => `<p>${x}</p>`).join('') || '<p class="bos">Henüz yazılmadı.</p>';
+const LVN = { 1: 'Seviye 1 · Ünite projesi', 2: 'Seviye 2 · Yerel proje', 3: 'Seviye 3 · Yarışma projesi' }, LVC = { 1: '#1aa596', 2: '#f2a33a', 3: '#ff6b4a' };
+function pageHtml(d) {
+  const link = /^https:\/\//i.test(d.link) ? d.link : '';
+  const sim = link ? `<iframe src="${esc(link)}" title="Simülasyon" loading="lazy" allowfullscreen></iframe><p><a href="${esc(link)}" target="_blank" rel="noopener">Simülasyonu yeni sekmede aç</a></p>${/phet\.colorado\.edu/i.test(link) ? '<p style="font-size:13px;color:#4b6469">Simülasyon: PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0 (https://phet.colorado.edu)</p>' : ''}` : '<p class="bos">Simülasyon bağlantısı eklenmedi (sayısal derslerde zorunlu).</p>';
+  const S = (n, t, body) => `<section><h2><span>${n}</span>${t}</h2>${body}</section>`;
+  return `<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.baslik || 'Proje')} – Gazipaşa Fen Lisesi</title>
+<style>
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#10282d;background:#fff}
+header{background:#0b3b45;color:#fff;padding:32px 20px}
+header .w,main{max-width:860px;margin:0 auto}
+header small{color:#d9f2ec}header h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:10px 0 14px}
+.lv{display:inline-block;background:${LVC[d.seviye]};color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#cfe7e2}
+.goal{margin-top:12px;font-size:14px;background:#ffffff14;padding:8px 12px;border-radius:8px}
+main{padding:12px 20px 40px}
+.ozet{background:#eef7f5;border-radius:10px;padding:14px 16px;margin-top:18px}
+section{border-bottom:1px solid #cfe2df;padding:18px 0}
+h2{font-size:21px;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+h2 span{color:#ff6b4a;font-size:26px}
+iframe{width:100%;aspect-ratio:4/3;border:1px solid #cfe2df;border-radius:10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}.tools li{background:#eef7f5;padding:3px 10px;border-radius:99px;font-size:14px}
+.bos{color:#8a9a9c;font-style:italic}
+footer{font-size:13px;color:#4b6469;text-align:center;padding:20px}
+</style></head><body>
+<header><div class="w"><small>Gazipaşa Fen Lisesi · Öğrencinin Gözünden Öğrenme</small><br><span class="lv">${LVN[d.seviye]}</span>
+<h1>${esc(d.baslik || 'Proje adı')}</h1>
+<div class="meta"><span>${esc(d.ad || 'Öğrenci')}</span><span>${esc(d.sinif)}</span><span>${esc(d.duzey)}. sınıf ${esc(d.ders)} · ${esc(d.unite)}</span><span>Danışman: ${esc(d.ogr)}</span></div>
+<div class="goal">Hedef: ${esc(d.hedefet)}<br>Okul projesi stratejik hedefi: ${esc(d.hedef)}</div></div></header>
+<main>
+${d.ozet ? `<div class="ozet"><b>Özet</b>${para(d.ozet)}</div>` : ''}
+${S(1, 'Problem', para(d.problem))}
+${S(2, 'Amaç ve hipotez', para(d.amac))}
+${S(3, 'Araştırma', para(d.arastirma))}
+${S(4, 'Yöntem ve araçlar', (d.tools.length ? `<ul class="tools">${d.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + para(d.yontem))}
+${S(5, '3B model / simülasyon', sim + para(d.model))}
+${S(6, 'Veriler ve bulgular', para(d.veri))}
+${S(7, 'Sonuç ve tartışma', para(d.sonuc))}
+${S(8, 'Öğrencinin gözünden', para(d.yansima))}
+${S(9, 'Kaynakça', d.kaynak ? `<ol>${d.kaynak.split(/\n+/).filter(Boolean).map(k => `<li>${esc(k)}</li>`).join('')}</ol>` : para(''))}
+${S(10, 'Dijital etik ve izinler', d.etik ? '<p>Kaynaklar belirtilmiştir; kişisel bilgi paylaşılmamıştır; gerekli izin ve onamlar alınmıştır; yapay zekâ kullanımı varsa beyan edilmiştir.</p>' : '<p class="bos">Etik beyanı onaylanmadı.</p>')}
+</main>
+<footer>Gazipaşa Fen Lisesi · Okul Özel Projesi 2026-GNL-OOP-763638</footer>
+</body></html>`;
+}
+const KEY = 'gfl-proje-taslak-v2';
+let tmr;
+function update() {
+  const d = getData(), h = pageHtml(d);
+  $('#code').value = h; $('#prev').srcdoc = h;
+  const wb = words(d.baslik), wo = words(d.ozet);
+  $('#wc_b').textContent = `${wb} kelime`; $('#wc_b').className = 'wc' + (wb > 15 ? ' bad' : '');
+  $('#wc_o').textContent = `${wo} kelime` + (d.seviye === '3' && (wo < 150 || wo > 250) ? ' · 2204-A için 150–250 olmalı' : ''); $('#wc_o').className = 'wc' + (d.seviye === '3' && (wo < 150 || wo > 250) ? ' bad' : '');
+  clearTimeout(tmr); tmr = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {} }, 400);
+}
+let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
+setData(saved || SAMPLE); update();
+['f_seviye', 'f_ders', 'f_duzey'].forEach(id => $('#' + id).addEventListener('change', () => fillDeps()));
+$('#form').addEventListener('input', update);
+$('#form').addEventListener('change', update);
+$('#form').addEventListener('submit', e => e.preventDefault());
+$('#clearF').addEventListener('click', () => { setData({ seviye: '1', duzey: '9', ders: 'Fizik', tools: [] }); update(); $('#cmsg').textContent = 'Form temizlendi.'; });
+const copy = (ta, msg) => {
+  const done = () => { msg.textContent = 'Kopyalandı.'; setTimeout(() => msg.textContent = '', 2500); };
+  const fallback = () => { ta.select(); try { document.execCommand('copy') ? done() : (msg.textContent = 'Kod seçildi, Ctrl+C ile kopyalayın.'); } catch (_) { msg.textContent = 'Kod seçildi, Ctrl+C ile kopyalayın.'; } };
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, fallback); else fallback();
+};
+$('#copyHtml').addEventListener('click', () => copy($('#code'), $('#cmsg')));
+$('#copyStarter').addEventListener('click', () => copy($('#starter'), $('#smsg')));
+
+/* ================= PhET ================= */
+const PF = [['hepsi', 'Tümü'], ['9', '9. sınıf'], ['10', '10. sınıf'], ['ileri', 'İleri uzantı']];
+let pf = 'hepsi';
+function renderPhet() {
+  $('#pf').innerHTML = PF.map(f => `<button type="button" aria-pressed="${f[0] === pf}" data-f="${f[0]}">${f[1]}</button>`).join('');
+  $('#pgrid').innerHTML = PHET.filter(p => pf === 'hepsi' || p[2] === pf).map(p => `<div class="pc">
+    <span class="un">${p[2] === 'ileri' ? p[3] : `${p[2]}. sınıf · ${p[3]}`}</span><h3>${p[1]}</h3>
+    <dl><dt>Değiştir</dt><dd>${p[4]}</dd><dt>Deney görevi</dt><dd>${p[5]}</dd></dl>
+    <div class="btns"><a href="${phetURL(p[0])}" target="_blank" rel="noopener">Türkçe aç</a><button type="button" data-add="${p[0]}">Projeme ekle</button><button type="button" class="ghost" data-emb="${p[0]}">Yerleştirme kodu</button></div>
+    <span class="msg" role="status"></span></div>`).join('');
+}
+$('#pf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pf = b.dataset.f; renderPhet(); } });
+$('#pgrid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = PHET.find(x => x[0] === (b.dataset.add || b.dataset.emb)), msg = b.closest('.pc').querySelector('.msg');
+  if (b.dataset.emb) {
+    const ta = document.createElement('textarea');
+    ta.value = `<iframe src="${phetURL(p[0])}" width="800" height="600" allowfullscreen title="${p[1]}"></iframe>\n<p>Simülasyon: PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0 (https://phet.colorado.edu)</p>`;
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; b.after(ta); copy(ta, msg); setTimeout(() => ta.remove(), 3000);
+  } else {
+    if (p[2] !== 'ileri') { $('#f_duzey').value = p[2]; $('#f_ders').value = 'Fizik'; fillDeps({ unite: p[3] }); }
+    $('#f_link').value = phetURL(p[0]);
+    const t = document.querySelector('#f_araclar input[value="PhET"]'); if (t) t.checked = true;
+    update(); location.hash = 'olustur';
+  }
+});
+document.addEventListener('click', e => { const a = e.target.closest('[data-pf]'); if (a) { pf = a.dataset.pf; renderPhet(); } });
+renderPhet();
+}
+</script>
+</body>
+</html>
