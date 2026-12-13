@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrencinin Gözünden Öğrenme – Proje Sistemi</title>
-<meta name="claude:search" content="Gazipaşa Fen Lisesi için üç seviyeli öğrenci proje sistemi: ünite projesi, yerel proje (4006 bilim fuarı) ve yarışma projesi (TÜBİTAK 2204-A, TEKNOFEST). 9. ve 10. sınıf fizik, kimya, biyoloji ve matematik ünitelerine bağlı proje havuzu, tarayıcıda çalışan 3D fizik simülasyonları (vektörler, kaldırma kuvveti, ısıl denge, hareket grafikleri, sarkaç, elektrik devresi, dalga leğeni), takvim, roller, rubrikler ve proje sayfası oluşturucu içerir. Petrol yeşili zemin ve mercan vurgu.">
+<meta name="claude:search" content="Gazipaşa Fen Lisesi için üç seviyeli öğrenci proje sistemi: ünite projesi, yerel proje (4006 bilim fuarı) ve yarışma projesi (TÜBİTAK 2204-A, TEKNOFEST). 9. ve 10. sınıf fizik, kimya, biyoloji ve matematik ünitelerine bağlı proje havuzu, tarayıcıda çalışan 3D fizik simülasyonları (vektörler, kaldırma kuvveti, ısıl denge, hareket grafikleri, sarkaç, elektrik devresi, dalga leğeni), takvim, roller, rubrikler ve proje sayfası oluşturucu içerir. Ana sayfada binilebilen 3B lunapark treni mekanik enerjiyi gösterir; bölümler ayrı sayfalardadır. Petrol yeşili zemin ve mercan vurgu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -27,15 +27,18 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .chips button[aria-pressed=true]{background:var(--deep);color:#fff}
 .lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;color:#10282d}
 .lv1{background:var(--l1);color:#fff}.lv2{background:var(--l2)}.lv3{background:var(--l3);color:#fff}
+.r [data-p]{display:none}.r [data-p].on{display:block}.r .hero[data-p].on{display:grid}
+nav.bar a[aria-current=page]{background:#ffffff26;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>document.documentElement.classList.add('r')</script>
 </head>
 <body>
 
 <style>
 #top{background:var(--deep);color:#fff;padding:0 16px}
 nav.bar{display:flex;gap:4px;align-items:center;max-width:1240px;margin:0 auto;padding:14px 0;overflow-x:auto}
-nav.bar b{font-family:"Space Grotesk";margin-right:auto;white-space:nowrap;padding-right:12px}
+nav.bar b{font-family:"Space Grotesk";margin-right:auto;white-space:nowrap;padding-right:12px;flex:none}
 nav.bar a{flex:none;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:15px;color:#d9f2ec}
 nav.bar a:hover{background:#ffffff1a}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;max-width:1240px;margin:0 auto;padding:24px 0 56px}
@@ -49,14 +52,25 @@ nav.bar a:hover{background:#ffffff1a}
 .ladder small{display:block;color:#a9d3cb;font-size:14px}
 .ladder .lv{font-size:13px}
 .cap{font-size:13px;color:#9cc8c0;margin-top:8px}
+.rcw{position:relative}
+.hud{position:absolute;left:12px;bottom:12px;width:min(230px,58%);background:#06232bd9;border-radius:12px;padding:10px 12px;font-size:13px;color:#d9f2ec;pointer-events:none}
+.hud .sp b{font-family:"Space Grotesk",sans-serif;font-size:34px;line-height:1}.hud .sp small{margin-left:5px}
+.hud .hr{display:flex;justify-content:space-between;margin:4px 0 2px}
+.hud .st{font-size:12px;color:#f2a33a;margin-top:6px}
+.hud .eb{grid-template-columns:5.2em minmax(0,1fr);margin-top:4px}
+.hbtn{position:absolute;top:10px;right:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hbtn button{min-height:40px;padding:0 12px;font-size:14px;background:#06232bd9;border:1px solid #ffffff40}
+.hbtn button[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+@media(max-width:860px){#heroc{aspect-ratio:1}}
+@media(max-width:520px){.hud .eb{display:none}.hud{width:auto;right:auto;padding:8px 10px}.hud .sp b{font-size:26px}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
 </style>
 <header id="top">
   <nav class="bar" aria-label="Bölümler">
     <b>Gazipaşa Fen Lisesi</b>
-    <a href="#sistem">Sistem</a><a href="#mufredat">Proje havuzu</a><a href="#yeniden">Üniteyi yeniden hazırla</a><a href="#lab">3D Lab</a><a href="#takvim">Takvim</a><a href="#roller">Roller ve etik</a><a href="#sablon">Şablon</a><a href="#rubrik">Değerlendirme</a><a href="#olustur">Sayfamı oluştur</a><a href="#yayin">Yayınlama</a>
+    <a href="#anasayfa">Ana sayfa</a><a href="#sistem">Sistem</a><a href="#havuz">Proje havuzu</a><a href="#lab">3D Lab</a><a href="#takvim">Takvim</a><a href="#roller">Roller ve etik</a><a href="#sablon">Şablon ve rubrik</a><a href="#olustur">Sayfamı oluştur</a><a href="#yayin">Yayınlama</a>
   </nav>
-  <div class="hero">
+  <div class="hero" data-p="home">
     <div>
       <span class="tag">Okul Özel Projesi · Öğrencinin Gözünden Öğrenme</span>
       <h1>Ünite projesinden TÜBİTAK ve TEKNOFEST'e uzanan proje sistemi</h1>
@@ -68,11 +82,55 @@ nav.bar a:hover{background:#ffffff1a}
       </div>
     </div>
     <div>
-      <canvas id="heroc" aria-label="İki kaynaktan yayılan su dalgalarının girişimi, 3B"></canvas>
-      <div class="cap">10. sınıf Dalgalar: iki noktasal kaynağın girişimi. Sürükleyerek döndürün.</div>
+      <div class="rcw">
+        <canvas id="heroc" aria-label="3B lunapark treni: tren tepelerden inerken hızı ve enerjisi değişir"></canvas>
+        <div class="hbtn"><button type="button" id="hz_play" aria-pressed="false">Durdur</button><button type="button" id="hz_ride" aria-pressed="false">Trene bin</button><button type="button" id="hz_fr" aria-pressed="false">Sürtünme: kapalı</button></div>
+        <div class="hud">
+          <div class="sp"><b id="hz_v">0</b><small>km/sa</small></div>
+          <div class="hr"><span>Yükseklik</span><b id="hz_h">0 m</b></div>
+          <div class="eb"><span>Kinetik</span><div><i id="hz_k" style="background:#ff6b4a"></i></div></div>
+          <div class="eb"><span>Potansiyel</span><div><i id="hz_p" style="background:#3d9be0"></i></div></div>
+          <div class="eb"><span>Isıya giden</span><div><i id="hz_q" style="background:#f2a33a"></i></div></div>
+          <div class="st" id="hz_s"></div>
+        </div>
+      </div>
+      <div class="cap">10. sınıf Enerji: lunapark treninde potansiyel enerji kinetik enerjiye dönüşür. Sürükleyerek döndürün, "Trene bin" ile yolculuğa çıkın, sürtünmeyi açıp enerjinin nereye gittiğini izleyin.</div>
     </div>
   </div>
 </header>
+
+<style>
+#home{padding-top:48px}
+.hc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hc a{display:block;text-decoration:none;background:var(--soft);border-radius:14px;padding:16px 18px;border-bottom:4px solid transparent}
+.hc a:hover{border-bottom-color:var(--coral)}
+.hc b{font-family:"Space Grotesk",sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.hc span{font-size:14px;color:var(--mute)}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.soon div{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.soon b{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block;color:var(--coral)}
+.soon span{font-size:14px}
+@media(max-width:900px){.hc{grid-template-columns:repeat(2,minmax(0,1fr))}.soon{grid-template-columns:1fr}}
+@media(max-width:480px){.hc{grid-template-columns:1fr}}
+</style>
+<section id="home" data-p="home"><div class="w">
+  <h2>Sitede neler var</h2>
+  <div class="hc">
+    <a href="#sistem"><b>Sistem</b><span>Üç seviye, iki geçiş kapısı ve 8 parçalı ünite paketi</span></a>
+    <a href="#havuz"><b>Proje havuzu</b><span>9. ve 10. sınıf ünitelerine göre üç seviyede proje fikirleri</span></a>
+    <a href="#lab"><b>3D Lab</b><span>Ünitelere bağlı 11 simülasyon ve araştırma görevleri</span></a>
+    <a href="#takvim"><b>Takvim</b><span>2204-A, TEKNOFEST ve 4006 tarihleri, yıllık döngü</span></a>
+    <a href="#roller"><b>Roller ve etik</b><span>Kim ne yapar, başlamadan önce izin ve etik kontrolü</span></a>
+    <a href="#sablon"><b>Şablon ve rubrik</b><span>10 bölümlük sayfa iskeleti ve seviyeye göre puanlama</span></a>
+    <a href="#olustur"><b>Sayfamı oluştur</b><span>Formu doldur, proje sayfanın kodunu al</span></a>
+    <a href="#yayin"><b>Yayınlama</b><span>Google Sites, GitHub Pages ve başlangıç kodu</span></a>
+  </div>
+  <div class="soon">
+    <div><b>4 Ocak 2027</b><span>TÜBİTAK 2204-A son başvuru</span></div>
+    <div><b>10 Ocak 2027</b><span>TEKNOFEST 2027 teknoloji yarışmaları son başvuru</span></div>
+    <div><b>1 Mart – 5 Haziran 2027</b><span>4006 bilim fuarı dönemi</span></div>
+  </div>
+</div></section>
 
 <style>
 .levels3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
@@ -89,7 +147,7 @@ nav.bar a:hover{background:#ffffff1a}
 .warn{margin-top:18px;background:light-dark(#fff1ec,#2a1a16);border-left:5px solid var(--coral);padding:14px 16px;border-radius:10px;font-size:15px}
 @media(max-width:900px){.levels3,.gates{grid-template-columns:1fr}}
 </style>
-<section id="sistem"><div class="w">
+<section id="sistem" data-p="sistem"><div class="w">
   <h2>Sistem: üç seviye, iki kapı</h2>
   <p class="lead">Her proje müfredattaki bir üniteden doğar. Öğrenci bir seviyeyi tamamlamadan bir üst seviyeye geçmez; geçişleri danışman öğretmen ve Proje Koordinasyon Kurulu belirli ölçütlere göre onaylar. Böylece yarışmaya giden her proje, sınıfta denenmiş, yerel veriyle sınanmış olur.</p>
   <div class="levels3" id="lvcards"></div>
@@ -113,7 +171,7 @@ nav.bar a:hover{background:#ffffff1a}
 .src{font-size:13px;color:var(--mute);margin-top:18px}
 @media(max-width:800px){.unit{grid-template-columns:1fr}.path{grid-template-columns:1fr;gap:4px}}
 </style>
-<section id="mufredat"><div class="w">
+<section id="mufredat" data-p="havuz"><div class="w">
   <h2>Proje havuzu: 9. ve 10. sınıf üniteleri</h2>
   <p class="lead">Türkiye Yüzyılı Maarif Modeli fizik, kimya, biyoloji ve matematik programlarındaki her ünite için üç seviyede proje fikri. Öğrenci kendi ünitesini seçer, danışmanla fikri daraltır. Fikirler başlangıç noktasıdır; yarışma projesi mutlaka öğrencinin kendi özgün sorusuna dönüşmelidir.</p>
   <div class="filt">
@@ -133,7 +191,7 @@ nav.bar a:hover{background:#ffffff1a}
 @media(max-width:1000px){.pkg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.pkg{grid-template-columns:1fr}}
 </style>
-<section id="yeniden"><div class="w">
+<section id="yeniden" data-p="sistem"><div class="w">
   <span class="lv lv1">Seviye 1</span>
   <h2 style="margin-top:10px">Üniteyi yeniden hazırla: 8 parçalı ünite paketi</h2>
   <p class="lead">Seviye 1'in ürünü bir "ünite paketi"dir. Öğrenci, seçtiği ünitenin bir bölümünü kendi akranlarına öğretecek biçimde yeniden hazırlar. Paket ders içinde kullanılır; zümrenin onayladığı paketler gelecek yılın 9. ve 10. sınıflarına materyal olarak kalır. Öğrenci böylece hem öğrenir hem öğretir.</p>
@@ -177,7 +235,7 @@ nav.bar a:hover{background:#ffffff1a}
 .row2{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:900px){.labg{grid-template-columns:1fr}}
 </style>
-<section id="lab"><div class="w">
+<section id="lab" data-p="lab"><div class="w">
   <h2>3D simülasyon laboratuvarı</h2>
   <p class="lead">Simülasyonlar doğrudan 9. ve 10. sınıf ünitelerine bağlıdır ve tarayıcıda çalışır. Değişkenleri değiştirin, sahneyi sürükleyerek döndürün, fare tekerleğiyle yakınlaştırın. Her simülasyonun altında ünite paketinde kullanılacak bir araştırma görevi vardır.</p>
   <div class="chips" id="ltabs"></div>
@@ -204,7 +262,7 @@ nav.bar a:hover{background:#ffffff1a}
 @media(max-width:900px){.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ti{grid-template-columns:1fr;gap:2px}.ti .d{text-align:left}.ti .dot{display:none}.cycle{grid-template-columns:1fr}}
 </style>
-<section id="takvim"><div class="w">
+<section id="takvim" data-p="takvim"><div class="w">
   <h2>2026–2027 takvimi ve her yıl dönen döngü</h2>
   <p class="lead">Kalın tarihler resmî duyurulardan alınmıştır; kurumlar tarihleri değiştirebildiği için Proje Koordinasyon Kurulu her ay TÜBİTAK ve TEKNOFEST duyurularını kontrol eder.</p>
   <div class="tl" id="tl"></div>
@@ -225,7 +283,7 @@ nav.bar a:hover{background:#ffffff1a}
 .ethsum{margin-top:12px;font-weight:600}
 @media(max-width:900px){.rg{grid-template-columns:1fr}.eth{grid-template-columns:1fr}}
 </style>
-<section id="roller"><div class="w">
+<section id="roller" data-p="roller"><div class="w">
   <h2>Roller, izinler ve etik</h2>
   <p class="lead">Sistemin işlemesi için herkesin işi bellidir. Etik kontrol listesi her Seviye 2 ve 3 projesinde başlamadan doldurulur ve proje defterine eklenir.</p>
   <div class="rg" id="roles"></div>
@@ -245,7 +303,7 @@ nav.bar a:hover{background:#ffffff1a}
 .ex ul{margin:8px 0 0;padding-left:18px;font-size:15px}
 @media(max-width:900px){.extra{grid-template-columns:1fr}}
 </style>
-<section id="sablon"><div class="w">
+<section id="sablon" data-p="sablon"><div class="w">
   <h2>Proje sayfası şablonu: 10 ortak bölüm</h2>
   <p class="lead">Her seviyede yayınlanan proje sayfası aynı iskeleti kullanır. Seviye yükseldikçe her bölümde istenen derinlik artar ve aşağıdaki ek şartlar eklenir.</p>
   <div class="grid" id="secs"></div>
@@ -263,7 +321,7 @@ nav.bar a:hover{background:#ffffff1a}
 .rnote{font-size:15px;color:var(--mute);margin-top:16px}
 @media(max-width:700px){.rr{grid-template-columns:minmax(0,1fr) 48px}.rr .track{grid-column:1/-1;grid-row:2}}
 </style>
-<section id="rubrik"><div class="w">
+<section id="rubrik" data-p="sablon"><div class="w">
   <h2>Değerlendirme: seviyeye göre üç rubrik</h2>
   <p class="lead">Seviye 1 rubriği ders notuna yansır. Seviye 2 ve 3 rubrikleri okul içi seçim içindir; yarışmada TÜBİTAK ve TEKNOFEST'in kendi ölçütleri geçerlidir.</p>
   <div class="chips rubtabs" id="rtabs"></div>
@@ -293,7 +351,7 @@ form.f{display:grid;gap:12px}
 .sample{font-size:13px;color:var(--mute);margin:0}
 @media(max-width:900px){.bg{grid-template-columns:1fr}.f .row{grid-template-columns:1fr}}
 </style>
-<section id="olustur"><div class="w">
+<section id="olustur" data-p="olustur"><div class="w">
   <h2>Proje sayfamı oluştur</h2>
   <p class="lead">Öğrenci formu doldurur; araç seviyeye ve üniteye uygun, yayınlanmaya hazır bir proje sayfası üretir. "Kodu kopyala" ile alınan HTML, Google Sites'a "Yerleştir" ile ya da GitHub Pages'e dosya olarak eklenir. Taslak bu tarayıcıda otomatik saklanır.</p>
   <div class="bg">
@@ -346,7 +404,7 @@ form.f{display:grid;gap:12px}
 #yayin ol{padding-left:20px;margin:0;font-size:15px}
 #yayin textarea{width:100%;height:300px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);color:var(--ink)}
 </style>
-<section id="yayin"><div class="w">
+<section id="yayin" data-p="yayin"><div class="w">
   <h2>Projeleri internette yayınlamak</h2>
   <p class="lead">Önerilen yapı: tek bir okul proje sitesi; altında Seviye 1 ünite paketleri ders ve ünite sırasıyla, Seviye 2 ve 3 projeler ise ayrı vitrin sayfalarında. Yarışma projelerinin tam raporu sonuçlar açıklanana kadar yayınlanmaz; yalnızca kısa tanıtım konur.</p>
   <div class="cols">
@@ -419,6 +477,14 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fx = (x, d = 2) => Number(x).toLocaleString('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const route = () => {
+  let h = location.hash.slice(1);
+  if (!/^[a-z]+$/.test(h) || !document.querySelector(`[data-p="${h}"]`)) h = 'home';
+  document.querySelectorAll('[data-p]').forEach(e => e.classList.toggle('on', e.dataset.p === h));
+  document.querySelectorAll('nav.bar a').forEach(a => { const t = a.getAttribute('href').slice(1); a.setAttribute('aria-current', (t === h || (h === 'home' && t === 'anasayfa')) ? 'page' : 'false'); });
+  scrollTo(0, 0);
+};
+addEventListener('hashchange', route); route();
 const chips = (el, items, cur, key) => { el.innerHTML = items.map(x => `<button type="button" aria-pressed="${x === cur}" data-${key}="${esc(x)}">${esc(x)}</button>`).join(''); };
 
 /* ================= SİSTEM ================= */
@@ -503,7 +569,7 @@ function renderUnits() {
 $('#fsinif').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fS = b.dataset.s.split('.')[0]; renderUnits(); } });
 $('#fders').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fD = b.dataset.d; renderUnits(); } });
 let openSim = () => {};
-$('#units').addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) { openSim(b.dataset.sim); $('#lab').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } });
+$('#units').addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) { location.hash = 'lab'; openSim(b.dataset.sim); } });
 renderUnits();
 
 /* ================= ÜNİTE PAKETİ ================= */
@@ -630,8 +696,8 @@ function view(canvas, rad, auto) {
     if (v.vis) {
       o.th += o.auto * dt;
       if (v.tick) v.tick(dt);
-      cam.position.set(o.tg.x + o.rad * Math.sin(o.ph) * Math.cos(o.th), o.tg.y + o.rad * Math.cos(o.ph), o.tg.z + o.rad * Math.sin(o.ph) * Math.sin(o.th));
-      cam.lookAt(o.tg);
+      if (v.cam2) v.cam2(cam);
+      else { cam.position.set(o.tg.x + o.rad * Math.sin(o.ph) * Math.cos(o.th), o.tg.y + o.rad * Math.cos(o.ph), o.tg.z + o.rad * Math.sin(o.ph) * Math.sin(o.th)); cam.lookAt(o.tg); }
       r.render(scene, cam);
     }
     requestAnimationFrame(loop);
@@ -672,7 +738,54 @@ function wave(g, opts) {
   };
   upd(0); return upd;
 }
-{ const hv = view($('#heroc'), 14, 0.15); hv.o.ph = 0.95; const up = wave(hv.scene, { n: 2, d: 3, lam: 1.4, f: 0.6, A: 0.3 }); hv.tick = up; }
+{
+  const hv = view($('#heroc'), 27, 0.05), sc = hv.scene, S = 3, gg = 9.81, LIFT = 1.5;
+  hv.o.ph = 1.08; hv.o.th = 1.2; hv.o.tg.set(0, 2.2, 0);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(15, 64), mat('#13606b', { roughness: 0.95 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; sc.add(ground);
+  const sea = new THREE.Mesh(new THREE.RingGeometry(15, 40, 64), mat('#17708c', { roughness: 0.35 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.05; sc.add(sea);
+  [[-11, 2], [-10, -6], [10, 7], [11, -3], [0, 11], [-4, 10.5], [5, -10], [-2, -11]].forEach(([x, z], i) => {
+    const h = 1.6 + (i % 3) * 0.5; rod(sc, V3(x, 0, z), V3(x + 0.25, h, z), 0.1, '#7a5a3a');
+    for (let k = 0; k < 5; k++) { const a = k * 2 * Math.PI / 5, lf = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.4, 6), mat('#2f9e6e')); lf.position.set(x + 0.25 + Math.cos(a) * 0.5, h - 0.1, z + Math.sin(a) * 0.5); lf.rotation.set(Math.sin(a) * 1.3, 0, -Math.cos(a) * 1.3); sc.add(lf); }
+  });
+  const P = [[-8, 0.6, 4], [-8, 2.6, 1], [-8, 5, -2], [-7.6, 6.9, -4.6], [-6, 7.2, -6.2], [-4, 4, -6.8], [-2, 0.8, -6.2], [0, 3.4, -5.2], [2, 5, -4.6], [4, 2, -5.2], [6, 0.8, -4.2], [7.6, 2.4, -1.6], [7.6, 3.2, 1], [6, 2.2, 3.4], [4, 1, 5], [2, 2.6, 6.6], [0, 1.2, 7.2], [-2, 2.1, 6.8], [-4, 0.9, 6.6], [-6.6, 0.6, 6.2]].map(p => V3(...p));
+  const curve = new THREE.CatmullRomCurve3(P, true, 'catmullrom', 0.5), L = curve.getLength(), N = 520;
+  let uTop = 0, yTop = 0; for (let i = 0; i <= N * 0.4; i++) { const y = curve.getPointAt(i / N).y; if (y > yTop) { yTop = y; uTop = i / N; } }
+  const rail = mat('#d9f2ec', { metalness: 0.5, roughness: 0.3 }), tie = mat('#7a5a3a'), sup = mat('#9cc8c0', { metalness: 0.3 }), lft = [], rgt = [];
+  for (let i = 0; i < N; i++) {
+    const u = i / N, p = curve.getPointAt(u), t = curve.getTangentAt(u), sd = t.clone().cross(Y).normalize().multiplyScalar(0.32);
+    lft.push(p.clone().add(sd)); rgt.push(p.clone().sub(sd));
+    if (i % 5 === 0) rod(sc, p.clone().add(sd).add(V3(0, -0.06, 0)), p.clone().sub(sd).add(V3(0, -0.06, 0)), 0.045, tie);
+    if (i % 13 === 0 && p.y > 0.9) rod(sc, V3(p.x, 0, p.z), V3(p.x, p.y - 0.1, p.z), 0.06, sup);
+  }
+  [lft, rgt].forEach(a => sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(a, true), N, 0.065, 8, true), rail)));
+  const cars = [0, 1, 2].map(k => {
+    const c = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.32, 0.95), mat(k ? '#ff8a6e' : '#ff6b4a')); b.position.y = 0.2; c.add(b);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.12), mat('#10282d')); seat.position.set(0, 0.45, -0.3); c.add(seat);
+    for (let j = 0; j < 2; j++) { const hd = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), mat('#f2c9a0')); hd.position.set(j ? 0.14 : -0.14, 0.62, -0.12); c.add(hd); }
+    sc.add(c); return c;
+  });
+  const Etop = gg * yTop * S + (LIFT * S) ** 2 / 2;
+  let u = 0.01, vR = LIFT * S, e = gg * 0.6 * S + vR * vR / 2, loss = 0, run = !reduce, ride = false, fric = false;
+  const bp = $('#hz_play'), br = $('#hz_ride'), bf = $('#hz_fr');
+  const lab = () => { bp.textContent = run ? 'Durdur' : 'Başlat'; bp.setAttribute('aria-pressed', String(!run)); br.textContent = ride ? 'Trenden in' : 'Trene bin'; br.setAttribute('aria-pressed', String(ride)); bf.textContent = 'Sürtünme: ' + (fric ? 'açık' : 'kapalı'); bf.setAttribute('aria-pressed', String(fric)); };
+  bp.addEventListener('click', () => { run = !run; lab(); });
+  br.addEventListener('click', () => { ride = !ride; hv.cam.fov = ride ? 72 : 45; hv.cam.updateProjectionMatrix(); hv.cam2 = ride ? cam => { const p = curve.getPointAt(u); cam.position.set(p.x, p.y + 0.95, p.z); const q = curve.getPointAt((u + 0.02) % 1); cam.lookAt(q.x, q.y + 0.7, q.z); } : null; if (ride) run = true; lab(); });
+  bf.addEventListener('click', () => { fric = !fric; lab(); });
+  lab();
+  hv.tick = dt => {
+    const p0 = curve.getPointAt(u), hR = p0.y * S;
+    if (run) {
+      if (u < uTop) { vR = LIFT * S; e = gg * hR + vR * vR / 2; loss = 0; }
+      else { vR = Math.sqrt(Math.max(2 * (e - gg * hR), 2.25)); if (fric) { const dE = 0.35 * vR * dt; e -= dE; loss += dE; } }
+      u = (u + vR * dt / (L * S)) % 1;
+    }
+    cars.forEach((c, k) => { const uk = (u - k * 1.05 / L + 1) % 1, p = curve.getPointAt(uk), t = curve.getTangentAt(uk); c.position.copy(p).add(V3(0, 0.08, 0)); c.lookAt(c.position.clone().add(t)); c.visible = !(ride && k === 0); });
+    const Ek = vR * vR / 2, Ep = gg * hR, pc = x => Math.min(100, Math.max(0, x / Etop * 100)) + '%';
+    $('#hz_v').textContent = fx(vR * 3.6, 0); $('#hz_h').textContent = fx(hR, 1) + ' m';
+    $('#hz_k').style.width = pc(Ek); $('#hz_p').style.width = pc(Ep); $('#hz_q').style.width = pc(loss);
+    $('#hz_s').textContent = !run ? 'Durduruldu' : u < uTop ? 'Zincir treni yukarı çekiyor: motor iş yapıyor' : fric ? 'Sürtünme mekanik enerjiyi ısıya dönüştürüyor' : 'Serbest hareket: Ep ve Ek birbirine dönüşüyor';
+  };
+}
 
 /* --- yüzey (matematik ileri) --- */
 const FN = {
