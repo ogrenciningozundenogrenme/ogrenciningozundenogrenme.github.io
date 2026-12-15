@@ -80,7 +80,7 @@ nav.bar a:hover{background:#ffffff1a}
     <a href="#anasayfa">Ana sayfa</a><a href="#p1">Okul Gelişim Projesi</a><a href="#p2">Okul Özel Projesi</a><a href="#plan">Aylık plan</a><a href="#kisiler">Sorumlular</a><a href="#takip">Sisteme giriş</a><a href="#araclar">Öğrenci proje araçları</a><button type="button" id="a11y" class="a11y" aria-pressed="false" title="Yazıyı büyüt">A+</button>
   </nav>
   <nav class="bar sub" id="subnav" aria-label="Öğrenci proje araçları">
-    <span>Öğrenci proje araçları:</span><a href="#odev">Proje ödevi şablonları</a><a href="#ornek">Örnek projeler</a><a href="#sistem">Sistem</a><a href="#havuz">Proje havuzu</a><a href="#lab">3D Lab</a><a href="#deneyimler">Ders deneyimleri</a><a href="#takvim">Yarışma takvimi</a><a href="#roller">Roller ve etik</a><a href="#sablon">Şablon ve rubrik</a><a href="#olustur">Sayfamı oluştur</a><a href="#yayin">Yayınlama</a>
+    <span>Öğrenci proje araçları:</span><a href="#hazirla">Proje nasıl hazırlanır?</a><a href="#odev">Proje ödevi şablonları</a><a href="#ornek">Örnek projeler</a><a href="#sistem">Sistem</a><a href="#havuz">Proje havuzu</a><a href="#lab">3D Lab</a><a href="#deneyimler">Ders deneyimleri</a><a href="#takvim">Yarışma takvimi</a><a href="#roller">Roller ve etik</a><a href="#sablon">Şablon ve rubrik</a><a href="#olustur">Sayfamı oluştur</a><a href="#yayin">Yayınlama</a>
   </nav>
   <div class="uobar" id="uobar" role="note"><b>Uygulama önerisi:</b> Bu bölüm onaylı proje belgelerinin parçası değildir; projeyi uygulamaya yardımcı olmak için hazırlanmıştır.</div>
   <div class="hero" data-p="home">
@@ -156,11 +156,12 @@ nav.bar a:hover{background:#ffffff1a}
   <h2 style="margin-top:10px"><span class="uo">Uygulama önerisi</span><br>Öğrenci proje araçları</h2>
   <p class="lead">Okul Özel Projesinin "öğrenci üretir, öğrenci öğretir" modelini uygulamak için hazırlanan araçlar: ünite projesinden yarışmaya uzanan sistem, 3D simülasyonlar, ders deneyimleri ve proje sayfası oluşturucu.</p>
   <div class="hc">
+    <a href="#hazirla"><b>Proje nasıl hazırlanır?</b><span>Sayısal ve sözel için ayrı ayrı 8 adım; simülasyon, 3D model, podcast ve harita yapımı</span></a>
     <a href="#odev"><b>Proje ödevi şablonları</b><span>Sayısal ve sözel dersler için şablonlar, proje sınırları, Word ve PDF indirme</span></a>
     <a href="#ornek"><b>Örnek projeler</b><span>Okul Gelişim Projesi ve Okul Özel Projesi için adım adım hazırlanmış örnekler</span></a>
     <a href="#sistem"><b>Sistem</b><span>Üç seviye, iki geçiş kapısı ve 8 parçalı ünite paketi</span></a>
     <a href="#havuz"><b>Proje havuzu</b><span>9. ve 10. sınıf ünitelerine göre üç seviyede proje fikirleri</span></a>
-    <a href="#lab"><b>3D Lab</b><span>Ünitelere bağlı 11 simülasyon ve araştırma görevleri</span></a>
+    <a href="#lab"><b>3D Lab</b><span>Fizik, Kimya, Biyoloji, Matematik ve Coğrafyada 22 simülasyon; ses efektleri ve sesli anlatım</span></a>
     <a href="#deneyimler"><b>Ders deneyimleri</b><span>Değişkenleri değiştirilebilen 20 fizik simülasyonu ve deney görevleri</span></a>
     <a href="#takvim"><b>Takvim</b><span>2204-A, TEKNOFEST ve 4006 tarihleri, yıllık döngü</span></a>
     <a href="#roller"><b>Roller ve etik</b><span>Kim ne yapar, başlamadan önce izin ve etik kontrolü</span></a>
@@ -250,6 +251,11 @@ table.gt td.n{white-space:nowrap;font-family:"Space Grotesk",sans-serif}
 .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}.og h3{margin:14px 0 6px}
 .mute2{color:var(--mute);font-size:14px;margin:0 0 10px}
 .odtop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:var(--soft);border-radius:14px;padding:16px 20px}.odtop h3{margin:0 0 8px;font-size:18px}.sl{margin:0;padding-left:18px;font-size:15px}.sl li{margin:3px 0}
+.hztab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.hztab a{display:block;text-decoration:none;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}.hztab a.on{border-color:var(--deep);background:var(--soft)}.hztab b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px}.hztab span{font-size:14px;color:var(--mute)}
+.hzs{counter-reset:hz;list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hzs li{counter-increment:hz;position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;background:var(--bg)}.hzs li::before{content:counter(hz);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700}.hzs b{font-size:17px}.hzs p{margin:4px 0 0;font-size:15px}.hzs .hzo{color:var(--mute);font-size:14px}
+.hza details{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}.hza summary{cursor:pointer;padding:12px 16px}.hza summary b{font-size:17px;margin-right:10px}.hza summary span{color:var(--mute);font-size:14px}.hza ol{margin:0 16px 0 10px;font-size:15px}.hza li{margin:6px 0}.hza .note{margin:8px 16px 14px}.hza pre{overflow:auto}.sl.ck{list-style:"☐  "}
+@media(max-width:800px){.hzs{grid-template-columns:1fr}}
+.labsnd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}.labsnd button{min-height:44px}
 .yfd{margin-top:30px}.yfd>summary{cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;padding:12px 0}
 @media(max-width:800px){.odtop{grid-template-columns:1fr}}
 .how.ilk{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -317,8 +323,13 @@ table.gt thead{display:none}table.gt tr{display:grid;grid-template-columns:1fr 1
 </div></section>
 <section id="odev" data-p="odev" class="proj" style="--pc:var(--l1)"><div class="w">
   <h2><span class="uo">Uygulama önerisi</span><br>Proje ödevi şablonları</h2>
-  <p class="lead">Okul Özel Projesi için sayısal ve sözel dersler için dört sade şablon. Boş şablonu ve örneği Word ya da PDF olarak indirip öğrencilerle paylaşın.</p>
+  <p class="lead">Okul Özel Projesi için sayısal ve sözel dersler için dört sade şablon. Boş şablonu ve örneği Word ya da PDF olarak indirip öğrencilerle paylaşın. Adım adım yapım için: <a href="#hazirla">Proje nasıl hazırlanır?</a></p>
   <div id="odv">Yükleniyor…</div>
+</div></section>
+<section id="hazirla" data-p="hazirla" class="proj" style="--pc:var(--l1)"><div class="w">
+  <h2><span class="uo">Uygulama önerisi</span><br>Proje nasıl hazırlanır?</h2>
+  <p class="lead">Öğrenciler için adım adım rehber: sayısal derslerde simülasyon ve 3D model, sözel derslerde podcast, harita ve dijital hikâye. Her adımda kısa bir örnek var.</p>
+  <div id="hzv">Yükleniyor…</div>
 </div></section>
 <section id="ornek" data-p="ornek" class="proj" style="--pc:var(--l1)"><div class="w">
   <h2><span class="uo">Uygulama önerisi</span><br>Örnek proje hazırlama</h2>
@@ -394,6 +405,7 @@ table.gt thead{display:none}table.gt tr{display:grid;grid-template-columns:1fr 1
 #lab{background:var(--deep);color:#fff}
 #lab .lead{color:#cfe7e2}
 #lab .chips button{background:#ffffff14;color:#fff}
+#lab .labsnd button.ghost{background:#fff;color:#10282d;border-color:#fff;font-weight:600}#lab .labsnd .msg{color:#cfe7e2}
 #lab .chips button[aria-pressed=true]{background:var(--coral)}
 #lab .chips.sub button{min-height:36px;font-size:15px;font-weight:400}
 #lab .chips.sub button[aria-pressed=true]{background:#fff;color:#10282d;font-weight:600}
@@ -429,9 +441,10 @@ table.gt thead{display:none}table.gt tr{display:grid;grid-template-columns:1fr 1
 </style>
 <section id="lab" data-p="lab"><div class="w">
   <h2>3D simülasyon laboratuvarı</h2>
-  <p class="lead">Simülasyonlar doğrudan 9. ve 10. sınıf ünitelerine bağlıdır ve tarayıcıda çalışır. Değişkenleri değiştirin, sahneyi sürükleyerek döndürün, fare tekerleğiyle yakınlaştırın. Her simülasyonun altında ünite paketinde kullanılacak bir araştırma görevi vardır.</p>
+  <p class="lead">Fizik, Kimya, Biyoloji, Matematik ve Coğrafya için 22 simülasyon; hepsi tarayıcıda çalışır. Değişkenleri değiştirin, sahneyi sürükleyerek döndürün, fare tekerleğiyle yakınlaştırın. "Sesli anlat" simülasyonu Türkçe okur; ses efektlerini açınca ses dalgası, gitar teli, sinüs grafiği ve diğer simülasyonların seslerini duyarsınız. Her simülasyonun altında bir araştırma görevi vardır.</p>
   <div class="chips" id="ltabs"></div>
   <div class="chips sub" id="lsims"></div>
+  <div class="labsnd"><button type="button" id="l_snd" aria-pressed="false">Ses efektleri: kapalı</button><button type="button" class="ghost" id="l_say">Sesli anlat</button><span class="msg" id="l_saym" role="status"></span></div>
   <div class="labg">
     <div><canvas id="labc" aria-label="3B simülasyon sahnesi"></canvas><div class="hint" id="lhint">Yükleniyor…</div></div>
     <div class="panel" id="lpanel"></div>
@@ -1113,7 +1126,7 @@ const fx = (x, d = 2) => Number(x).toLocaleString('tr-TR', { maximumFractionDigi
 const route = () => {
   let full = location.hash.slice(1), h = full.split('-')[0];
   if (!/^[a-z0-9-]+$/.test(full) || !document.querySelector(`[data-p="${h}"]`)) { full = h = 'home'; }
-  const TOOLP = ['odev', 'ornek', 'sistem', 'havuz', 'lab', 'deneyimler', 'takvim', 'roller', 'sablon', 'olustur', 'yayin', 'araclar'];
+  const TOOLP = ['hazirla', 'odev', 'ornek', 'sistem', 'havuz', 'lab', 'deneyimler', 'takvim', 'roller', 'sablon', 'olustur', 'yayin', 'araclar'];
   document.querySelectorAll('[data-p]').forEach(e => e.classList.toggle('on', e.dataset.p === h));
   document.querySelectorAll('nav.bar a').forEach(a => { const t = a.getAttribute('href').slice(1); a.setAttribute('aria-current', (t === h || (h === 'home' && t === 'anasayfa') || (t === 'araclar' && TOOLP.includes(h) && !a.closest('.sub'))) ? 'page' : 'false'); });
   document.getElementById('subnav').classList.toggle('on', TOOLP.includes(h));
@@ -1487,6 +1500,45 @@ const MOL = {
   'BF₃ – bor triflorür': { c: 'B', b: [0, 1, 2].map(i => ['F', [Math.cos(i * 2 * Math.PI / 3), 0, Math.sin(i * 2 * Math.PI / 3)]]), lp: [], geo: 'Düzlem üçgen', ang: '120°', pol: 'Apolar' }
 };
 
+
+/* --- ses: efektler ve sesli anlatım --- */
+const AU = (() => {
+  let ac = null, on = false, cur = null;
+  const ctx = () => { if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); } if (ac.state === 'suspended') ac.resume(); return ac; };
+  const tone = (f, dur = 0.25, type = 'sine', vol = 0.2, when = 0) => {
+    if (!on) return; const a = ctx(); if (!a) return;
+    const t0 = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+  };
+  const stop = () => { if (cur && ac) { try { cur.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.03); cur.o.stop(ac.currentTime + 0.25); } catch (_) {} } cur = null; };
+  const sustain = (f, vol = 0.15, type = 'sine') => {
+    if (!on) return; const a = ctx(); if (!a) return;
+    if (!cur) { const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, a.currentTime); o.connect(g); g.connect(a.destination); o.start(); cur = { o, g }; }
+    cur.o.frequency.setTargetAtTime(f, a.currentTime, 0.02); cur.g.gain.setTargetAtTime(Math.max(0.0001, vol), a.currentTime, 0.04);
+  };
+  const pluck = f => { tone(f, 1.8, 'triangle', 0.28); tone(2 * f, 1.2, 'sine', 0.1); tone(3 * f, 0.8, 'sine', 0.05); };
+  let lastClick = 0;
+  const click = (vol = 0.08) => { const n = performance.now(); if (n - lastClick < 35) return; lastClick = n; tone(1500 + Math.random() * 900, 0.03, 'square', vol); };
+  return { tone, sustain, stop, pluck, click, get on() { return on; }, set on(x) { on = x; if (x) ctx(); else stop(); } };
+})();
+let LS = {};
+const setSnd = x => { AU.on = x; const b = $('#l_snd'); if (b) { b.textContent = 'Ses efektleri: ' + (x ? 'açık' : 'kapalı'); b.setAttribute('aria-pressed', String(x)); } };
+const speak = txt => {
+  const m = $('#l_saym'), b = $('#l_say');
+  if (!('speechSynthesis' in window)) { if (m) m.textContent = 'Bu tarayıcı sesli okumayı desteklemiyor.'; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt); u.lang = 'tr-TR'; u.rate = 0.95;
+  const tv = speechSynthesis.getVoices().find(x => /^tr/i.test(x.lang));
+  if (tv) u.voice = tv; if (m) m.textContent = tv ? '' : 'Türkçe ses bulunamazsa cihazın varsayılan sesi kullanılır.';
+  u.onend = u.onerror = () => { if (b) b.textContent = 'Sesli anlat'; };
+  if (b) b.textContent = 'Anlatımı durdur';
+  speechSynthesis.speak(u);
+};
+const hushSpeak = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); const b = $('#l_say'); if (b) b.textContent = 'Sesli anlat'; };
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const sndBtn = (id, onTxt, offTxt, st) => { const b = $('#' + id); if (b) { b.textContent = st ? onTxt : offTxt; b.setAttribute('aria-pressed', String(!!st)); } };
+
 /* ================= SİMÜLASYONLAR ================= */
 const SIMS = {
   vektor: { d: 'Fizik 9', t: 'Vektörler', rad: 16, hint: 'Mavi A, yeşil B, mercan bileşke R = A + B · Sürükle: döndür',
@@ -1786,28 +1838,333 @@ const SIMS = {
     build(v, g) {
       const s = surface(FN[$('#m_f').value].f, num('m_a'), num('m_b'), $('#m_w').checked); g.add(s.m); g.add(new THREE.AxesHelper(6.5)); grid(g);
       set('m_mx', fx(s.mx)); set('m_mn', fx(s.mn)); v.o.tg.set(0, 0, 0); return null;
+    } },
+
+  ses: { d: 'Fizik 10', t: 'Ses dalgası', rad: 20, hint: 'Noktalar hava tanecikleri · Üstteki çizgi basınç: tepeler sıkışma, çukurlar seyrelme',
+    html: () => head('10. sınıf · Dalgalar', 'Ses dalgası: frekans ve dalga boyu', 'Frekans artınca ses nasıl değişir? Dalga boyu ne olur?') +
+      ctl('s_f', 'Frekans', 100, 1000, 10, 340, ' Hz') + ctl('s_a', 'Genlik (ses şiddeti)', 0.1, 1, 0.05, 0.5) +
+      sel('s_o', 'Ortam', [[340, 'Hava · 340 m/s'], [1500, 'Su · 1500 m/s'], [5000, 'Çelik · 5000 m/s']]) +
+      `<button type="button" id="s_play" style="margin:4px 0 6px">Sesi çal</button>` +
+      rd([['Dalga boyu λ', 's_l'], ['Periyot T', 's_T'], ['Yayılma hızı', 's_v'], ['f · λ', 's_fl']]) +
+      task('Frekansı 200, 400 ve 800 Hz yapın; her birinde dalga boyunu tabloya yazın ve f · λ çarpımının değişmediğini gösterin. Sesi dinleyerek frekans arttıkça sesin inceldiğini not edin.'),
+    build(v, g) {
+      const f = num('s_f'), A = num('s_a'), vs = +$('#s_o').value, lam = vs / f;
+      set('s_l', fx(lam, 2) + ' m'); set('s_T', fx(1000 / f, 2) + ' ms'); set('s_v', fx(vs, 0) + ' m/s'); set('s_fl', fx(f * lam, 0) + ' m/s');
+      const sp = new THREE.Group(); sp.position.set(-8.7, 1.6, 0); g.add(sp);
+      sp.add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 3.6, 3.6), mat('#24343a')));
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.7, 32, 1, true), mat('#9aa4a8', { side: THREE.DoubleSide })); cone.rotation.z = Math.PI / 2; cone.position.x = 0.9; sp.add(cone);
+      const NX = 90, NY = 9, NZ = 5, n = NX * NY * NZ, pos = new Float32Array(n * 3), x0 = new Float32Array(n), R = rng(7);
+      let i = 0; for (let ix = 0; ix < NX; ix++) for (let iy = 0; iy < NY; iy++) for (let iz = 0; iz < NZ; iz++) { x0[i] = -7.8 + 16 * ix / (NX - 1) + (R() - 0.5) * 0.08; pos.set([x0[i], 0.2 + iy * 0.36 + (R() - 0.5) * 0.1, -1.4 + iz * 0.7], i * 3); i++; }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x9fe0ff, size: 0.13 })));
+      const M = 200, lp = new Float32Array(M * 3), lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3));
+      g.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xff6b4a }))); rod(g, V3(-7.8, 4.6, 0), V3(8.2, 4.6, 0), 0.015, '#557');
+      const k = 2 * Math.PI / Math.min(lam * 4, 60), w = 2 * Math.PI * (0.5 + f / 500), amp = 0.35 * A; let t = 0;
+      $('#s_play').onclick = () => { LS.ses = !LS.ses; if (LS.ses) setSnd(true); else AU.stop(); rebuild(); };
+      sndBtn('s_play', 'Sesi durdur', 'Sesi çal', LS.ses); if (LS.ses) AU.sustain(f, 0.03 + 0.17 * A);
+      v.o.tg.set(0, 2, 0);
+      const up = dt => {
+        if (!reduce) t += dt;
+        for (let j = 0; j < n; j++) pos[j * 3] = x0[j] + amp * Math.sin(k * (x0[j] + 7.8) - w * t);
+        geo.attributes.position.needsUpdate = true;
+        for (let j = 0; j < M; j++) { const x = -7.8 + 16 * j / (M - 1); lp.set([x, 4.6 - 0.9 * A * Math.cos(k * (x + 7.8) - w * t), 0], j * 3); }
+        lg.attributes.position.needsUpdate = true; cone.position.x = 0.9 + amp * 0.5 * Math.sin(-w * t);
+      };
+      up(0); return up;
+    } },
+  tel: { d: 'Fizik 10', t: 'Telde duran dalga', rad: 15, hint: 'Sarı noktalar düğüm · "Teli çek" ile sesi dinleyin',
+    html: () => head('10. sınıf · Dalgalar', 'Gergin telde duran dalga (gitar teli)', 'Telin boyu, gerginliği ve kalınlığı sesi nasıl değiştirir?') +
+      ctl('t_L', 'Tel boyu', 0.3, 1, 0.05, 0.65, ' m') + ctl('t_T', 'Gerilme kuvveti', 20, 200, 5, 80, ' N') +
+      sel('t_m', 'Tel', [[0.0012, 'Orta tel · 1,2 g/m'], [0.0004, 'İnce tel · 0,4 g/m'], [0.004, 'Kalın tel · 4 g/m']]) + ctl('t_n', 'Mod (karın sayısı)', 1, 6, 1, 1) +
+      `<button type="button" id="t_go" style="margin:4px 0 6px">Teli çek (sesi duy)</button>` +
+      rd([['Frekans fₙ', 't_f'], ['Dalga boyu λ', 't_l'], ['Teldeki dalga hızı', 't_v'], ['Düğüm / karın', 't_d']]) +
+      task('Gerilmeyi 20 N\'den 80 N\'ye (4 katı) çıkarın: frekansın 2 katına çıktığını ölçün ve dinleyin. Tel boyunu yarıya indirince frekans nasıl değişiyor? Sonuçları f = (n / 2L)·√(F / μ) ile karşılaştırın.'),
+    build(v, g) {
+      const L = num('t_L'), T = num('t_T'), mu = +$('#t_m').value, n = num('t_n'), vv = Math.sqrt(T / mu), fn = n * vv / (2 * L), Lv = L * 14;
+      set('t_f', fx(fn, 0) + ' Hz'); set('t_l', fx(2 * L / n, 2) + ' m'); set('t_v', fx(vv, 0) + ' m/s'); set('t_d', (n + 1) + ' / ' + n);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(Lv + 1.6, 0.4, 3), mat('#a0683a')); body.position.y = -1.6; g.add(body);
+      [-Lv / 2, Lv / 2].forEach(x => rod(g, V3(x, -1.4, 0), V3(x, 0.1, 0), 0.12, '#ddd'));
+      const M = 240, lp = new Float32Array(M * 3), lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3));
+      g.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xffffff })));
+      const ghost = new Float32Array(M * 3), gg2 = new THREE.BufferGeometry(); gg2.setAttribute('position', new THREE.BufferAttribute(ghost, 3));
+      g.add(new THREE.Line(gg2, new THREE.LineBasicMaterial({ color: 0x5fb3c4, transparent: true, opacity: 0.45 })));
+      for (let j = 0; j <= n; j++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), mat('#ffd166')); d.position.set(-Lv / 2 + Lv * j / n, 0, 0); g.add(d); }
+      let t = 0; LS.amp = LS.amp || 0.5;
+      $('#t_go').onclick = () => { setSnd(true); AU.pluck(Math.min(fn, 4000)); LS.amp = 1.4; };
+      v.o.tg.set(0, 0, 0);
+      const up = dt => {
+        if (!reduce) t += dt; LS.amp = Math.max(0.3, LS.amp * Math.exp(-0.7 * dt));
+        const c = Math.cos(2 * Math.PI * (0.8 + 0.4 * n) * t);
+        for (let j = 0; j < M; j++) { const x = -Lv / 2 + Lv * j / (M - 1), s = Math.sin(n * Math.PI * (x + Lv / 2) / Lv); lp.set([x, LS.amp * s * c, 0], j * 3); ghost.set([x, -LS.amp * s, 0], j * 3); }
+        lg.attributes.position.needsUpdate = true; gg2.attributes.position.needsUpdate = true;
+      };
+      up(0); return up;
+    } },
+  atom: { d: 'Kimya', t: 'Atom modeli (Bohr)', rad: 15, hint: 'Kırmızı proton, gri nötron, mavi elektron · "Elektronu uyar" ile ışımayı izleyin',
+    html: () => head('9. sınıf · Atom ve Periyodik Sistem', 'Atomun katman modeli (ilk 20 element)', 'Elektronlar katmanlara nasıl yerleşir? Uyarılan elektron neden ışık yayar?') +
+      ctl('a_z', 'Atom numarası (Z)', 1, 20, 1, 11) +
+      `<button type="button" id="a_go" style="margin:4px 0 6px">Elektronu uyar</button>` +
+      rd([['Element', 'a_el'], ['Proton / nötron', 'a_pn'], ['Elektron dizilimi', 'a_k'], ['Değerlik elektronu', 'a_v'], ['Periyot / grup', 'a_g']]) +
+      task('1–20 arasındaki elementlerden 5 tanesinin katman dizilimini ve değerlik elektron sayısını tabloya yazın. Aynı gruptaki elementlerin (ör. Li, Na, K) değerlik elektronlarını karşılaştırın.'),
+    build(v, g) {
+      const E = [['H', 'Hidrojen', 1], ['He', 'Helyum', 4], ['Li', 'Lityum', 7], ['Be', 'Berilyum', 9], ['B', 'Bor', 11], ['C', 'Karbon', 12], ['N', 'Azot', 14], ['O', 'Oksijen', 16], ['F', 'Flor', 19], ['Ne', 'Neon', 20], ['Na', 'Sodyum', 23], ['Mg', 'Magnezyum', 24], ['Al', 'Alüminyum', 27], ['Si', 'Silisyum', 28], ['P', 'Fosfor', 31], ['S', 'Kükürt', 32], ['Cl', 'Klor', 35], ['Ar', 'Argon', 40], ['K', 'Potasyum', 39], ['Ca', 'Kalsiyum', 40]];
+      const Z = num('a_z'), [sy, ad, A] = E[Z - 1], sh = []; let r = Z; for (const c of [2, 8, 8, 2]) { if (r > 0) { sh.push(Math.min(c, r)); r -= c; } }
+      const val = sh[sh.length - 1], grp = Z === 2 ? '8A (soy gaz)' : val === 8 ? '8A (soy gaz)' : val + 'A';
+      set('a_el', `${ad} (${sy})`); set('a_pn', `${Z} / ${A - Z}`); set('a_k', sh.join(' – ')); set('a_v', String(val)); set('a_g', `${sh.length}. periyot / ${grp}`);
+      const Rn = 0.3 * Math.cbrt(A), ga = Math.PI * (3 - Math.sqrt(5)), pi = new Set(); for (let k = 0; k < Z; k++) pi.add(Math.floor(k * A / Z));
+      for (let i = 0; i < A; i++) { const rr = A === 1 ? 0 : Rn * Math.cbrt((i + 0.5) / A), yy = 1 - 2 * (i + 0.5) / A, rad = Math.sqrt(1 - yy * yy), th = ga * i * 7; const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), mat(pi.has(i) ? '#e8402f' : '#b8bcc4')); b.position.set(rr * rad * Math.cos(th), rr * yy, rr * rad * Math.sin(th)); g.add(b); }
+      const els = [];
+      sh.forEach((cnt, s) => {
+        const sg = new THREE.Group(); sg.rotation.set(0.35 * s, 0, 0.25 * s); g.add(sg); const R0 = 1.7 + 1.15 * s;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(R0, 0.018, 8, 120), mat('#5fb3c4')); ring.rotation.x = Math.PI / 2; sg.add(ring);
+        for (let j = 0; j < cnt; j++) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), mat('#3d7fd9', { emissive: '#12305a' })); sg.add(e); els.push({ e, R0, a: j * 2 * Math.PI / cnt, w: 1.2 / (s + 1), s }); }
+      });
+      const last = els[els.length - 1], ph = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffe066 })); ph.visible = false; g.add(ph);
+      LS.ex = -1; let fired = false;
+      $('#a_go').onclick = () => { setSnd(true); LS.ex = 0; fired = false; AU.tone(330, 0.18, 'sine', 0.18); AU.tone(495, 0.25, 'sine', 0.18, 0.15); };
+      v.o.tg.set(0, 0, 0);
+      return dt => {
+        els.forEach(o => { if (!reduce) o.a += o.w * dt; let R0 = o.R0; if (o === last && LS.ex >= 0) { const t = LS.ex; R0 += 1.15 * (t < 0.4 ? t / 0.4 : t < 1 ? 1 : t < 1.3 ? 1 - (t - 1) / 0.3 : 0); } o.e.position.set(R0 * Math.cos(o.a), 0, R0 * Math.sin(o.a)); });
+        if (LS.ex >= 0) {
+          LS.ex += dt;
+          if (LS.ex >= 1 && !fired) { fired = true; AU.tone(600 + 90 * sh.length, 0.45, 'sine', 0.2); last.e.getWorldPosition(ph.position); LS.pd = ph.position.clone().normalize(); ph.visible = true; }
+          if (ph.visible) ph.position.add(LS.pd.clone().multiplyScalar(dt * 9));
+          if (LS.ex > 2.5) { LS.ex = -1; ph.visible = false; }
+        }
+      };
+    } },
+  tanecik: { d: 'Kimya', t: 'Maddenin halleri', rad: 13, hint: 'Su molekülleri · Sıcaklığı değiştirin: katı, sıvı, gaz',
+    html: () => head('9. sınıf · Maddenin Halleri', 'Tanecik hareketi ve hâl değişimi (su, 1 atm)', 'Sıcaklık artınca tanecikler nasıl hareket eder?') +
+      ctl('p_T', 'Sıcaklık', -50, 200, 5, 20, ' °C') +
+      `<label class="chk"><input type="checkbox" id="p_snd"> Taneciklerin duvara çarpma seslerini duy</label>` +
+      rd([['Hâl', 'p_h'], ['Mutlak sıcaklık', 'p_K'], ['Ortalama hız (gaz modeli)', 'p_v'], ['Tanecikler arası boşluk', 'p_b']]) +
+      task('Sıcaklığı −20, 20, 80 ve 150 °C yapın. Her durumda hâli, taneciklerin hareketini ve ortalama hızı tabloya yazın. Gaz hâlinde sıcaklık artınca çarpma seslerinin sıklığı nasıl değişiyor?'),
+    build(v, g) {
+      const T = num('p_T'), K = T + 273.15, hal = T < 0 ? 'Katı (buz)' : T < 100 ? 'Sıvı (su)' : 'Gaz (su buharı)', N = 64, R = rng(3);
+      set('p_h', hal); set('p_K', fx(K, 0) + ' K'); set('p_v', fx(Math.sqrt(3 * 8.314 * K / 0.018), 0) + ' m/s'); set('p_b', T < 0 ? 'Çok az, düzenli' : T < 100 ? 'Az, düzensiz' : 'Çok fazla');
+      if ($('#p_snd').checked && LS.user) setSnd(true);
+      const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 6, 6)), new THREE.LineBasicMaterial({ color: 0xd9f2ec })); box.position.y = 3; g.add(box);
+      const P = [];
+      for (let i = 0; i < N; i++) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), mat(T < 0 ? '#bfe6f5' : '#3d9be0')); g.add(m);
+        const lat = V3(-0.98 + (i % 4) * 0.65, 0.4 + Math.floor(i / 16) * 0.65, -0.98 + (Math.floor(i / 4) % 4) * 0.65);
+        const st = T < 0 ? lat.clone() : T < 100 ? V3((R() - 0.5) * 5, 0.4 + R() * 2, (R() - 0.5) * 5) : V3((R() - 0.5) * 5, 0.4 + R() * 5, (R() - 0.5) * 5);
+        const sp = T < 100 ? 0.5 + (T / 100) * 1.3 : 2.5 * Math.sqrt(K / 373), d = V3(R() - 0.5, R() - 0.5, R() - 0.5).normalize().multiplyScalar(sp * (0.5 + R()));
+        m.position.copy(st); P.push({ m, lat, d, ph: R() * 6.28 });
+      }
+      const top = T < 100 ? 2.6 : 5.7, snd = () => $('#p_snd').checked && T >= 100;
+      let t = 0; v.o.tg.set(0, 2.5, 0);
+      return dt => {
+        if (reduce) return; t += dt;
+        P.forEach(p => {
+          if (T < 0) { const a = 0.03 + 0.06 * K / 273; p.m.position.set(p.lat.x + a * Math.sin(17 * t + p.ph), p.lat.y + a * Math.sin(13 * t + p.ph * 2), p.lat.z + a * Math.cos(15 * t + p.ph)); return; }
+          p.m.position.addScaledVector(p.d, dt);
+          [['x', -2.7, 2.7], ['y', 0.3, top], ['z', -2.7, 2.7]].forEach(([ax, lo, hi]) => { if (p.m.position[ax] < lo || p.m.position[ax] > hi) { p.m.position[ax] = Math.min(hi, Math.max(lo, p.m.position[ax])); p.d[ax] *= -1; if (snd()) AU.click(); } });
+        });
+      };
+    } },
+  hucre: { d: 'Biyoloji', t: 'Hücre ve organeller', rad: 15, hint: 'Bir organel seçin; diğerleri soluklaşır ve görevi sesli okunur',
+    html: () => head('9. sınıf · Hücre', 'Hayvan ve bitki hücresi', 'Hangi organel ne iş yapar? Bitki ve hayvan hücresi nasıl ayrılır?') +
+      sel('h_t', 'Hücre', [['hayvan', 'Hayvan hücresi'], ['bitki', 'Bitki hücresi']]) +
+      sel('h_o', 'Organel', [['', 'Hepsini göster'], ['zar', 'Hücre zarı'], ['duvar', 'Hücre duvarı'], ['cekirdek', 'Çekirdek'], ['mito', 'Mitokondri'], ['ribo', 'Ribozom'], ['er', 'Endoplazmik retikulum'], ['golgi', 'Golgi cisimciği'], ['lizo', 'Lizozom'], ['koful', 'Koful'], ['klor', 'Kloroplast'], ['sentro', 'Sentrozom']]) +
+      `<label class="chk"><input type="checkbox" id="h_auto" checked> Seçince görevini sesli oku</label>` +
+      `<div class="hint" id="h_info" style="position:static;margin:8px 0"></div><button type="button" id="h_say">Bu organeli sesli oku</button>` +
+      task('Hayvan ve bitki hücresini karşılaştırın: yalnızca birinde bulunan organelleri tabloya yazın. Her organelin görevini bir cümleyle kendi sesinizle kaydedip ünite paketine ekleyin.'),
+    build(v, g) {
+      const ty = $('#h_t').value, sel0 = $('#h_o').value, bit = ty === 'bitki', R = rng(bit ? 11 : 5);
+      const INF = { zar: ['Hücre zarı', 'Hücreyi çevreler ve madde giriş çıkışını denetler. Seçici geçirgendir.', 'hb'], duvar: ['Hücre duvarı', 'Selülozdan yapılmıştır; hücreye destek ve şekil verir.', 'b'], cekirdek: ['Çekirdek', 'DNA\'yı taşır ve hücredeki olayları yönetir.', 'hb'], mito: ['Mitokondri', 'Oksijenli solunumla hücrenin enerjisini, yani ATP\'yi üretir.', 'hb'], ribo: ['Ribozom', 'Protein sentezler. Zarsız bir organeldir.', 'hb'], er: ['Endoplazmik retikulum', 'Hücre içinde madde taşır. Granüllü ER\'nin üzerinde ribozomlar bulunur.', 'hb'], golgi: ['Golgi cisimciği', 'Maddeleri paketler ve hücre dışına salgılar.', 'hb'], lizo: ['Lizozom', 'Hücre içi sindirimi yapar. Hayvan hücresinde belirgindir.', 'h'], koful: ['Koful', 'Su ve madde depolar. Bitki hücresinde büyük ve merkezidir.', 'hb'], klor: ['Kloroplast', 'Fotosentez yapar; ışık enerjisini kimyasal enerjiye dönüştürür.', 'b'], sentro: ['Sentrozom', 'Hücre bölünmesinde iğ ipliklerinin oluşmasına yardım eder. Hayvan hücresinde bulunur.', 'h'] };
+      const parts = {}, add = (k, m) => { (parts[k] = parts[k] || []).push(m); g.add(m); return m; };
+      const ins = () => bit ? V3((R() - 0.5) * 7.4, (R() - 0.5) * 5.4, (R() - 0.5) * 5.4) : (() => { let p; do { p = V3((R() - 0.5) * 2, (R() - 0.5) * 2, (R() - 0.5) * 2); } while (p.length() > 1); return V3(p.x * 4.1, p.y * 3.2, p.z * 3.6); })();
+      if (bit) { add('zar', new THREE.Mesh(new THREE.BoxGeometry(8.6, 6.6, 6.6), mat('#8fd18a', { transparent: true, opacity: 0.12, depthWrite: false }))); add('duvar', new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(9, 7, 7)), new THREE.LineBasicMaterial({ color: 0x5a8f3a }))); add('duvar', new THREE.Mesh(new THREE.BoxGeometry(9, 7, 7), mat('#5a8f3a', { transparent: true, opacity: 0.08, depthWrite: false, side: THREE.BackSide }))); }
+      else { const m = add('zar', new THREE.Mesh(new THREE.SphereGeometry(5, 48, 32), mat('#f2a7b8', { transparent: true, opacity: 0.14, depthWrite: false }))); m.scale.set(1, 0.8, 0.9); }
+      const nc = bit ? V3(2.6, 0.8, 0) : V3(0.4, 0.3, 0);
+      const nu = add('cekirdek', new THREE.Mesh(new THREE.SphereGeometry(1.3, 32, 24), mat('#7a5ab8', { transparent: true, opacity: 0.85 }))); nu.position.copy(nc);
+      const nl = add('cekirdek', new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), mat('#3a2470'))); nl.position.copy(nc);
+      const away = (p, d) => p.distanceTo(nc) > d && (!bit || p.distanceTo(V3(-1, 0, 0)) > 2.4);
+      const place = (d = 1.9) => { let p; let c = 0; do { p = ins(); c++; } while (!away(p, d) && c < 200); return p; };
+      for (let i = 0; i < 6; i++) { const m = add('mito', new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), mat('#ff8a3d'))); m.scale.set(1.4, 0.55, 0.55); m.position.copy(place()); m.rotation.set(R() * 3, R() * 3, R() * 3); }
+      const rp = new Float32Array(240 * 3); for (let i = 0; i < 240; i++) { const p = place(1.4); rp.set([p.x, p.y, p.z], i * 3); }
+      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3)); add('ribo', new THREE.Points(rg, new THREE.PointsMaterial({ color: 0x223, size: 0.11, transparent: true })));
+      [1.75, 2.05, 2.35].forEach((r, i) => { const m = add('er', new THREE.Mesh(new THREE.TorusGeometry(r, 0.08, 6, 60, Math.PI * 1.1), mat('#4aa3c9'))); m.position.copy(nc); m.rotation.set(0.4 * i, bit ? Math.PI / 2 : 0, 0.6 + i * 0.3); });
+      const gp = bit ? V3(1.5, -2.2, 1.5) : V3(-2.3, -0.8, 1.1);
+      for (let i = 0; i < 4; i++) { const m = add('golgi', new THREE.Mesh(new THREE.CylinderGeometry(0.95 - i * 0.12, 0.95 - i * 0.12, 0.1, 24), mat('#e0b040'))); m.position.copy(gp).add(V3(0, i * 0.2, 0)); }
+      if (!bit) for (let i = 0; i < 5; i++) { const m = add('lizo', new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 8), mat('#d04070'))); m.position.copy(place()); }
+      if (bit) { const m = add('koful', new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), mat('#a8dcf0', { transparent: true, opacity: 0.4, depthWrite: false }))); m.scale.set(2.2, 2.1, 2.2); m.position.set(-1, 0, 0); }
+      else for (let i = 0; i < 2; i++) { const m = add('koful', new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), mat('#a8dcf0', { transparent: true, opacity: 0.6 }))); m.position.copy(place()); }
+      if (bit) for (let i = 0; i < 9; i++) { const m = add('klor', new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), mat('#3aa64a'))); m.scale.set(1.3, 0.5, 0.75); const s = i % 3, p = place(); p[['x', 'y', 'z'][s]] = (R() < 0.5 ? -1 : 1) * [3.8, 2.8, 2.8][s]; m.position.copy(p); }
+      if (!bit) { [0, 1].forEach(i => { const m = add('sentro', new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.6, 12), mat('#666'))); m.position.copy(nc).add(V3(-1.9, 1.3, 0.8)); if (i) m.rotation.x = Math.PI / 2; }); }
+      Object.entries(parts).forEach(([k, arr]) => arr.forEach(m => { const mm = m.material; if (!sel0) return; if (k === sel0) { if (mm.emissive) mm.emissive.set('#555'); } else { mm.transparent = true; mm.opacity = Math.min(mm.opacity ?? 1, 0.1); mm.depthWrite = false; } }));
+      const inf = INF[sel0], var_ = inf && (inf[2].includes(bit ? 'b' : 'h'));
+      const txt = !sel0 ? 'Bir organel seçin.' : `${inf[0]}: ${inf[1]}` + (var_ ? '' : ` Bu organel ${bit ? 'bitki' : 'hayvan'} hücresinde bulunmaz.`);
+      $('#h_info').textContent = txt;
+      $('#h_say').onclick = () => { if (sel0) speak(txt); };
+      if (sel0 && LS.user && $('#h_auto').checked && LS.lastSay !== sel0 + ty) { LS.lastSay = sel0 + ty; speak(txt); }
+      v.o.tg.set(0, 0, 0); return dt => { if (!reduce && !sel0) g.rotation.y += dt * 0.15; };
+    } },
+  mitoz: { d: 'Biyoloji', t: 'Mitoz bölünme', rad: 15, hint: '2n = 4 kromozomlu örnek hücre · "Oynat" ile evreleri izleyin',
+    html: () => head('10. sınıf · Hücre Bölünmeleri', 'Mitoz bölünmenin evreleri', 'Bir hücre nasıl kendisiyle aynı iki hücreye dönüşür?') +
+      ctl('m_e', 'Evre (0 interfaz … 5 sitokinez)', 0, 5, 1, 0) +
+      `<button type="button" id="m_go" style="margin:4px 0 6px">Oynat</button>` +
+      rd([['Evre', 'm_n'], ['Kromozom durumu', 'm_k']]) + `<div class="hint" id="m_d" style="position:static;margin:8px 0"></div>` +
+      task('Her evrenin ekran görüntüsünü alıp altına kendi cümlenizle ne olduğunu yazın. Kromozomların en iyi hangi evrede sayılabileceğini ve nedenini açıklayın.'),
+    build(v, g) {
+      const e = num('m_e'), EV = [['İnterfaz', 'DNA eşlenir. Kromozomlar ince kromatin iplikleri hâlindedir.', '4 kromozom, eşlenmiş'], ['Profaz', 'Kromatin kısalıp kalınlaşır, kromozomlar görünür. Çekirdek zarı erir, iğ iplikleri oluşmaya başlar.', '4 kromozom, her biri 2 kromatitli'], ['Metafaz', 'Kromozomlar hücrenin ortasında, ekvator düzleminde dizilir. Kromozomlar en iyi bu evrede incelenir.', '4 kromozom, her biri 2 kromatitli'], ['Anafaz', 'Kardeş kromatitler birbirinden ayrılarak zıt kutuplara çekilir.', 'Her kutupta 4 kromozom'], ['Telofaz', 'Kutuplarda yeni çekirdek zarları oluşur, kromozomlar incelir.', 'Her çekirdekte 4 kromozom'], ['Sitokinez', 'Sitoplazma bölünür; kalıtsal olarak aynı iki hücre oluşur.', 'Her hücrede 4 kromozom (2n = 4)']][e];
+      set('m_n', EV[0]); set('m_k', EV[2]); $('#m_d').textContent = EV[1];
+      if (LS.user || LS.play) AU.tone([262, 294, 330, 392, 440, 523][e], 0.35, 'sine', 0.18);
+      const R = rng(9), CH = [['#e8402f', 1.5], ['#ff8a6e', 1.5], ['#3d7fd9', 0.95], ['#7fb0f0', 0.95]];
+      const glass = (r, c, o) => new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), mat(c, { transparent: true, opacity: o, depthWrite: false }));
+      const xchr = (c, Lc, col, rot, single, dir) => { const gr = new THREE.Group(); gr.position.copy(c); gr.rotation.set(...rot); g.add(gr); const O = V3(0, 0, 0); gr.add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), mat('#222')));
+        if (single) { rod(gr, O, V3(-dir * 0.5, Lc / 2, 0), 0.09, col); rod(gr, O, V3(-dir * 0.5, -Lc / 2, 0), 0.09, col); }
+        else [-1, 1].forEach(s => { rod(gr, O, V3(s * 0.3, Lc / 2, 0), 0.09, col); rod(gr, O, V3(s * 0.3, -Lc / 2, 0), 0.09, col); }); return gr; };
+      const poles = e >= 1 && e <= 4 ? [-1, 1].map(s => { const p = V3(s * (e === 4 ? 4.6 : e === 1 ? 2.2 : 3.4), 0, 0); [0, 1].forEach(i => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.4, 10), mat('#666')); m.position.copy(p); if (i) m.rotation.z = Math.PI / 2; g.add(m); }); return p; }) : [];
+      if (e <= 3) g.add(glass(3.7, '#f2c7a8', 0.13));
+      if (e === 4) { const m = glass(3.7, '#f2c7a8', 0.13); m.scale.set(1.5, 0.82, 0.9); g.add(m); }
+      if (e === 0) { const n = glass(1.6, '#7a5ab8', 0.3); g.add(n); for (let i = 0; i < 40; i++) { const a = V3((R() - 0.5) * 2, (R() - 0.5) * 2, (R() - 0.5) * 2).clampLength(0, 1.2); rod(g, a, a.clone().add(V3(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(0.7)), 0.035, CH[i % 4][0]); } }
+      if (e === 1) { g.add(glass(1.9, '#7a5ab8', 0.07)); CH.forEach((c, i) => xchr(V3((R() - 0.5) * 2, (R() - 0.5) * 2, (R() - 0.5) * 1.6), c[1], c[0], [R() * 3, R() * 3, R() * 3], false)); }
+      if (e === 2) CH.forEach((c, i) => { const p = V3(0, (i % 2 ? 1 : -1) * 0.95, -0.75 + Math.floor(i / 2) * 1.5); xchr(p, c[1], c[0], [0, 0, 0], false); poles.forEach(q => rod(g, q, p, 0.015, '#9cc8c0')); });
+      if (e === 3) CH.forEach((c, i) => [-1, 1].forEach(s => { const p = V3(s * 2.1, (i % 2 ? 1 : -1) * 0.95, -0.75 + Math.floor(i / 2) * 1.5); xchr(p, c[1], c[0], [0, 0, 0], true, s); rod(g, poles[s < 0 ? 0 : 1], p, 0.015, '#9cc8c0'); }));
+      if (e === 4) [-1, 1].forEach(s => { const n = glass(1.4, '#7a5ab8', 0.25); n.position.set(s * 3.4, 0, 0); g.add(n); CH.forEach((c, i) => { const a = V3(s * 3.4 + (R() - 0.5) * 1.4, -0.9 + i * 0.6, (R() - 0.5) * 1); rod(g, a, a.clone().add(V3(0, c[1] * 0.5, 0.3)), 0.05, c[0]); }); });
+      if (e === 5) [-1, 1].forEach(s => { const c = glass(2.6, '#f2c7a8', 0.15); c.position.set(s * 2.75, 0, 0); g.add(c); const n = glass(1.1, '#7a5ab8', 0.3); n.position.set(s * 2.75, 0, 0); g.add(n); for (let i = 0; i < 16; i++) { const a = V3(s * 2.75 + (R() - 0.5) * 1.4, (R() - 0.5) * 1.4, (R() - 0.5) * 1.4); rod(g, a, a.clone().add(V3(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(0.5)), 0.03, CH[i % 4][0]); } });
+      sndBtn('m_go', 'Durdur', 'Oynat', LS.play);
+      $('#m_go').onclick = () => { LS.play = !LS.play; LS.acc = 0; if (LS.play) setSnd(true); sndBtn('m_go', 'Durdur', 'Oynat', LS.play); };
+      v.o.tg.set(0, 0, 0);
+      return dt => {
+        if (!LS.play) return; LS.acc = (LS.acc || 0) + dt;
+        if (LS.acc > 2.4) { LS.acc = 0; const s = $('#m_e'); s.value = (e + 1) % 6; const o = $('#m_e_o'); if (o) o.textContent = s.value; setTimeout(rebuild, 0); }
+      };
+    } },
+  cisim: { d: 'Matematik', t: 'Geometrik cisimler: hacim', rad: 18, hint: 'Cismi döndürün · Koni ile silindiri karşılaştırın',
+    html: () => head('Matematik · Geometrik cisimler', 'Hacim ve yüzey alanı', 'Aynı taban ve yükseklikteki koni, silindirin kaçta biridir?') +
+      sel('g_t', 'Cisim', [['silindir', 'Silindir'], ['koni', 'Koni'], ['prizma', 'Kare prizma'], ['piramit', 'Kare piramit'], ['kure', 'Küre']]) +
+      ctl('g_r', 'Yarıçap ya da taban kenarı', 1, 5, 0.5, 2.5) + ctl('g_h', 'Yükseklik', 1, 8, 0.5, 5) +
+      `<label class="chk"><input type="checkbox" id="g_c"> Aynı taban ve yükseklikteki eşini göster (koni ↔ silindir, piramit ↔ prizma)</label>` +
+      rd([['Formül', 'g_f'], ['Hacim', 'g_v'], ['Yüzey alanı', 'g_a'], ['Eşinin hacmi', 'g_e']]) +
+      task('Koni ve silindir için r = 2, h = 6 değerlerinde hacimleri hesaplayın ve oranlarını bulun. Aynı karşılaştırmayı piramit ve prizma için yapın. Evde kâğıttan koni ve silindir yapıp pirinçle deneyin.'),
+    build(v, g) {
+      const ty = $('#g_t').value, r = num('g_r'), h = ty === 'kure' ? 2 * r : num('g_h'), P = Math.PI, cmp = $('#g_c').checked;
+      const F = { silindir: ['V = π·r²·h', P * r * r * h, 2 * P * r * r + 2 * P * r * h], koni: ['V = π·r²·h / 3', P * r * r * h / 3, P * r * r + P * r * Math.hypot(r, h)], prizma: ['V = a²·h', r * r * h, 2 * r * r + 4 * r * h], piramit: ['V = a²·h / 3', r * r * h / 3, r * r + 2 * r * Math.hypot(h, r / 2)], kure: ['V = 4·π·r³ / 3', 4 * P * r ** 3 / 3, 4 * P * r * r] }[ty];
+      const geo = t => t === 'silindir' ? new THREE.CylinderGeometry(r, r, h, 48) : t === 'koni' ? new THREE.ConeGeometry(r, h, 48) : t === 'prizma' ? new THREE.BoxGeometry(r, h, r) : t === 'piramit' ? (() => { const c = new THREE.ConeGeometry(r / Math.SQRT2, h, 4); c.rotateY(P / 4); return c; })() : new THREE.SphereGeometry(r, 48, 32);
+      const show = (t, col, op, x) => { const gm = geo(t), m = new THREE.Mesh(gm, mat(col, { transparent: true, opacity: op, depthWrite: false })); m.position.set(x, ty === 'kure' ? r : h / 2, 0); g.add(m); const ed = new THREE.LineSegments(new THREE.EdgesGeometry(gm, 20), new THREE.LineBasicMaterial({ color: 0xffffff })); ed.position.copy(m.position); g.add(ed); };
+      const mate = { koni: 'silindir', silindir: 'koni', piramit: 'prizma', prizma: 'piramit' }[ty];
+      show(ty, '#1aa596', 0.6, cmp && mate ? -r - 0.8 : 0);
+      if (cmp && mate) show(mate, '#ff6b4a', 0.35, r + 0.8);
+      grid(g, 20, 20);
+      set('g_f', F[0]); set('g_v', fx(F[1], 2) + ' br³'); set('g_a', fx(F[2], 2) + ' br²');
+      set('g_e', cmp && mate ? fx({ koni: P * r * r * h, silindir: P * r * r * h / 3, piramit: r * r * h, prizma: r * r * h / 3 }[ty], 2) + ' br³' : '–');
+      v.o.tg.set(0, h / 2, 0); return null;
+    } },
+  sinus: { d: 'Matematik', t: 'Sinüs fonksiyonunu duy', rad: 15, th: Math.PI / 2, ph: 1.35, hint: 'Mercan eğri y = a·sin(bx + c) · Kesikli eğri y = sin x',
+    html: () => head('Matematik · Trigonometrik fonksiyonlar', 'y = a·sin(bx + c) grafiği ve sesi', 'a, b ve c değişince grafik ve ses nasıl değişir?') +
+      ctl('f_a', 'a (genlik)', 0.2, 3, 0.1, 1) + ctl('f_b', 'b (sıklık)', 0.5, 4, 0.25, 1) + ctl('f_c', 'c (faz kayması)', 0, 360, 15, 0, '°') +
+      `<button type="button" id="f_play" style="margin:4px 0 6px">Grafiği ses olarak çal</button>` +
+      rd([['Genlik', 'f_ga'], ['Periyot', 'f_p'], ['Ses frekansı (220·b)', 'f_hz'], ['Faz kayması', 'f_c2']]) +
+      task('b\'yi 1\'den 2\'ye çıkarın: periyot yarıya iner, sesin frekansı iki katına çıkar ve ses bir oktav incelir. a\'yı değiştirince ses nasıl değişiyor? c\'yi değiştirince ses değişiyor mu? Nedenini açıklayın.'),
+    build(v, g) {
+      const a = num('f_a'), b = num('f_b'), c = num('f_c') * Math.PI / 180, P = Math.PI, X = 2 * P;
+      set('f_ga', fx(a, 1)); set('f_p', fx(2 / b, 2) + 'π'); set('f_hz', fx(220 * b, 0) + ' Hz'); set('f_c2', fx(num('f_c'), 0) + '°');
+      const gr = new THREE.GridHelper(4 * P, 16, 0x9cc8c0, 0x2f6f78); gr.rotation.x = P / 2; gr.scale.set(1, 1, 0.55); g.add(gr);
+      rod(g, V3(-X - 0.5, 0, 0), V3(X + 0.5, 0, 0), 0.03, '#d9f2ec'); rod(g, V3(0, -3.4, 0), V3(0, 3.4, 0), 0.03, '#d9f2ec');
+      const pts = []; for (let i = 0; i <= 400; i++) { const x = -X + 2 * X * i / 400; pts.push(V3(x, a * Math.sin(b * x + c), 0)); }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, 0.06, 8, false), mat('#ff6b4a')));
+      const ref = []; for (let i = 0; i <= 200; i++) { const x = -X + 2 * X * i / 200; ref.push(V3(x, Math.sin(x), -0.05)); }
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ref), new THREE.LineDashedMaterial({ color: 0x9cc8c0, dashSize: 0.15, gapSize: 0.12 }))); g.children[g.children.length - 1].computeLineDistances();
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), mat('#ffd166')); g.add(dot);
+      const dp = new Float32Array(6), dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); g.add(new THREE.Line(dg, new THREE.LineBasicMaterial({ color: 0xffd166 })));
+      $('#f_play').onclick = () => { LS.sin = !LS.sin; if (LS.sin) setSnd(true); else AU.stop(); rebuild(); };
+      sndBtn('f_play', 'Sesi durdur', 'Grafiği ses olarak çal', LS.sin); if (LS.sin) AU.sustain(220 * b, 0.04 + 0.07 * a);
+      let t = 0; v.o.tg.set(0, 0, 0);
+      return dt => { if (!reduce) t += dt; const x = -X + ((t * 1.6) % (2 * X)), y = a * Math.sin(b * x + c); dot.position.set(x, y, 0); dp.set([x, 0, 0, x, y, 0]); dg.attributes.position.needsUpdate = true; };
+    } },
+  mevsim: { d: 'Coğrafya', t: 'Mevsimler', rad: 18, ph: 0.75, hint: 'Kırmızı nokta Gazipaşa · Koyu yarı gece · Eksen eğikliği 23,44°',
+    html: () => head('9. sınıf · Doğal Sistemler', 'Dünya\'nın yıllık hareketi ve mevsimler', 'Mevsimler neden oluşur? Gazipaşa\'da gündüz süresi yıl boyunca nasıl değişir?') +
+      ctl('c_n', 'Yılın günü', 1, 365, 1, 172) + `<label class="chk"><input type="checkbox" id="c_run"> Zamanı akıt</label>` +
+      rd([['Tarih', 'c_d'], ['Mevsim (Kuzey Yarım Küre)', 'c_m'], ['Işınların dik geldiği enlem', 'c_dek'], ['Gazipaşa: öğle Güneş açısı', 'c_h'], ['Gazipaşa: gündüz süresi', 'c_g']]) +
+      task('21 Mart, 21 Haziran, 23 Eylül ve 21 Aralık için Gazipaşa\'da (36,3° K) gündüz süresini ve öğle Güneş açısını tabloya yazın. Eksen eğik olmasaydı ne olurdu? Tartışın.'),
+    build(v, g) {
+      const lat = 36.3 * Math.PI / 180, tilt = 23.44 * Math.PI / 180, Ro = 7.5, AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], DM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const sun = new THREE.Mesh(new THREE.SphereGeometry(1.3, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffd166 })); g.add(sun);
+      const orb = new THREE.Mesh(new THREE.TorusGeometry(Ro, 0.02, 6, 160), mat('#5fb3c4')); orb.rotation.x = Math.PI / 2; g.add(orb);
+      const eg = new THREE.Group(); eg.scale.setScalar(1.6); g.add(eg); const tg = new THREE.Group(); tg.rotation.z = -tilt; eg.add(tg);
+      const spin = new THREE.Group(); tg.add(spin);
+      spin.add(new THREE.Mesh(new THREE.SphereGeometry(0.8, 40, 28), mat('#2f7fd0')));
+      const ring = (la, c) => { const r = 0.81 * Math.cos(la), m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 6, 80), mat(c)); m.rotation.x = Math.PI / 2; m.position.y = 0.81 * Math.sin(la); spin.add(m); };
+      ring(0, '#ffffff'); ring(tilt, '#ffd166'); ring(-tilt, '#ffd166'); ring(lat, '#ff6b4a');
+      const mk = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), mat('#e8402f')); mk.position.set(0.82 * Math.cos(lat), 0.82 * Math.sin(lat), 0); spin.add(mk);
+      rod(tg, V3(0, -1.3, 0), V3(0, 1.3, 0), 0.025, '#d9f2ec');
+      const night = new THREE.Mesh(new THREE.SphereGeometry(0.84, 32, 20, 0, Math.PI), new THREE.MeshBasicMaterial({ color: 0x000814, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide })); night.scale.setScalar(1.6); g.add(night);
+      LS.n = num('c_n');
+      const upd = () => {
+        const n = Math.min(365, Math.max(1, Math.round(LS.n))), th = Math.PI + 2 * Math.PI * (LS.n - 172) / 365; eg.position.set(Ro * Math.cos(th), 0, Ro * Math.sin(th));
+        night.position.copy(eg.position); night.lookAt(eg.position.clone().multiplyScalar(2));
+        const dec = 23.45 * Math.sin(2 * Math.PI * (284 + n) / 365), dr = dec * Math.PI / 180, H = Math.acos(Math.min(1, Math.max(-1, -Math.tan(lat) * Math.tan(dr)))) * 180 / Math.PI, hrs = 2 * H / 15;
+        let d = n, m = 0; while (d > DM[m]) { d -= DM[m]; m++; }
+        set('c_d', `${d} ${AY[m]}`); set('c_m', n >= 80 && n < 172 ? 'İlkbahar' : n >= 172 && n < 266 ? 'Yaz' : n >= 266 && n < 355 ? 'Sonbahar' : 'Kış');
+        set('c_dek', fx(Math.abs(dec), 1) + '° ' + (dec >= 0 ? 'K' : 'G')); set('c_h', fx(90 - 36.3 + dec, 1) + '°'); set('c_g', `${Math.floor(hrs)} sa ${Math.round((hrs % 1) * 60)} dk`);
+        return n;
+      };
+      let prev = upd(); v.o.tg.set(0, 0, 0);
+      return dt => {
+        if (!reduce) spin.rotation.y += dt * 1.6;
+        if ($('#c_run').checked && !reduce) { LS.n = LS.n + dt * 18; if (LS.n > 365) LS.n -= 365; const n = upd(); const s = $('#c_n'); s.value = n; const o = $('#c_n_o'); if (o) o.textContent = n; if ([80, 172, 266, 355].some(k => prev < k && n >= k)) AU.tone(660, 0.5, 'sine', 0.2); prev = n; }
+      };
+    } },
+  eyk: { d: 'Coğrafya', t: 'Eş yükselti eğrileri', rad: 24, hint: 'Siyah çizgi kıyı (0 m) · Eğrilerin sık olduğu yamaç daha diktir',
+    html: () => head('9. sınıf · Harita bilgisi', 'Eş yükselti eğrileri ve yer şekilleri', 'Haritadaki çizgilerden dağın dik yamacını nasıl anlarız?') +
+      sel('e_i', 'Eş yükselti aralığı', [[100, '100 m'], [50, '50 m'], [200, '200 m']]) + ctl('e_s', 'Yükselti abartısı', 1, 3, 0.5, 1.5, ' kat') +
+      `<label class="chk"><input type="checkbox" id="e_p" checked> Eğrileri yandaki düz haritaya izdüşür</label>` +
+      rd([['En yüksek nokta', 'e_mx'], ['Eğri sayısı (kıyı hariç)', 'e_n']]) +
+      task('Düz haritada eğrilerin sık olduğu yamacı bulun ve 3D görünümde bu yamacın daha dik olduğunu gösterin. Aralığı 50 ve 200 m yapınca eğri sayısının nasıl değiştiğini yazın.'),
+    build(v, g) {
+      const step = +$('#e_i').value, ex = num('e_s'), proj = $('#e_p').checked, S = 2 * ex / 1000;
+      const H = (x, z) => 1150 * Math.exp(-((x - 1.2) ** 2 + (z + 1) ** 2) / 5) + 750 * Math.exp(-((x + 2.4) ** 2 + (z - 1.6) ** 2) / 1.2) + 200 - 45 * (x + 5);
+      const N = 110, geo = new THREE.PlaneGeometry(10, 10, N, N); geo.rotateX(-Math.PI / 2);
+      const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color(); let mx = 0;
+      const ST = [[-400, '#1d5f9e'], [0, '#3d9b4a'], [200, '#9bbf4a'], [500, '#d9c25a'], [900, '#b0753a'], [1300, '#7a4a2a']];
+      for (let i = 0; i < p.count; i++) { const h = H(p.getX(i), p.getZ(i)); mx = Math.max(mx, h); p.setY(i, Math.max(h, 0) * S); let k = 0; while (k < ST.length - 2 && h > ST[k + 1][0]) k++; const t = Math.min(1, Math.max(0, (h - ST[k][0]) / (ST[k + 1][0] - ST[k][0]))); c.set(ST[k][1]).lerp(new THREE.Color(ST[k + 1][1]), t); if (h < 0) c.set('#2a7fbf'); col.set([c.r, c.g, c.b], i * 3); }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide })));
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), mat('#2a7fbf', { transparent: true, opacity: 0.55 })); sea.rotation.x = -Math.PI / 2; sea.position.y = 0.005; g.add(sea);
+      const M = 140, hv = []; for (let j = 0; j <= M; j++) { hv.push([]); for (let i = 0; i <= M; i++) hv[j].push(H(-5 + 10 * i / M, -5 + 10 * j / M)); }
+      const lv = []; for (let L = 0; L <= mx; L += step) lv.push(L);
+      const segs = L => { const out = []; for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) { const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => [-5 + 10 * a / M, -5 + 10 * b / M, hv[b][a]]), cr = [];
+          for (let k = 0; k < 4; k++) { const A = q[k], B = q[(k + 1) % 4]; if ((A[2] - L) * (B[2] - L) < 0) { const t = (L - A[2]) / (B[2] - A[2]); cr.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); } }
+          if (cr.length >= 2) out.push(cr[0], cr[1]); if (cr.length === 4) out.push(cr[2], cr[3]); } return out; };
+      const onT = [], onM = [], onTc = [], onMc = [];
+      lv.forEach(L => segs(L).forEach(([x, z]) => { (L === 0 ? onTc : onT).push(x, L * S + 0.03, z); (L === 0 ? onMc : onM).push(x + 11.5, 0.03, z); }));
+      const ls = (arr, color, y) => { if (!arr.length) return; const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(arr), 3)); g.add(new THREE.LineSegments(bg, new THREE.LineBasicMaterial({ color }))); };
+      ls(onT, 0x3a2a1a); ls(onTc, 0x000000);
+      if (proj) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 10.4), mat('#f6f1e4')); pl.rotation.x = -Math.PI / 2; pl.position.set(11.5, 0, 0); g.add(pl); ls(onM, 0x8a5a2a); ls(onMc, 0x1d5f9e); }
+      set('e_mx', fx(mx, 0) + ' m'); set('e_n', String(lv.length - 1));
+      v.o.tg.set(proj ? 5.7 : 0, 0.5, 0); return null;
     } }
 };
 
-const SUBJ = ['Fizik 9', 'Fizik 10', 'Kimya', 'Biyoloji', 'Matematik'];
+const SUBJ = ['Fizik 9', 'Fizik 10', 'Kimya', 'Biyoloji', 'Matematik', 'Coğrafya'];
 const lv = view($('#labc'), 16, 0);
 const grp = new THREE.Group(); lv.scene.add(grp);
 let curSim = 'kaldirma';
 const rebuild = () => { clear(grp); grp.rotation.set(0, 0, 0); lv.tick = SIMS[curSim].build(lv, grp); };
 openSim = id => {
-  curSim = id; const S = SIMS[id];
+  curSim = id; const S = SIMS[id]; AU.stop(); hushSpeak(); LS = {};
   chips($('#ltabs'), SUBJ, S.d, 'subj');
   $('#lsims').innerHTML = Object.entries(SIMS).filter(([, x]) => x.d === S.d).map(([k, x]) => `<button type="button" aria-pressed="${k === id}" data-id="${k}">${esc(x.t)}</button>`).join('');
   $('#lpanel').innerHTML = S.html(); $('#lhint').textContent = S.hint;
-  lv.o.rad = S.rad; lv.o.th = 0.9; lv.o.ph = 1.05; rebuild();
+  lv.o.rad = S.rad; lv.o.th = S.th ?? 0.9; lv.o.ph = S.ph ?? 1.05; rebuild();
 };
 $('#ltabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const first = Object.keys(SIMS).find(k => SIMS[k].d === b.dataset.subj); if (first) openSim(first); } });
 $('#lsims').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openSim(b.dataset.id); });
 $('#lpanel').addEventListener('input', e => {
   const t = e.target; if (t.type === 'range') { const o = $('#' + t.id + '_o'); if (o) o.textContent = fx(t.value, 2) + (t.dataset.u || ''); }
-  rebuild();
+  LS.user = true; rebuild(); LS.user = false;
 });
 openSim('kaldirma');
+$('#l_snd').addEventListener('click', () => setSnd(!AU.on));
+$('#l_say').addEventListener('click', () => {
+  if ('speechSynthesis' in window && speechSynthesis.speaking) { hushSpeak(); return; }
+  const P = $('#lpanel'), tx = [P.querySelector('h3'), P.querySelector('.q'), P.querySelector('.task')].filter(Boolean).map(x => x.textContent.trim()).join('. ');
+  speak(tx + '. ' + SIMS[curSim].hint.replace(/·/g, '.'));
+});
+addEventListener('gfl-route', e => { if (e.detail.h !== 'lab') { AU.stop(); hushSpeak(); LS.ses = LS.sin = LS.play = false; } });
 }
 
 /* ================= OLUŞTURUCU ================= */
@@ -2111,6 +2468,7 @@ function onRoute(full) {
   else if (h === 'home') renderHome();
   else if (h === 'ornek') renderOrnek(sub);
   else if (h === 'odev') renderOdev(sub);
+  else if (h === 'hazirla') renderHazirla(sub);
   else if (h === 'takip') { const s = $('#tk_y'); s.value = tkF.y; renderTakip(); }
 }
 addEventListener('gfl-route', e => onRoute(e.detail.full));
@@ -2544,6 +2902,94 @@ document.addEventListener('click', e => {
     const blob = fmt === 'pdf' ? pdfBlob(B) : docxBlob(B);
     saveFile(name + '.' + fmt, blob, msg);
   } catch (err) { if (msg) msg.textContent = 'Dosya hazırlanamadı: ' + ((err && err.message) || 'bilinmeyen hata'); }
+});
+
+
+/* ================= PROJE NASIL HAZIRLANIR (sayısal / sözel) ================= */
+const HZ = {
+ sayisal: { ad: 'Sayısal', alt: 'Matematik, Fizik, Kimya, Biyoloji', urun: 'Simülasyon, 3D model ya da konu anlatımı videosu',
+  ornek: 'Eğik atış: "Top hangi açıyla atılırsa en uzağa gider?"',
+  adim: [
+   ['Konuyu ve merak sorusunu seç', 'Kendi sınıf düzeyinden tek bir konu seçin. Simülasyonun cevap vereceği tek bir soru yazın.', 'Fizik 10 · Eğik atış. Soru: Top hangi açıyla atılırsa en uzağa gider?'],
+   ['Değişkenleri belirle', 'Kullanan kişinin değiştirebileceği 2 şey ve gözlenecek 1 sonuç seçin. Birimleri yazın.', 'Değişenler: atış hızı (m/s), atış açısı (°). Gözlenen: menzil (m).'],
+   ['Kâğıda çiz', 'Ekranda ne görüneceğini kabaca çizin: grafik nerede, sürgüler nerede, sonuç nerede yazacak.', 'Solda iki sürgü, ortada yörünge, köşede "Menzil: … m" yazısı.'],
+   ['Aracı seç', 'Grafik ve hareket için GeoGebra, 3D nesne için Tinkercad, hazır deney için PhET.', 'Eğik atış bir hareket grafiği → GeoGebra.'],
+   ['Simülasyonu yap', 'Aşağıdaki araç kartındaki adımları sırayla izleyin. Her adımdan sonra çalışıp çalışmadığına bakın.', 'GeoGebra kartındaki 6 komut.'],
+   ['Test et', 'Bir değeri elle hesaplayıp simülasyonla karşılaştırın. Bir arkadaşınıza açıklama yapmadan kullandırın.', 'v = 20 m/s, 45° için elle hesap ≈ 40,8 m; simülasyon da aynı değeri veriyor mu?'],
+   ['Kazanım sorularını yaz', '3 soru: çoktan seçmeli, açık uçlu ve simülasyonla yapılacak bir görev. Cevaplarını da yazın.', 'Görev: "30° ve 60° ile atılan topların menzillerini karşılaştırın."'],
+   ['Teslim et', 'Bağlantı, 2 ekran görüntüsü ve doldurulmuş şablon. Görseller dijital olarak ayrıca gönderilir.', 'Fizik_10_EgikAtis_AdSoyad']
+  ],
+  arac: [
+   { ad: 'GeoGebra', ne: 'Grafik, hareket, geometri', link: 'https://www.geogebra.org/classic',
+     adim: ['geogebra.org/classic adresini açın (hesap açmadan da çalışır; kaydetmek için öğretmenin verdiği hesapla girin).', 'Soldaki giriş satırına komutları tek tek yazıp Enter\'a basın:', 'Sürgüleri çekerek yörüngenin değiştiğini görün.', 's sürgüsüne sağ tıklayın → "Canlandırma Açık". Top yörüngede hareket eder.', 'Ayarlar → Eksenler ile birimleri (m) yazın; nesnelere renk verin.', 'Paylaş → bağlantıyı kopyalayın; ekran görüntüsü alın.'],
+     kod: 'v = Slider(5, 30, 1)\na = Slider(10, 80, 1)\nT = 2 v sin(a°) / 9.8\nc = Curve(v cos(a°) t, v sin(a°) t - 4.9 t², t, 0, T)\ns = Slider(0, 1, 0.01)\nP = (v cos(a°) s T, v sin(a°) s T - 4.9 (s T)²)\nR = v² sin(2a°) / 9.8\nText("Menzil: " + R + " m", (1, -2))' },
+   { ad: 'Tinkercad', ne: '3D model (molekül, hücre, geometrik cisim)', link: 'https://www.tinkercad.com',
+     adim: ['Öğretmen Tinkercad\'de sınıf açar; öğrenci "Sınıfa katıl" ile sınıf kodu ve takma adla girer (e-posta gerekmez).', '"Yeni" → "3D Tasarım". Sağdaki Temel Şekiller\'den bir küre sürükleyin.', 'Örnek su molekülü: 20 mm kırmızı küre (O), 12 mm beyaz iki küre (H).', 'H kürelerini O\'ya değecek şekilde yerleştirin; aralarındaki açıyı döndürme tutamağıyla yaklaşık 104,5° yapın.', 'Hepsini seçip "Grupla" (Ctrl+G). Etiket için "Metin" şekli ekleyin.', 'Paylaş → bağlantı ya da görüntü; 3D yazıcı için Dışa Aktar → .STL.'] },
+   { ad: 'PhET (Ders deneyimleri)', ne: 'Hazır simülasyonla deney', link: '#deneyimler',
+     adim: ['Sitedeki Ders deneyimleri sayfasından konuya uygun simülasyonu açın.', 'Bir değişkeni değiştirin, diğerlerini sabit tutun.', '5 farklı değer için ölçüm alıp tabloya yazın.', 'Tabloyu Google E-Tablolar\'a girip grafik çizin.', 'Sonucu tek cümleyle yazın: "… arttıkça … artar/azalır."', 'Simülasyonun ekran görüntüsünü ve tabloyu teslim edin.'] }
+  ],
+  kontrol: ['Simülasyon açılıyor ve çalışıyor', 'En az 2 şey değiştirilebiliyor', 'Birimler yazılı', 'Elle hesapla aynı sonucu veriyor', 'Ekranda kısa bir açıklama var', 'Kaynaklar ve yapay zekâ kullanımı yazılı'],
+  hata: ['Çok büyük konu seçmek → tek bir soruya odaklanın.', 'Birimleri unutmak → her sayının yanında birim olsun.', 'Hiç test etmemek → en az bir değeri elle hesaplayın.']
+ },
+ sozel: { ad: 'Sözel', alt: 'Edebiyat, Tarih, Coğrafya, Felsefe, Yabancı Dil', urun: 'Podcast, dijital hikâye, harita ya da zaman çizelgesi',
+  ornek: 'Edebiyat: "Mekânı değiştirirsek hikâye aynı kalır mı?"',
+  adim: [
+   ['Konuyu ve merak sorusunu seç', 'Kendi sınıf düzeyinden tek bir konu seçin. Dinleyeni meraklandıracak tek bir soru yazın.', 'Edebiyat 9 · Hikâyenin yapı unsurları. Soru: Mekânı değiştirirsek hikâye aynı kalır mı?'],
+   ['Anahtar kavramları çıkar', '3–5 kavram seçip her birini tek cümleyle tanımlayın.', 'Olay, kişi, zaman, mekân.'],
+   ['Ürün biçimini seç', 'Dinlenecekse podcast, izlenecekse dijital hikâye ya da sunum, yer ve zaman anlatılıyorsa harita ya da zaman çizelgesi.', 'Hikâye anlatımı → podcast.'],
+   ['Metni yaz', 'Giriş: merak sorusu. Gelişme: kavramlar ve bir metin, belge ya da harita üzerinde örnek. Sonuç: kısa özet. 1 dakika ≈ 120 kelime.', '6 dakikalık podcast için yaklaşık 700 kelimelik metin.'],
+   ['Kaydet ya da oluştur', 'Aşağıdaki araç kartındaki adımları izleyin. Sessiz bir ortamda, önce kısa bir deneme kaydı yapın.', 'Telefonla kayıt, Audacity ile düzenleme.'],
+   ['Herkes için düzenle', 'Podcast için yazılı metin, videoda altyazı, haritada okunaklı etiketler.', 'Podcast metni ayrıca PDF olarak.'],
+   ['Kazanım sorularını yaz', '3 soru: çoktan seçmeli, açık uçlu ve ürünle yapılacak bir görev. Cevaplarını da yazın.', 'Görev: "Dört unsuru kullanarak 150 kelimelik bir hikâye yazın."'],
+   ['Teslim et', 'Dosya ya da bağlantı, yazılı metin ve doldurulmuş şablon. Görseller dijital olarak ayrıca gönderilir.', 'Edebiyat_9_Hikaye_AdSoyad']
+  ],
+  arac: [
+   { ad: 'Podcast (Audacity)', ne: 'Sesli anlatım', link: 'https://www.audacityteam.org',
+     adim: ['Metni yüksek sesle bir kez okuyup süreyi ölçün.', 'Telefonun ses kaydedicisiyle ya da Audacity\'de kırmızı Kaydet düğmesiyle kaydedin.', 'Hatalı yerleri seçip silin; başa ve sona 2 saniyelik sessizlik bırakın.', 'Efekt → Gürültü Azaltma ile arka plan sesini azaltın.', 'Telifsiz müzik kullanacaksanız kaynağını yazın.', 'Dosya → Dışa Aktar → MP3.'] },
+   { ad: 'Harita (Google Haritam)', ne: 'Yer, rota, bölge', link: 'https://www.google.com/maps/d/',
+     adim: ['Okul hesabıyla Google Haritam\'ı açın → "Yeni harita oluştur".', 'Haritaya başlık verin (ör. "Gazipaşa\'nın yer şekilleri").', 'İşaretçi ekleyin; her işaretçiye 1–2 cümlelik açıklama yazın.', 'Çizgi aracıyla rota ya da bölge çizin; katmanlara renk verin.', 'Görsel eklerseniz kendi çektiğiniz ya da telifsiz görseli kullanın.', 'Paylaş → bağlantıyı kopyalayın.'] },
+   { ad: 'Dijital hikâye / zaman çizelgesi (Google Slaytlar ya da Canva)', ne: 'Görsel anlatım', link: 'https://slides.google.com',
+     adim: ['En fazla 15 slayt planlayın: her slayta tek fikir.', 'Zaman çizelgesi için tek slaytta yatay çizgi; olayları tarih sırasıyla ekleyin.', 'Kısa yazı, büyük yazı tipi (en az 24 punto), yüksek kontrast.', 'Her görselin altına kaynağını yazın.', 'İsterseniz her slayta sesli anlatım ekleyin.', 'PDF ya da video olarak dışa aktarın veya bağlantıyı paylaşın.'] }
+  ],
+  kontrol: ['Merak sorusuyla başlıyor', 'Kavramlar doğru tanımlanmış', 'Bir metin, belge ya da harita üzerinde örnek var', 'Süre ya da slayt sınırına uyuyor', 'Yazılı metin ya da altyazı var', 'Kaynaklar, izinler ve yapay zekâ kullanımı yazılı'],
+  hata: ['Ders kitabını aynen okumak → kendi cümlelerinizle anlatın.', 'Uzun ürün → 8 dakika ya da 15 slaytı geçmeyin.', 'Kaynaksız görsel → her görselin kaynağını yazın.']
+ }
+};
+let hzT = 'sayisal';
+function docHazirla(K) {
+  const H = HZ[K], B = [{ t: 'h1', x: `Proje nasıl hazırlanır? · ${H.ad}` }, { t: 'p', x: `${H.alt}. Ürün: ${H.urun}.` }, { t: 'note', x: 'Örnek: ' + H.ornek }];
+  B.push({ t: 'h2', x: 'Adımlar' });
+  H.adim.forEach((a, i) => { B.push({ t: 'h3', x: `${i + 1}. ${a[0]}` }); B.push({ t: 'p', x: a[1] }); B.push({ t: 'note', x: 'Örnek: ' + a[2] }); });
+  H.arac.forEach(a => { B.push({ t: 'h2', x: 'Araç: ' + a.ad }); a.adim.forEach((s, i) => { B.push({ t: 'li', x: `${i + 1}. ${s}` }); if (a.kod && i === 1) a.kod.split('\n').forEach(l => B.push({ t: 'p', x: '    ' + l })); }); });
+  B.push({ t: 'h2', x: 'Kontrol listesi' }); H.kontrol.forEach(k => B.push({ t: 'li', x: '[  ] ' + k }));
+  B.push({ t: 'h2', x: 'Sık yapılan hatalar' }); H.hata.forEach(k => B.push({ t: 'li', x: k }));
+  B.push({ t: 'small', x: 'Gazipaşa Fen Lisesi · Okul Özel Projesi · Uygulama önerisi' });
+  return B;
+}
+function renderHazirla(sub) {
+  const el = $('#hzv'); if (!el) return;
+  if (HZ[sub]) hzT = sub;
+  const H = HZ[hzT];
+  el.innerHTML = `
+  <div class="hztab" role="tablist">${Object.entries(HZ).map(([k, h]) => `<a role="tab" aria-selected="${k === hzT}" href="#hazirla-${k}" class="${k === hzT ? 'on' : ''}"><b>${h.ad}</b><span>${h.alt}</span></a>`).join('')}</div>
+  <div class="phead" style="--pc:${hzT === 'sayisal' ? 'var(--l1)' : 'var(--coral)'}"><small>${H.alt}</small><h2>${H.ad} proje: 8 adım</h2><p><b>Ürün:</b> ${H.urun}. <b>Örnek:</b> ${esc(H.ornek)}</p>
+    <div class="dlrow"><span>Rehberi indir:</span><button type="button" data-hz="docx">Word</button><button type="button" data-hz="pdf">PDF</button><span class="msg" role="status"></span></div></div>
+  <ol class="hzs">${H.adim.map(a => `<li><b>${a[0]}</b><p>${a[1]}</p><p class="hzo">Örnek: ${esc(a[2])}</p></li>`).join('')}</ol>
+  <h3 style="margin-top:30px">${hzT === 'sayisal' ? 'Simülasyon ve model araçları' : 'Ürün araçları'}: adım adım</h3>
+  <div class="hza">${H.arac.map((a, j) => `<details ${j === 0 ? 'open' : ''}><summary><b>${a.ad}</b><span>${a.ne}</span></summary>
+    <ol>${a.adim.map((s, i) => `<li>${esc(s)}${a.kod && i === 1 ? `<pre class="sisx">${esc(a.kod)}</pre><button type="button" class="ghost" data-hzk="${j}">Komutları kopyala</button><span class="msg" role="status"></span>` : ''}</li>`).join('')}</ol>
+    <p class="note">${a.link.startsWith('#') ? `<a href="${a.link}">Ders deneyimleri sayfasına git</a>` : `Adres: ${a.link}`}</p></details>`).join('')}</div>
+  <div class="odtop" style="margin-top:28px"><div><h3>Kontrol listesi</h3><ul class="sl ck">${H.kontrol.map(k => `<li>${k}</li>`).join('')}</ul></div>
+  <div><h3>Sık yapılan hatalar</h3><ul class="sl">${H.hata.map(k => `<li>${k}</li>`).join('')}</ul></div></div>
+  <p class="note" style="margin-top:20px">Hazırladığınız çalışmayı <a href="#odev-${hzT === 'sayisal' ? 's1' : 'z1'}">Proje ödevi şablonuna</a> yazarak teslim edin.</p>`;
+}
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-hzk]');
+  if (k) { const msg = k.nextElementSibling; const t = HZ[hzT].arac[+k.dataset.hzk].kod; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { msg.textContent = 'Kopyalandı.'; }, () => { msg.textContent = 'Kopyalanamadı; metni seçip kopyalayın.'; }); return; }
+  const b = e.target.closest('[data-hz]'); if (!b) return;
+  const msg = b.parentElement.querySelector('.msg'), fmt = b.dataset.hz;
+  try { if (msg) msg.textContent = 'Hazırlanıyor…'; const B = docHazirla(hzT); saveFile(fname(`Proje nasil hazirlanir ${HZ[hzT].ad}`) + '.' + fmt, fmt === 'pdf' ? pdfBlob(B) : docxBlob(B), msg); }
+  catch (err) { if (msg) msg.textContent = 'Dosya hazırlanamadı: ' + ((err && err.message) || 'bilinmeyen hata'); }
 });
 
 
